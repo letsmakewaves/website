@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lumii Banking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f3f8;
+      --surface: #ffffff;
+      --text: #17151f;
+      --muted: #6e6a7c;
+      --line: #e4e1ec;
+      --brand: #6c4cf1;
+      --brand-soft: #ece7ff;
+      --credit: #138a5b;
+      --debit: #17151f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: #dcd9e4;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ---------- Header ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 8px;
+    }
+    .topbar h1 { font-size: 17px; font-weight: 600; }
+    .icon-btn {
+      width: 36px; height: 36px;
+      display: grid; place-items: center;
+      border: none; background: none; color: var(--muted); cursor: pointer;
+    }
+    .demo-pill {
+      font-size: 10px; font-weight: 600; letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--brand); background: var(--brand-soft);
+      padding: 2px 6px; border-radius: 999px; margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ---------- Quick actions ---------- */
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 14px 12px 22px;
+    }
+    .action {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--muted); background: none; border: none; cursor: pointer;
+      font-family: inherit;
+    }
+    .action .circle {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: var(--brand); color: #fff;
+      display: grid; place-items: center;
+    }
+
+    /* ---------- Transactions ---------- */
+    .section-title {
+      font-size: 19px; font-weight: 600;
+      padding: 6px 20px 12px;
+    }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+    .tab {
+      font-family: inherit;
+      font-size: 15px; font-weight: 500;
+      color: var(--muted);
+      background: none; border: none; cursor: pointer;
+      padding: 10px 0 12px;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .tab[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+
+    .list { flex: 1; padding-bottom: 84px; }
+
+    .group-label {
+      font-size: 14px; font-weight: 600;
+      padding: 18px 20px 6px;
+      background: var(--bg);
+    }
+
+    .txn {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--bg);
+    }
+    .txn + .txn { border-top: 1px solid var(--line); }
+    .txn-name { font-size: 15px; font-weight: 400; line-height: 1.3; }
+    .txn-name .status { display: block; font-weight: 600; }
+    .txn-date { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .txn-amount { font-size: 15px; font-weight: 600; white-space: nowrap; color: var(--debit); }
+    .txn-amount.credit { color: var(--credit); }
+
+    .group + .group { border-top: 6px solid var(--line); }
+
+    .empty { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 20px; }
+
+    /* ---------- Bottom nav ---------- */
+    .bottom-nav {
+      position: fixed; bottom: 0;
+      width: 100%; max-width: 420px;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 8px 0 14px;
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 11px; color: #a8a4b5; background: none; border: none; font-family: inherit;
+    }
+    .nav-item.active { color: var(--brand); }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <header class="topbar">
+      <button class="icon-btn" aria-label="Profile">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M5.5 18.5c1.6-2.3 3.9-3.5 6.5-3.5s4.9 1.2 6.5 3.5"/></svg>
+      </button>
+      <h1>Lumii <span class="demo-pill">Demo</span></h1>
+      <button class="icon-btn" aria-label="Notifications">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+      </button>
+    </header>
+
+    <nav class="actions" aria-label="Quick actions">
+      <button class="action"><span class="circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg>
+      </span>Deposit</button>
+      <button class="action"><span class="circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>
+      </span>Transfer</button>
+      <button class="action"><span class="circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+      </span>Pay</button>
+      <button class="action"><span class="circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>
+      </span>More</button>
+    </nav>
+
+    <h2 class="section-title">Transactions</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-account="checking" aria-selected="true">Checking</button>
+      <button class="tab" role="tab" data-account="savings" aria-selected="false">Savings</button>
+    </div>
+
+    <main class="list" id="list" aria-live="polite"></main>
+
+    <nav class="bottom-nav" aria-label="Main">
+      <button class="nav-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</button>
+      <button class="nav-item active">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Banking</button>
+      <button class="nav-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Cards</button>
+      <button class="nav-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>Insights</button>
+      <button class="nav-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>Profile</button>
+    </nav>
+  </div>
+
+  <script>
+    // Placeholder data. Replace with data from your own backend/API.
+    // amount: positive = money in (green), negative = money out.
+    // status: "pending" puts the row in the Pending group; "reversed" adds a label above the name.
+    const transactions = {
+      checking: [
+        { name: "Sample Payroll Deposit", date: "2026-11-30", amount: 1250.00 },
+        { name: "Sample Grocery Store", date: "2026-11-29", amount: -64.18, status: "pending" },
+        { name: "Transfer to Savings", date: "2026-11-28", amount: -200.00 },
+        { name: "Sample Coffee Shop", date: "2026-11-28", amount: -5.40 },
+        { name: "Sample Streaming Service", date: "2026-11-27", amount: -12.99 },
+        { name: "Sample Merchant Refund", date: "2026-11-26", amount: 18.00, status: "reversed" },
+        { name: "Sample Utility Bill", date: "2026-10-30", amount: -82.75 },
+        { name: "Sample Payroll Deposit", date: "2026-10-15", amount: 1250.00 }
+      ],
+      savings: [
+        { name: "Transfer from Checking", date: "2026-11-28", amount: 200.00 },
+        { name: "Interest Earned", date: "2026-11-01", amount: 3.12 },
+        { name: "Transfer to Checking", date: "2026-10-20", amount: -50.00 }
+      ]
+    };
+
+    const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    const dateFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const monthFmt = new Intl.DateTimeFormat("en-US", { month: "long" });
+    const monthYearFmt = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" });
+
+    const parseDate = (iso) => new Date(iso + "T12:00:00");
+
+    function formatAmount(n) {
+      return (n >= 0 ? "+" : "-") + money.format(Math.abs(n));
+    }
+
+    function groupTransactions(list) {
+      const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
+      const groups = [];
+      const pending = sorted.filter(t => t.status === "pending");
+      if (pending.length) groups.push({ label: "Pending", items: pending });
+
+      const thisYear = new Date().getFullYear();
+      const byMonth = new Map();
+      for (const t of sorted.filter(t => t.status !== "pending")) {
+        const d = parseDate(t.date);
+        const key = t.date.slice(0, 7);
+        if (!byMonth.has(key)) {
+          const label = d.getFullYear() === thisYear ? monthFmt.format(d) : monthYearFmt.format(d);
+          byMonth.set(key, { label, items: [] });
+        }
+        byMonth.get(key).items.push(t);
+      }
+      return groups.concat([...byMonth.values()]);
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function render(account) {
+      const list = document.getElementById("list");
+      const groups = groupTransactions(transactions[account] || []);
+      if (!groups.length) {
+        list.innerHTML = '<p class="empty">No transactions yet</p>';
+        return;
+      }
+      list.innerHTML = groups.map(g => `
+        <section class="group">
+          <h3 class="group-label">${g.label}</h3>
+          ${g.items.map(t => `
+            <div class="txn">
+              <div>
+                <p class="txn-name">
+                  ${t.status === "reversed" ? '<span class="status">Reversed</span>' : ""}
+                  ${escapeHtml(t.name)}
+                </p>
+                <p class="txn-date">${dateFmt.format(parseDate(t.date))}</p>
+              </div>
+              <span class="txn-amount ${t.amount >= 0 ? "credit" : ""}">${formatAmount(t.amount)}</span>
+            </div>`).join("")}
+        </section>`).join("");
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+        render(tab.dataset.account);
+      });
+    });
+
+    render("checking");
+  </script>
+</body>
+</html>
