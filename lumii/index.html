@@ -42,32 +42,11 @@
       position: relative;
     }
 
-    /* ---------- Header ---------- */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 20px 8px;
-    }
-    .topbar h1 { font-size: 17px; font-weight: 600; }
-    .icon-btn {
-      width: 36px; height: 36px;
-      display: grid; place-items: center;
-      border: none; background: none; color: var(--muted); cursor: pointer;
-    }
-    .demo-pill {
-      font-size: 10px; font-weight: 600; letter-spacing: .04em;
-      text-transform: uppercase;
-      color: var(--brand); background: var(--brand-soft);
-      padding: 2px 6px; border-radius: 999px; margin-left: 6px;
-      vertical-align: middle;
-    }
-
     /* ---------- Quick actions ---------- */
     .actions {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 14px 12px 22px;
+      padding: 28px 12px 22px;
     }
     .action {
       display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -143,16 +122,6 @@
 </head>
 <body>
   <div class="phone">
-    <header class="topbar">
-      <button class="icon-btn" aria-label="Profile">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M5.5 18.5c1.6-2.3 3.9-3.5 6.5-3.5s4.9 1.2 6.5 3.5"/></svg>
-      </button>
-      <h1>Lumii <span class="demo-pill">Demo</span></h1>
-      <button class="icon-btn" aria-label="Notifications">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
-      </button>
-    </header>
-
     <nav class="actions" aria-label="Quick actions">
       <button class="action"><span class="circle">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg>
