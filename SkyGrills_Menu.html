@@ -1,126 +1,44 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8">
+<html><head><meta charset="utf-8"><title>SkyGrills Menu</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@700;800&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;background:#ebe1d6;font-family:Montserrat,sans-serif;color:#2a2422;position:relative;overflow:hidden}
+body{width:1080px;height:1920px;font-family:Montserrat,sans-serif;color:#2a2422;position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;background:#ebe1d6}
 .abs{position:absolute}
 .food{mix-blend-mode:multiply}
 .logo{left:50%;transform:translateX(-50%);top:30px;width:240px}
 h1{position:absolute;top:232px;width:100%;text-align:center;font-family:Anton;font-weight:400;font-size:140px;line-height:.92;letter-spacing:2px;color:#1d1918}
 .sub{top:510px;width:100%;text-align:center;font-weight:600;font-size:17px;letter-spacing:7px;color:#3a302c}
-.star{top:544px;left:50%;transform:translateX(-50%);color:#6e161e}
-.col{position:absolute;width:316px}
-.sec{margin-bottom:34px}
-.sec h2{font-family:"Playfair Display";font-weight:800;font-size:34px;line-height:1.1;color:#6e161e;margin-bottom:4px;white-space:nowrap}
-.sec h2:after{content:"";display:block;width:60px;height:3px;background:#2a2422;margin:10px 0 14px 0;border-radius:2px}
-.row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.2px;padding:7px 0;border-bottom:1px solid rgba(42,36,34,.12)}
+.star{top:544px;left:50%;transform:translateX(-50%)}
+/* grid: 3 equal columns, same top and bottom line */
+.col{position:absolute;top:620px;width:332px;display:flex;flex-direction:column;gap:50px;height:1025px}
+.c1{left:26px} .c2{left:374px} .c3{left:722px}
+.sec h2{font-family:"Playfair Display";font-weight:800;font-size:32px;line-height:1.1;color:#6e161e;white-space:nowrap}
+.sec h2:after{content:"";display:block;width:60px;height:3px;background:#2a2422;margin:10px 0 8px;border-radius:2px}
+.row{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0;height:38px;line-height:38px;border-bottom:1px solid rgba(42,36,34,.13)}
 .row:last-child{border-bottom:none}
-.row b{font-weight:600;letter-spacing:0;color:#6e161e;font-size:16px;white-space:nowrap;padding-left:10px}
-.icons{display:flex;gap:46px;justify-content:center;margin:6px 0 30px}
-.icons svg{width:70px;height:80px;fill:none;stroke:#2a2422;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.foot{bottom:72px;width:100%;text-align:center;font-family:"Playfair Display";font-weight:700;font-size:44px;color:#6e161e}
-.footline{bottom:46px;left:50%;transform:translateX(-50%);width:260px;height:2px;background:#2a2422}
-.small{bottom:20px;width:100%;text-align:center;font-size:13px;letter-spacing:5px;font-weight:600;color:#3a302c}
-</style></head><body><div class="abs" style="inset:0;background:#ebe1d6"></div>
+.row b{font-weight:600;color:#6e161e;font-size:15px;padding-left:8px}
+.icons{display:flex;gap:56px;justify-content:center;margin-top:auto}
+.icons svg{width:64px;height:74px;fill:none;stroke:#2a2422;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.plate{width:500px;margin-left:-206px;margin-top:-20px;margin-bottom:-20px}
+.foot{top:1748px;width:100%;text-align:center;font-family:"Playfair Display";font-weight:700;font-size:44px;color:#6e161e}
+.footline{top:1820px;left:50%;transform:translateX(-50%);width:260px;height:2px;background:#2a2422}
+</style></head><body><div class="bg"></div>
 
-<!-- plates -->
+
 <img class="abs food" src="skygrills_menu_assets/food2w.png" style="left:-200px;top:-190px;width:520px">
 <img class="abs food" src="skygrills_menu_assets/food1w.png" style="right:-170px;top:-30px;width:520px">
-<img class="abs food" src="skygrills_menu_assets/food0w.png" style="left:-190px;top:905px;width:520px">
-
-<!-- leaves -->
-<svg class="abs" style="right:10px;top:-10px;width:300px;height:220px" viewBox="0 0 300 220"><g fill="#3f6b3a"><path d="M10 200 C90 140 180 90 290 20" stroke="#2f4f2b" stroke-width="3" fill="none"/>
-<ellipse cx="60" cy="160" rx="26" ry="11" transform="rotate(-60 60 160)"/><ellipse cx="80" cy="175" rx="26" ry="11" transform="rotate(20 80 175)"/>
-<ellipse cx="120" cy="118" rx="28" ry="12" transform="rotate(-65 120 118)"/><ellipse cx="145" cy="135" rx="28" ry="12" transform="rotate(15 145 135)"/>
-<ellipse cx="180" cy="80" rx="27" ry="11" transform="rotate(-70 180 80)"/><ellipse cx="205" cy="95" rx="27" ry="11" transform="rotate(10 205 95)"/>
-<ellipse cx="240" cy="45" rx="24" ry="10" transform="rotate(-75 240 45)"/><ellipse cx="262" cy="58" rx="24" ry="10" transform="rotate(5 262 58)"/></g></svg>
-<svg class="abs" style="left:800px;top:1540px;transform:scale(1.1) rotate(-20deg);width:220px;height:170px" viewBox="0 0 220 170"><g fill="#3f6b3a"><path d="M10 10 C70 60 120 110 210 160" stroke="#2f4f2b" stroke-width="3" fill="none"/>
-<ellipse cx="50" cy="45" rx="24" ry="10" transform="rotate(70 50 45)"/><ellipse cx="68" cy="34" rx="24" ry="10" transform="rotate(-15 68 34)"/>
-<ellipse cx="100" cy="88" rx="25" ry="10" transform="rotate(75 100 88)"/><ellipse cx="122" cy="76" rx="25" ry="10" transform="rotate(-10 122 76)"/>
-<ellipse cx="155" cy="128" rx="23" ry="9" transform="rotate(80 155 128)"/><ellipse cx="178" cy="118" rx="23" ry="9" transform="rotate(-5 178 118)"/></g></svg>
+<img class="abs food" src="skygrills_menu_assets/food3w.png" style="left:56px;top:300px;width:240px">
 
 <img class="abs logo" src="skygrills_menu_assets/logo.png">
 <h1>FOOD<br>MENU</h1>
 <div class="abs sub">GOOD FOOD · GOOD MOOD</div>
 <svg class="abs star" width="26" height="26" viewBox="0 0 26 26"><g fill="#6e161e"><circle cx="13" cy="6" r="5"/><circle cx="13" cy="20" r="5"/><circle cx="6" cy="13" r="5"/><circle cx="20" cy="13" r="5"/></g><circle cx="13" cy="13" r="3" fill="#ebe1d6"/></svg>
 
-<!-- column 1 -->
-<img class="abs food" src="skygrills_menu_assets/food3w.png" style="left:48px;top:300px;width:250px">
-<div class="col" style="left:34px;top:640px">
-  <div class="sec"><h2>Burgers</h2>
-    <div class="row">Sky Burger<b>₦13,000</b></div>
-    <div class="row">Caramelised Burger<b>₦11,000</b></div>
-    <div class="row">Smokey Burger<b>₦13,000</b></div>
-    <div class="row">Grilled Chicken Burger<b>₦10,000</b></div>
-    <div class="row">Suya Burger<b>₦10,000</b></div>
-  </div>
-</div>
-<div class="col" style="left:34px;top:1450px">
-  <div class="sec"><h2>Soft Drinks</h2>
-    <div class="row">Water<b>₦500</b></div>
-    <div class="row">Coke<b>₦1,000</b></div>
-    <div class="row">Fanta<b>₦1,000</b></div>
-    <div class="row">Malt<b>₦1,500</b></div>
-  </div>
-</div>
-
-<!-- column 2 -->
-<div class="col" style="left:382px;top:610px">
-  <div class="sec"><h2>Starters &amp; Grills</h2>
-    <div class="row">Dynamite Shrimps (6 pcs)<b>₦8,000</b></div>
-    <div class="row">Garlic Buttered Jumbo Shrimps<b>₦12,000</b></div>
-    <div class="row">Loaded Fries<b>₦7,500</b></div>
-    <div class="row">Suya<b>₦6,000</b></div>
-    <div class="row">Full Chicken<b>₦28,000</b></div>
-    <div class="row">Half Chicken<b>₦15,000</b></div>
-    <div class="row">Quarter Leg<b>₦6,500</b></div>
-    <div class="row">Drumsticks<b>₦5,000</b></div>
-  </div>
-  <div class="sec"><h2>Pasta</h2>
-    <div class="row">Alfredo Pasta (Chicken)<b>₦10,000</b></div>
-    <div class="row">Alfredo Pasta (Shrimps)<b>₦11,000</b></div>
-    <div class="row">Skygetti<b>₦9,000</b></div>
-  </div>
-  <div class="sec"><h2>Shawarma</h2>
-    <div class="row">Suya Shawarma<b>₦8,000</b></div>
-    <div class="row">Chicken Shawarma<b>₦8,000</b></div>
-    <div class="row">Mixed Shawarma<b>₦9,000</b></div>
-  </div>
-  <div class="sec"><h2>Chicken Wings</h2>
-    <div class="row">Honey BBQ Chicken Wings<b>₦5,000</b></div>
-    <div class="row">Garlic Parmesan Chicken Wings<b>₦5,000</b></div>
-    <div class="row">Lemon Pepper Chicken Wings<b>₦5,000</b></div>
-  </div>
-</div>
-
-<!-- column 3 -->
-<div class="col" style="left:730px;top:610px">
-  <div class="sec"><h2>Cocktails</h2>
-    <div class="row">Whisky Sour<b>₦9,000</b></div>
-    <div class="row">Tom Collins<b>₦9,000</b></div>
-    <div class="row">Gin Berry<b>₦9,000</b></div>
-    <div class="row">Smokey Pineapple<b>₦9,000</b></div>
-  </div>
-  <div class="sec"><h2>Mocktails</h2>
-    <div class="row">Kiwi Delight<b>₦8,000</b></div>
-    <div class="row">Skycolada<b>₦9,000</b></div>
-    <div class="row">Watermelon Julep<b>₦8,000</b></div>
-    <div class="row">Passion Fizz<b>₦7,000</b></div>
-    <div class="row">Strawberry Mojito<b>₦8,000</b></div>
-    <div class="row">Blue Hawaiian<b>₦7,000</b></div>
-  </div>
-  <div class="icons">
-    <svg viewBox="0 0 70 80"><path d="M8 34 C8 14 62 14 62 34 Z"/><path d="M6 44 h58"/><path d="M8 52 q9 -6 18 0 t18 0 t18 0"/><path d="M8 62 h54 q0 10 -10 10 h-34 q-10 0 -10 -10z"/></svg>
-    <svg viewBox="0 0 70 80"><path d="M14 22 h42 l-5 54 h-32 z"/><path d="M38 22 l6 -18 h10"/><path d="M18 40 q6 5 12 0 t12 0 t12 0"/><path d="M18 52 q6 5 12 0 t12 0 t12 0"/></svg>
-  </div>
-  <div class="sec"><h2 style="font-size:28px">Frozen Drinks &amp; Shakes</h2>
-    <div class="row">Frozen Strawberry Daiquiri<b>₦10,000</b></div>
-    <div class="row">Banana Shake<b>₦10,000</b></div>
-    <div class="row">Chocolate Shake<b>₦10,000</b></div>
-    <div class="row">Coconut Shake<b>₦10,000</b></div>
-  </div>
-</div>
+<div class="col c1"><div class="sec"><h2>Burgers</h2><div class="row"><span>Sky Burger</span><b>₦13,000</b></div><div class="row"><span>Caramelised Burger</span><b>₦11,000</b></div><div class="row"><span>Smokey Burger</span><b>₦13,000</b></div><div class="row"><span>Grilled Chicken Burger</span><b>₦10,000</b></div><div class="row"><span>Suya Burger</span><b>₦10,000</b></div></div><img class="food plate" src="skygrills_menu_assets/food0w.png"><div class="sec"><h2>Soft Drinks</h2><div class="row"><span>Water</span><b>₦500</b></div><div class="row"><span>Coke</span><b>₦1,000</b></div><div class="row"><span>Fanta</span><b>₦1,000</b></div><div class="row"><span>Malt</span><b>₦1,500</b></div></div></div>
+<div class="col c2"><div class="sec"><h2>Starters &amp; Grills</h2><div class="row"><span>Dynamite Shrimps (6 pcs)</span><b>₦8,000</b></div><div class="row"><span>Garlic Buttered Jumbo Shrimps</span><b>₦12,000</b></div><div class="row"><span>Loaded Fries</span><b>₦7,500</b></div><div class="row"><span>Suya</span><b>₦6,000</b></div><div class="row"><span>Full Chicken</span><b>₦28,000</b></div><div class="row"><span>Half Chicken</span><b>₦15,000</b></div><div class="row"><span>Quarter Leg</span><b>₦6,500</b></div><div class="row"><span>Drumsticks</span><b>₦5,000</b></div></div><div class="sec"><h2>Pasta</h2><div class="row"><span>Alfredo Pasta (Chicken)</span><b>₦10,000</b></div><div class="row"><span>Alfredo Pasta (Shrimps)</span><b>₦11,000</b></div><div class="row"><span>Skygetti</span><b>₦9,000</b></div></div><div class="sec"><h2>Shawarma</h2><div class="row"><span>Suya Shawarma</span><b>₦8,000</b></div><div class="row"><span>Chicken Shawarma</span><b>₦8,000</b></div><div class="row"><span>Mixed Shawarma</span><b>₦9,000</b></div></div><div class="sec"><h2>Chicken Wings</h2><div class="row"><span>Honey BBQ Chicken Wings</span><b>₦5,000</b></div><div class="row"><span>Garlic Parmesan Chicken Wings</span><b>₦5,000</b></div><div class="row"><span>Lemon Pepper Chicken Wings</span><b>₦5,000</b></div></div></div>
+<div class="col c3"><div class="sec"><h2>Cocktails</h2><div class="row"><span>Whisky Sour</span><b>₦9,000</b></div><div class="row"><span>Tom Collins</span><b>₦9,000</b></div><div class="row"><span>Gin Berry</span><b>₦9,000</b></div><div class="row"><span>Smokey Pineapple</span><b>₦9,000</b></div></div><div class="sec"><h2>Mocktails</h2><div class="row"><span>Kiwi Delight</span><b>₦8,000</b></div><div class="row"><span>Skycolada</span><b>₦9,000</b></div><div class="row"><span>Watermelon Julep</span><b>₦8,000</b></div><div class="row"><span>Passion Fizz</span><b>₦7,000</b></div><div class="row"><span>Strawberry Mojito</span><b>₦8,000</b></div><div class="row"><span>Blue Hawaiian</span><b>₦7,000</b></div></div><div class="sec"><h2 style="font-size:26px;padding-top:6px">Frozen Drinks &amp; Shakes</h2><div class="row"><span>Frozen Strawberry Daiquiri</span><b>₦10,000</b></div><div class="row"><span>Banana Shake</span><b>₦10,000</b></div><div class="row"><span>Chocolate Shake</span><b>₦10,000</b></div><div class="row"><span>Coconut Shake</span><b>₦10,000</b></div></div><div class="icons"><svg viewBox="0 0 70 80"><path d="M8 34 C8 14 62 14 62 34 Z"/><path d="M6 44 h58"/><path d="M8 52 q9 -6 18 0 t18 0 t18 0"/><path d="M8 62 h54 q0 10 -10 10 h-34 q-10 0 -10 -10z"/></svg><svg viewBox="0 0 70 80"><path d="M14 22 h42 l-5 54 h-32 z"/><path d="M38 22 l6 -18 h10"/><path d="M18 40 q6 5 12 0 t12 0 t12 0"/><path d="M18 52 q6 5 12 0 t12 0 t12 0"/></svg></div></div>
 
 <div class="abs foot">Big Flavour. Happy Tummy.</div>
 <div class="abs footline"></div>
