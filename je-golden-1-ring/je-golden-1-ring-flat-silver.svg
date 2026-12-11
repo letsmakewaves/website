@@ -3,7 +3,7 @@
   <title>1 with ring - silver on burgundy</title>
   <rect id="background" width="1120" height="680" fill="#7A1E2B"/>
   <g id="ring-back"><path fill="#A7ABB2" fill-rule="evenodd" d="M 963.45 251.58 A 411.0 111.0 -11 1 1 156.55 408.42 A 411.0 111.0 -11 1 1 963.45 251.58 Z M 941.85 255.78 A 389.0 89.0 -11 1 1 178.15 404.22 A 389.0 89.0 -11 1 1 941.85 255.78 Z"/></g>
-  <g id="number-1"><path fill="#C9CCD1" stroke="#7A1E2B" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M372.5 576H426.5Q437 576 440.75 571.88Q444.5 567.75 444.5 558V147.75H372.5V120.75H400.25Q433.25 120.75 461.38 106.5Q489.5 92.25 499.25 66H555.5V558Q555.5 567.75 559.62 571.88Q563.75 576 573.5 576H627.5V600H372.5Z"/></g>
+  <g id="number-1"><path fill="#C9CCD1" stroke="#7A1E2B" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M557.07 556.55 649.1 566.03V600H351.29V566.03L442.93 556.55V157.24L351.69 187.26V153.68L500.99 66H557.07Z"/></g>
   <g id="ring-front">
     <path id="gap" fill="#7A1E2B" d="M 604.23 443.48 A 420.0 120.0 -11 0 1 395.01 471.25 L 405.85 432.75 A 380.0 80.0 -11 0 0 594.57 404.67 Z"/>
     <path id="ring-front-arc" fill="#A7ABB2" d="M 963.45 251.58 A 411.0 111.0 -11 0 1 156.55 408.42 L 178.15 404.22 A 389.0 89.0 -11 0 0 941.85 255.78 Z"/>
