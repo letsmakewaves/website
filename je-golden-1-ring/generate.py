@@ -42,15 +42,15 @@ def t_at(R,p):  # parameter on R nearest to point p
     return min((2*math.pi*k/4000 for k in range(4000)), key=lambda t:(R.c(t)[0]-p[0])**2+(R.c(t)[1]-p[1])**2)
 def span(R,t,L):  # dt giving arc length ~L around t
     d=1e-3; x0,y0=R.c(t-d); x1,y1=R.c(t+d); v=math.hypot(x1-x0,y1-y0)/(2*d); return L/v
-# --- glyph: Liberation Serif Bold "1" (metric clone of Times New Roman Bold)
-_f=TTFont("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf")
+# --- glyph: Liberation Serif Bold "1" (metric clone of Times New Roman Bold Italic)
+_f=TTFont("/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf")
 _gs=_f.getGlyphSet(); _g=_gs[_f.getBestCmap()[ord("1")]]
-S=534/1352; X0=500-540.5*S; BASE=600; FS=round(2048*S,2)
+S=534/1352; X0=500-537.8*S; BASE=600; FS=round(2048*S,2)
 _p=SVGPathPen(_gs, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip(".")); _g.draw(TransformPen(_p,(S,0,0,-S,X0,BASE)))
 ONE=_p.getCommands()
 A=Ring(505,345,290,72,-21)
 B=Ring(495,345,290,72,21)
-STEM=(443,557)
+STEM=(428,562)
 def stem_patch(R):  # ring passing in front of the stem: lower arc over stem x-range
     ts=[math.pi*k/2000 for k in range(2001)]; c=[t for t in ts if STEM[0]-40<=R.c(t)[0]<=STEM[1]+40]
     return min(c),max(c)
@@ -72,8 +72,8 @@ W,H=1000,680
 def svg(fill_one,ring_a,ring_b,bg,title,live=False):
     gs=f'stroke="{bg}" stroke-width="14" stroke-linejoin="round"'
     if live:
-        num=(f'    <text id="one-gap" x="{X0:.2f}" y="{BASE}" font-family="Times New Roman" font-weight="700" font-size="{FS}" fill="{bg}" {gs}>1</text>\n'
-             f'    <text id="one" x="{X0:.2f}" y="{BASE}" font-family="Times New Roman" font-weight="700" font-size="{FS}" fill="{fill_one}">1</text>')
+        num=(f'    <text id="one-gap" x="{X0:.2f}" y="{BASE}" font-family="Times New Roman" font-weight="700" font-style="italic" font-size="{FS}" fill="{bg}" {gs}>1</text>\n'
+             f'    <text id="one" x="{X0:.2f}" y="{BASE}" font-family="Times New Roman" font-weight="700" font-style="italic" font-size="{FS}" fill="{fill_one}">1</text>')
     else:
         num=f'    <path fill="{fill_one}" {gs} paint-order="stroke" d="{ONE}"/>'
     out=[f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">\n  <title>{title}</title>',
@@ -82,7 +82,7 @@ def svg(fill_one,ring_a,ring_b,bg,title,live=False):
          f'  <g id="number-1">\n{num}\n  </g>','  <g id="rings-front">']
     for name,R,col in (("b",B,ring_b),("a",A,ring_a)):
         ta,tb=stem_patch(R)
-        out.append(f'    <path id="gap-{name}-stem" fill="{bg}" d="{seg(R,ta,tb,band/2+GAP)}"/>')
+        out.append(f'    <path id="gap-{name}-stem" fill="{bg}" d="{seg(R,ta,tb,band/2+GAP+5)}"/>')
         out.append(f'    <path id="ring-{name}-front" fill="{col}" d="{seg(R,0,math.pi,band/2)}"/>')
     out.append('  </g>\n  <g id="crossings">')
     for k,(R,t) in enumerate(PATCHES):
@@ -93,5 +93,5 @@ def svg(fill_one,ring_a,ring_b,bg,title,live=False):
     return "\n".join(out)
 open(OUT+"je-golden-1-ring-flat-black.svg","w").write(svg("#111111","#111111","#111111","#FFFFFF","1 with crossed rings - one colour"))
 open(OUT+"je-golden-1-ring-flat-silver.svg","w").write(svg("#C9CCD1","#A7ABB2","#A7ABB2","#7A1E2B","1 with crossed rings - silver on burgundy"))
-open(OUT+"je-golden-1-ring-live-text.svg","w").write(svg("#C9CCD1","#A7ABB2","#A7ABB2","#7A1E2B","1 with crossed rings - live text, Times New Roman Bold",live=True))
+open(OUT+"je-golden-1-ring-live-text.svg","w").write(svg("#C9CCD1","#A7ABB2","#A7ABB2","#7A1E2B","1 with crossed rings - live text, Times New Roman Bold Italic",live=True))
 print([tuple(round(v) for v in p) for p in XS])

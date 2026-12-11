@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680">
-  <title>1 with crossed rings - live text, Times New Roman Bold</title>
+  <title>1 with crossed rings - live text, Times New Roman Bold Italic</title>
   <rect id="background" width="1000" height="680" fill="#7A1E2B"/>
   <g id="rings-back">
     <path id="ring-a" fill="#A7ABB2" fill-rule="evenodd" d="M 786.01 237.13 A 301.00 83.00 -21 1 1 223.99 452.87 A 301.00 83.00 -21 1 1 786.01 237.13 Z M 765.47 245.02 A 279.00 61.00 -21 1 1 244.53 444.98 A 279.00 61.00 -21 1 1 765.47 245.02 Z"/>
     <path id="ring-b" fill="#A7ABB2" fill-rule="evenodd" d="M 776.01 452.87 A 301.00 83.00 21 1 1 213.99 237.13 A 301.00 83.00 21 1 1 776.01 452.87 Z M 755.47 444.98 A 279.00 61.00 21 1 1 234.53 245.02 A 279.00 61.00 21 1 1 755.47 444.98 Z"/>
   </g>
   <g id="number-1">
-    <text id="one-gap" x="286.52" y="600" font-family="Times New Roman" font-weight="700" font-size="808.9" fill="#7A1E2B" stroke="#7A1E2B" stroke-width="14" stroke-linejoin="round">1</text>
-    <text id="one" x="286.52" y="600" font-family="Times New Roman" font-weight="700" font-size="808.9" fill="#C9CCD1">1</text>
+    <text id="one-gap" x="287.58" y="600" font-family="Times New Roman" font-weight="700" font-style="italic" font-size="808.9" fill="#7A1E2B" stroke="#7A1E2B" stroke-width="14" stroke-linejoin="round">1</text>
+    <text id="one" x="287.58" y="600" font-family="Times New Roman" font-weight="700" font-style="italic" font-size="808.9" fill="#C9CCD1">1</text>
   </g>
   <g id="rings-front">
-    <path id="gap-b-stem" fill="#7A1E2B" d="M 599.15 472.43 A 310.00 92.00 21 0 1 391.52 400.77 L 414.64 368.12 A 270.00 52.00 21 0 0 594.66 432.68 Z"/>
+    <path id="gap-b-stem" fill="#7A1E2B" d="M 604.92 478.48 A 315.00 97.00 21 0 1 372.76 397.09 L 403.98 358.04 A 265.00 47.00 21 0 0 598.36 428.91 Z"/>
     <path id="ring-b-front" fill="#A7ABB2" d="M 776.01 452.87 A 301.00 83.00 21 0 1 213.99 237.13 L 234.53 245.02 A 279.00 61.00 21 0 0 755.47 444.98 Z"/>
-    <path id="gap-a-stem" fill="#7A1E2B" d="M 608.48 400.77 A 310.00 92.00 -21 0 1 400.85 472.43 L 405.34 432.68 A 270.00 52.00 -21 0 0 585.36 368.12 Z"/>
+    <path id="gap-a-stem" fill="#7A1E2B" d="M 616.56 402.35 A 315.00 97.00 -21 0 1 383.95 480.65 L 392.52 431.39 A 265.00 47.00 -21 0 0 586.90 362.10 Z"/>
     <path id="ring-a-front" fill="#A7ABB2" d="M 786.01 237.13 A 301.00 83.00 -21 0 1 223.99 452.87 L 244.53 444.98 A 279.00 61.00 -21 0 0 765.47 245.02 Z"/>
   </g>
   <g id="crossings">
