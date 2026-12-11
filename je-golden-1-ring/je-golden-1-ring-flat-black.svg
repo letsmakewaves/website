@@ -3,7 +3,7 @@
   <title>1 with ring - one colour</title>
   <rect id="background" width="1120" height="680" fill="#FFFFFF"/>
   <g id="ring-back"><path fill="#111111" fill-rule="evenodd" d="M 963.45 251.58 A 411.0 111.0 -11 1 1 156.55 408.42 A 411.0 111.0 -11 1 1 963.45 251.58 Z M 941.85 255.78 A 389.0 89.0 -11 1 1 178.15 404.22 A 389.0 89.0 -11 1 1 941.85 255.78 Z"/></g>
-  <g id="number-1"><path fill="#111111" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M 562 66 L 562 532 C 562 552 585 566 640 570 L 640 600 L 360 600 L 360 570 C 415 566 438 552 438 532 L 438 182 C 406 206 366 222 322 230 L 316 212 C 410 182 480 130 528 66 Z"/></g>
+  <g id="number-1"><path fill="#111111" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M 562 66 L 562 532 C 562 552 585 566 640 570 L 640 600 L 360 600 L 360 570 C 415 566 438 552 438 532 L 438 236 C 400 256 344 266 290 270 L 280 222 C 390 196 474 136 518 66 Z"/></g>
   <g id="ring-front">
     <path id="gap" fill="#FFFFFF" d="M 604.23 443.48 A 420.0 120.0 -11 0 1 395.01 471.25 L 405.85 432.75 A 380.0 80.0 -11 0 0 594.57 404.67 Z"/>
     <path id="ring-front-arc" fill="#111111" d="M 963.45 251.58 A 411.0 111.0 -11 0 1 156.55 408.42 L 178.15 404.22 A 389.0 89.0 -11 0 0 941.85 255.78 Z"/>
