@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680">
+  <title>1 with ring - live text, Noto Serif Display Bold</title>
+  <rect id="background" width="1120" height="680" fill="#7A1E2B"/>
+  <g id="ring-back"><path fill="#A7ABB2" fill-rule="evenodd" d="M 963.45 251.58 A 411.0 111.0 -11 1 1 156.55 408.42 A 411.0 111.0 -11 1 1 963.45 251.58 Z M 941.85 255.78 A 389.0 89.0 -11 1 1 178.15 404.22 A 389.0 89.0 -11 1 1 941.85 255.78 Z"/></g>
+  <g id="number-1">
+    <text id="one-gap" x="274.28" y="600" font-family="Noto Serif Display" font-weight="700" font-size="743.73" fill="#7A1E2B" stroke="#7A1E2B" stroke-width="14" stroke-linejoin="round">1</text>
+    <text id="one" x="274.28" y="600" font-family="Noto Serif Display" font-weight="700" font-size="743.73" fill="#C9CCD1">1</text>
+  </g>
+  <g id="ring-front">
+    <path id="gap" fill="#7A1E2B" d="M 604.23 443.48 A 420.0 120.0 -11 0 1 395.01 471.25 L 405.85 432.75 A 380.0 80.0 -11 0 0 594.57 404.67 Z"/>
+    <path id="ring-front-arc" fill="#A7ABB2" d="M 963.45 251.58 A 411.0 111.0 -11 0 1 156.55 408.42 L 178.15 404.22 A 389.0 89.0 -11 0 0 941.85 255.78 Z"/>
+  </g>
+</svg>
