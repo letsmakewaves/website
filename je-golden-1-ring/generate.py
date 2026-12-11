@@ -3,7 +3,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 OUT="/home/user/website/je-golden-1-ring/"
-band=22; GAP=9
+band=30; GAP=9
 class Ring:
     def __init__(s,cx,cy,rx,ry,th): s.cx,s.cy,s.rx,s.ry,s.th=cx,cy,rx,ry,th
     def pt(s,a,b,t):
