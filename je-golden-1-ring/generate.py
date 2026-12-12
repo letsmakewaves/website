@@ -68,7 +68,8 @@ def build():
         patches.append(top)
     return xs,patches
 XS,PATCHES=build()
-W,H=1000,680
+W,H=800,1200
+DX,DY=-100,267   # centre the artwork (bbox centre ~500,333) on the portrait page
 def svg(fill_one,ring_a,ring_b,bg,title,live=False):
     gs=f'stroke="{bg}" stroke-width="14" stroke-linejoin="round"'
     if live:
@@ -78,6 +79,7 @@ def svg(fill_one,ring_a,ring_b,bg,title,live=False):
         num=f'    <path fill="{fill_one}" {gs} paint-order="stroke" d="{ONE}"/>'
     out=[f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">\n  <title>{title}</title>',
          f'  <rect id="background" width="{W}" height="{H}" fill="{bg}"/>',
+         f'  <g id="artwork" transform="translate({DX} {DY})">',
          f'  <g id="rings-back">\n    <path id="ring-a" fill="{ring_a}" fill-rule="evenodd" d="{full(A)}"/>\n    <path id="ring-b" fill="{ring_b}" fill-rule="evenodd" d="{full(B)}"/>\n  </g>',
          f'  <g id="number-1">\n{num}\n  </g>','  <g id="rings-front">']
     for name,R,col in (("b",B,ring_b),("a",A,ring_a)):
@@ -89,9 +91,9 @@ def svg(fill_one,ring_a,ring_b,bg,title,live=False):
         col=ring_a if R is A else ring_b; d=span(R,t,34); d2=span(R,t,46)
         out.append(f'    <path id="gap-x{k}" fill="{bg}" d="{seg(R,t-d,t+d,band/2+GAP)}"/>')
         out.append(f'    <path id="over-x{k}" fill="{col}" d="{seg(R,t-d2,t+d2,band/2)}"/>')
-    out.append('  </g>\n</svg>\n')
+    out.append('  </g>\n  </g>\n</svg>\n')
     return "\n".join(out)
-open(OUT+"je-golden-1-ring-flat-black.svg","w").write(svg("#111111","#111111","#111111","#FFFFFF","1 with crossed rings - one colour"))
-open(OUT+"je-golden-1-ring-flat-silver.svg","w").write(svg("#C9CCD1","#A7ABB2","#A7ABB2","#7A1E2B","1 with crossed rings - silver on burgundy"))
-open(OUT+"je-golden-1-ring-live-text.svg","w").write(svg("#C9CCD1","#A7ABB2","#A7ABB2","#7A1E2B","1 with crossed rings - live text, Times New Roman Bold Italic",live=True))
+open(OUT+"je-golden-1-ring-flat-white.svg","w").write(svg("#FFFFFF","#FFFFFF","#FFFFFF","#000000","1 with crossed rings - white on black"))
+open(OUT+"je-golden-1-ring-flat-silver.svg","w").write(svg("#C9CCD1","#A7ABB2","#A7ABB2","#000000","1 with crossed rings - silver on black"))
+open(OUT+"je-golden-1-ring-live-text.svg","w").write(svg("#C9CCD1","#A7ABB2","#A7ABB2","#000000","1 with crossed rings - live text, Times New Roman Bold Italic",live=True))
 print([tuple(round(v) for v in p) for p in XS])
