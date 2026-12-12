@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000mm" height="2000mm" viewBox="0 0 1000 2000">
+  <title>JE GOLDEN 1st Anniversary backdrop - 1 x 2 m</title>
+  <rect id="background" width="1000" height="2000" fill="#000000"/>
+  <g id="text" fill="#FFFFFF">
+    <text id="je-golden" x="140" y="480.0" font-family="Times New Roman" font-size="119.12" letter-spacing="12.68">JE GOLDEN</text>
+    <text id="1st" x="140" y="776.0" font-family="Times New Roman" font-size="85.52" letter-spacing="5.90">1ST</text>
+    <text id="anniversary" x="140" y="888.0" font-family="Times New Roman" font-size="85.52" letter-spacing="5.90">ANNIVERSARY</text>
+    <text id="registered" x="888.0" y="425.0" font-family="Times New Roman" font-size="32">®</text>
+    <rect id="line" x="140" y="986.0" width="260" height="4"/>
+  </g>
+</svg>
