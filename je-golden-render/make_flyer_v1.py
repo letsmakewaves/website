@@ -19,21 +19,21 @@ svg=f'''<?xml version="1.0" encoding="UTF-8"?>
   <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{INK1}"/><stop offset="1" stop-color="{INK2}"/></linearGradient>
 </defs>
 <image id="key-visual" href="{BG}" xlink:href="{BG}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>
-<g id="text" fill="#1A1D22" text-anchor="middle">
-  <text id="celebrating" x="{CX-7}" y="200" font-family="Cinzel" font-weight="700" font-size="48" letter-spacing="14">CELEBRATING</text>
-  <image id="anniversary-3d" href="headline-3d.png" xlink:href="headline-3d.png" x="{CX-430}" y="232" width="860" height="180" filter="url(#lift)"/>
-  <rect x="{CX-160}" y="466" width="104" height="3"/>
-  <rect x="{CX+56}" y="466" width="104" height="3"/>
-  <text id="of" x="{CX-3}" y="480" font-family="Cinzel" font-weight="700" font-size="36" letter-spacing="6">OF</text>
-  <text id="je-golden" x="{CX-5}" y="572" font-family="Prida65" font-size="76" letter-spacing="10">JE GOLDEN</text>
-  <g id="details" font-family="Cinzel" font-weight="700">
-    <rect x="{CX-1.5}" y="612" width="3" height="90"/>
-    <text x="{CX-34}" y="646" text-anchor="end" font-size="33" letter-spacing="3">FOG ORIGINALS</text>
-    <text x="{CX-34}" y="690" text-anchor="end" font-size="28" letter-spacing="3">LEKKI, LAGOS</text>
-    <text x="{CX+34}" y="646" text-anchor="start" font-size="33" letter-spacing="3">27.12.2026</text>
-    <text x="{CX+34}" y="690" text-anchor="start" font-size="28" letter-spacing="3">SUNDAY · 3:00 PM</text>
-    <rect x="{CX-70}" y="730" width="140" height="2.5"/>
-    <text x="{CX+2}" y="776" font-size="28" letter-spacing="5">DJ SETS  ·  FASHION  ·  FOOD  ·  DRINKS</text>
+<g id="text" fill="url(#ink)" text-anchor="middle" transform="translate(0 -75)">
+  <text id="celebrating" x="{CX-7}" y="262" font-family="Cinzel" font-weight="500" font-size="40" letter-spacing="14">CELEBRATING</text>
+  <image id="anniversary-3d" href="headline-3d.png" xlink:href="headline-3d.png" x="{CX-410}" y="306" width="820" height="172"/>
+  <rect x="{CX-140}" y="{306+172+44}" width="96" height="2"/>
+  <rect x="{CX+44}" y="{306+172+44}" width="96" height="2"/>
+  <text id="of" x="{CX-3}" y="{306+172+56}" font-family="Times New Roman" font-size="32" letter-spacing="6">OF</text>
+  <text id="je-golden" x="{CX-5}" y="{306+172+154}" font-family="Prida65" font-size="62" letter-spacing="10">JE GOLDEN</text>
+  <g id="details" font-family="Cinzel">
+    <rect x="{CX-1}" y="690" width="2" height="78"/>
+    <text x="{CX-30}" y="720" text-anchor="end" font-size="27" font-weight="700" letter-spacing="3">FOG ORIGINALS</text>
+    <text x="{CX-30}" y="756" text-anchor="end" font-size="22" font-weight="500" letter-spacing="3">LEKKI, LAGOS</text>
+    <text x="{CX+30}" y="720" text-anchor="start" font-size="27" font-weight="700" letter-spacing="3">27.12.2026</text>
+    <text x="{CX+30}" y="756" text-anchor="start" font-size="22" font-weight="500" letter-spacing="3">SUNDAY · 3:00 PM</text>
+      <rect x="{CX-60}" y="800" width="120" height="1.5"/>
+    <text x="{CX+2}" y="840" font-size="22" font-weight="500" letter-spacing="5">DJ SETS  ·  FASHION  ·  FOOD  ·  DRINKS</text>
   </g>
 </g>
 </svg>
