@@ -20,7 +20,7 @@ svg=f'''<?xml version="1.0" encoding="UTF-8"?>
 </defs>
 <image id="key-visual" href="{BG}" xlink:href="{BG}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>
 <g id="text" fill="url(#ink)" text-anchor="middle">
-  <text id="celebrating" x="{CX}" y="290" font-family="Cormorant Garamond" font-weight="500" font-size="150" letter-spacing="3">Celebrating</text>
+  <text id="celebrating" x="{CX-11}" y="285" font-family="Cinzel" font-weight="500" font-size="96" letter-spacing="22">CELEBRATING</text>
   <text id="anniversary" x="{CX-6}" y="460" font-family="Times New Roman" font-weight="700" font-size="104" letter-spacing="12" fill="url(#chrome)" stroke="#3A3F46" stroke-width="1.6" paint-order="stroke" filter="url(#lift)">1ST YEAR ANNIVERSARY</text>
   <rect x="{CX-260}" y="545" width="180" height="2.5"/>
   <rect x="{CX+80}" y="545" width="180" height="2.5"/>
