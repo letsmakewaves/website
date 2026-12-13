@@ -3,6 +3,7 @@ import sys, os
 HERE=os.path.dirname(os.path.abspath(__file__))
 BG=sys.argv[1] if len(sys.argv)>1 else "step2-silver-scene-4x5.png"
 W,H=1760,2200; CX=880
+X0,W1=110,350  # left margin; width of "FOG ORIGINALS" at 37px
 INK1,INK2="#6B7079","#23262B"   # graphite-silver gradient for legibility on the light silver
 svg=f'''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
@@ -29,12 +30,12 @@ svg=f'''<?xml version="1.0" encoding="UTF-8"?>
   <rect x="{CX-60}" y="690" width="120" height="1.5"/>
   <text id="highlights" x="{CX+2}" y="742" font-family="Cinzel" font-size="30" font-weight="500" letter-spacing="5">DJ SETS  ·  FASHION  ·  FOOD  ·  DRINKS</text>
 </g>
-<g id="details" fill="url(#ink)" font-family="Cinzel">
-  <rect x="406" y="2000" width="2" height="78"/>
-  <text x="110" y="2030" font-size="27" font-weight="700" letter-spacing="3">FOG ORIGINALS</text>
-  <text x="110" y="2066" font-size="22" font-weight="500" letter-spacing="3">LEKKI, LAGOS</text>
-  <text x="436" y="2030" font-size="27" font-weight="700" letter-spacing="3">27.12.2026</text>
-  <text x="436" y="2066" font-size="22" font-weight="500" letter-spacing="3">SUNDAY · 3:00 PM</text>
+<g id="details" fill="#1E2126" font-family="Cinzel" font-weight="700">
+  <rect x="{X0+W1+30}" y="1978" width="3" height="104"/>
+  <text x="{X0}" y="2018" font-size="37" letter-spacing="3">FOG ORIGINALS</text>
+  <text x="{X0}" y="2066" font-size="30" letter-spacing="3">LEKKI, LAGOS</text>
+  <text x="{X0+W1+63}" y="2018" font-size="37" letter-spacing="3">27.12.2026</text>
+  <text x="{X0+W1+63}" y="2066" font-size="30" letter-spacing="3">SUNDAY · 3:00 PM</text>
 </g>
 </svg>
 '''
