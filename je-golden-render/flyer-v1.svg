@@ -20,14 +20,16 @@
   <rect x="924" y="522" width="96" height="2"/>
   <text id="of" x="877" y="534" font-family="Times New Roman" font-size="32" letter-spacing="6">OF</text>
   <text id="je-golden" x="875" y="632" font-family="Prida65" font-size="62" letter-spacing="10">JE GOLDEN</text>
-  <rect x="820" y="690" width="120" height="1.5"/>
-  <text id="highlights" x="882" y="742" font-family="Cinzel" font-size="30" font-weight="500" letter-spacing="5">DJ SETS  ·  FASHION  ·  FOOD  ·  DRINKS</text>
+  <g id="details" fill="#1E2126" font-weight="700" font-family="Cinzel">
+    <rect x="878.5" y="676" width="3" height="96"/>
+    <text x="848" y="712" text-anchor="end" font-size="34" letter-spacing="3">FOG ORIGINALS</text>
+    <text x="848" y="756" text-anchor="end" font-size="28" letter-spacing="3">LEKKI, LAGOS</text>
+    <text x="912" y="712" text-anchor="start" font-size="34" letter-spacing="3">27.12.2026</text>
+    <text x="912" y="756" text-anchor="start" font-size="28" letter-spacing="3">SUNDAY · 3:00 PM</text>
+  </g>
 </g>
-<g id="details" fill="#1E2126" font-family="Cinzel" font-weight="700">
-  <rect x="490" y="1978" width="3" height="104"/>
-  <text x="110" y="2018" font-size="37" letter-spacing="3">FOG ORIGINALS</text>
-  <text x="110" y="2066" font-size="30" letter-spacing="3">LEKKI, LAGOS</text>
-  <text x="523" y="2018" font-size="37" letter-spacing="3">27.12.2026</text>
-  <text x="523" y="2066" font-size="30" letter-spacing="3">SUNDAY · 3:00 PM</text>
+<g id="highlights" fill="#1E2126" font-family="Cinzel" font-weight="700">
+  <text x="110" y="2018" font-size="34" letter-spacing="4">DJ SETS  ·  FASHION  ·  FOOD  ·  DRINKS</text>
+  <text x="110" y="2066" font-size="28" letter-spacing="6">EVERYONE IS WELCOME</text>
 </g>
 </svg>

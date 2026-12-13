@@ -3,7 +3,7 @@ import sys, os
 HERE=os.path.dirname(os.path.abspath(__file__))
 BG=sys.argv[1] if len(sys.argv)>1 else "step2-silver-scene-4x5.png"
 W,H=1760,2200; CX=880
-X0,W1=110,350  # left margin; width of "FOG ORIGINALS" at 37px
+X0=110  # left margin of the bottom-left block
 INK1,INK2="#6B7079","#23262B"   # graphite-silver gradient for legibility on the light silver
 svg=f'''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
@@ -27,15 +27,17 @@ svg=f'''<?xml version="1.0" encoding="UTF-8"?>
   <rect x="{CX+44}" y="{306+172+44}" width="96" height="2"/>
   <text id="of" x="{CX-3}" y="{306+172+56}" font-family="Times New Roman" font-size="32" letter-spacing="6">OF</text>
   <text id="je-golden" x="{CX-5}" y="{306+172+154}" font-family="Prida65" font-size="62" letter-spacing="10">JE GOLDEN</text>
-  <rect x="{CX-60}" y="690" width="120" height="1.5"/>
-  <text id="highlights" x="{CX+2}" y="742" font-family="Cinzel" font-size="30" font-weight="500" letter-spacing="5">DJ SETS  ·  FASHION  ·  FOOD  ·  DRINKS</text>
+  <g id="details" fill="#1E2126" font-weight="700" font-family="Cinzel">
+    <rect x="{CX-1.5}" y="676" width="3" height="96"/>
+    <text x="{CX-32}" y="712" text-anchor="end" font-size="34" letter-spacing="3">FOG ORIGINALS</text>
+    <text x="{CX-32}" y="756" text-anchor="end" font-size="28" letter-spacing="3">LEKKI, LAGOS</text>
+    <text x="{CX+32}" y="712" text-anchor="start" font-size="34" letter-spacing="3">27.12.2026</text>
+    <text x="{CX+32}" y="756" text-anchor="start" font-size="28" letter-spacing="3">SUNDAY · 3:00 PM</text>
+  </g>
 </g>
-<g id="details" fill="#1E2126" font-family="Cinzel" font-weight="700">
-  <rect x="{X0+W1+30}" y="1978" width="3" height="104"/>
-  <text x="{X0}" y="2018" font-size="37" letter-spacing="3">FOG ORIGINALS</text>
-  <text x="{X0}" y="2066" font-size="30" letter-spacing="3">LEKKI, LAGOS</text>
-  <text x="{X0+W1+63}" y="2018" font-size="37" letter-spacing="3">27.12.2026</text>
-  <text x="{X0+W1+63}" y="2066" font-size="30" letter-spacing="3">SUNDAY · 3:00 PM</text>
+<g id="highlights" fill="#1E2126" font-family="Cinzel" font-weight="700">
+  <text x="{X0}" y="2018" font-size="34" letter-spacing="4">DJ SETS  ·  FASHION  ·  FOOD  ·  DRINKS</text>
+  <text x="{X0}" y="2066" font-size="28" letter-spacing="6">EVERYONE IS WELCOME</text>
 </g>
 </svg>
 '''
