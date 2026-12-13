@@ -19,13 +19,20 @@ svg=f'''<?xml version="1.0" encoding="UTF-8"?>
   <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{INK1}"/><stop offset="1" stop-color="{INK2}"/></linearGradient>
 </defs>
 <image id="key-visual" href="{BG}" xlink:href="{BG}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>
-<g id="text" fill="url(#ink)" text-anchor="middle">
+<g id="text" fill="url(#ink)" text-anchor="middle" transform="translate(0 -40)">
   <text id="celebrating" x="{CX-7}" y="262" font-family="Cinzel" font-weight="500" font-size="40" letter-spacing="14">CELEBRATING</text>
   <image id="anniversary-3d" href="headline-3d.png" xlink:href="headline-3d.png" x="{CX-410}" y="306" width="820" height="172"/>
   <rect x="{CX-140}" y="{306+172+44}" width="96" height="2"/>
   <rect x="{CX+44}" y="{306+172+44}" width="96" height="2"/>
   <text id="of" x="{CX-3}" y="{306+172+56}" font-family="Times New Roman" font-size="32" letter-spacing="6">OF</text>
   <text id="je-golden" x="{CX-5}" y="{306+172+154}" font-family="Prida65" font-size="62" letter-spacing="10">JE GOLDEN</text>
+  <g id="details" font-family="Cinzel">
+    <rect x="{CX-1}" y="690" width="2" height="78"/>
+    <text x="{CX-30}" y="720" text-anchor="end" font-size="27" font-weight="700" letter-spacing="3">FOG ORIGINALS</text>
+    <text x="{CX-30}" y="756" text-anchor="end" font-size="22" font-weight="500" letter-spacing="3">LEKKI, LAGOS</text>
+    <text x="{CX+30}" y="720" text-anchor="start" font-size="27" font-weight="700" letter-spacing="3">27.12.2026</text>
+    <text x="{CX+30}" y="756" text-anchor="start" font-size="22" font-weight="500" letter-spacing="3">SUNDAY · 3:00 PM</text>
+  </g>
 </g>
 </svg>
 '''
