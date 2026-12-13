@@ -36,8 +36,8 @@ svg=f'''<?xml version="1.0" encoding="UTF-8"?>
   </g>
 </g>
 <g id="highlights" fill="#1E2126" font-family="Cinzel" font-weight="700">
-  <text x="{X0}" y="2018" font-size="34" letter-spacing="4">DJ SETS  ·  FASHION  ·  FOOD  ·  DRINKS</text>
-  <text x="{X0}" y="2066" font-size="28" letter-spacing="6">EVERYONE IS WELCOME</text>
+  <text x="{X0}" y="2030" font-size="25" letter-spacing="4">DJ SETS  ·  FASHION  ·  FOOD  ·  DRINKS</text>
+  <text x="{X0}" y="2064" font-size="20" letter-spacing="6">EVERYONE IS WELCOME</text>
 </g>
 </svg>
 '''
