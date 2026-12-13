@@ -19,7 +19,7 @@
   <rect x="740" y="522" width="96" height="2"/>
   <rect x="924" y="522" width="96" height="2"/>
   <text id="of" x="877" y="534" font-family="Times New Roman" font-size="32" letter-spacing="6">OF</text>
-  <text id="je-golden" x="875" y="646" font-family="Prida65" font-size="84" letter-spacing="12">JE GOLDEN</text>
+  <text id="je-golden" x="875" y="620" font-family="Prida65" font-size="84" letter-spacing="12">JE GOLDEN</text>
   <g id="details" fill="#1E2126" font-weight="700" font-family="Cinzel">
     <rect x="878.5" y="692" width="3" height="96"/>
     <text x="848" y="728" text-anchor="end" font-size="34" letter-spacing="3">FOG ORIGINALS</text>

@@ -26,7 +26,7 @@ svg=f'''<?xml version="1.0" encoding="UTF-8"?>
   <rect x="{CX-140}" y="{306+172+44}" width="96" height="2"/>
   <rect x="{CX+44}" y="{306+172+44}" width="96" height="2"/>
   <text id="of" x="{CX-3}" y="{306+172+56}" font-family="Times New Roman" font-size="32" letter-spacing="6">OF</text>
-  <text id="je-golden" x="{CX-5}" y="{306+172+168}" font-family="Prida65" font-size="84" letter-spacing="12">JE GOLDEN</text>
+  <text id="je-golden" x="{CX-5}" y="{306+172+142}" font-family="Prida65" font-size="84" letter-spacing="12">JE GOLDEN</text>
   <g id="details" fill="#1E2126" font-weight="700" font-family="Cinzel">
     <rect x="{CX-1.5}" y="692" width="3" height="96"/>
     <text x="{CX-32}" y="728" text-anchor="end" font-size="34" letter-spacing="3">FOG ORIGINALS</text>
