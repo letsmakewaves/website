@@ -1,7 +1,7 @@
 """Flyer v3: text over the front-view key visual. Layout in 1760x2200 units; exported at 2x (3520x4400)."""
 import sys, os
 HERE=os.path.dirname(os.path.abspath(__file__))
-BG=sys.argv[1] if len(sys.argv)>1 else "front-view-scene-v2.png"
+BG=sys.argv[1] if len(sys.argv)>1 else "front-view-scene-v2-soft.png"
 W,H=1760,2200; CX=880
 X0=110  # left margin of the bottom-left block
 INK1,INK2="#6B7079","#23262B"   # graphite-silver gradient for legibility on the light silver
@@ -20,19 +20,19 @@ svg=f'''<?xml version="1.0" encoding="UTF-8"?>
   <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{INK1}"/><stop offset="1" stop-color="{INK2}"/></linearGradient>
 </defs>
 <image id="key-visual" href="{BG}" xlink:href="{BG}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>
-<g id="text" fill="url(#ink)" text-anchor="middle" transform="translate(0 -105)">
+<g id="text" fill="url(#ink)" text-anchor="middle" transform="translate(0 -150)">
   <text id="celebrating" x="{CX-7}" y="262" font-family="Cinzel" font-weight="500" font-size="40" letter-spacing="14">CELEBRATING</text>
   <image id="anniversary-3d" href="headline-3d.png" xlink:href="headline-3d.png" x="{CX-410}" y="306" width="820" height="172"/>
   <rect x="{CX-140}" y="{306+172+44}" width="96" height="2"/>
   <rect x="{CX+44}" y="{306+172+44}" width="96" height="2"/>
   <text id="of" x="{CX-3}" y="{306+172+56}" font-family="Times New Roman" font-size="32" letter-spacing="6">OF</text>
-  <text id="je-golden" x="{CX-5}" y="{306+172+154}" font-family="Prida65" font-size="62" letter-spacing="10">JE GOLDEN</text>
+  <text id="je-golden" x="{CX-5}" y="{306+172+168}" font-family="Prida65" font-size="84" letter-spacing="12">JE GOLDEN</text>
   <g id="details" fill="#1E2126" font-weight="700" font-family="Cinzel">
-    <rect x="{CX-1.5}" y="676" width="3" height="96"/>
-    <text x="{CX-32}" y="712" text-anchor="end" font-size="34" letter-spacing="3">FOG ORIGINALS</text>
-    <text x="{CX-32}" y="756" text-anchor="end" font-size="28" font-weight="500" letter-spacing="3">LEKKI, LAGOS</text>
-    <text x="{CX+32}" y="712" text-anchor="start" font-size="34" letter-spacing="3">27.12.2026</text>
-    <text x="{CX+32}" y="756" text-anchor="start" font-size="28" font-weight="500" letter-spacing="3">SUNDAY · 3:00 PM</text>
+    <rect x="{CX-1.5}" y="692" width="3" height="96"/>
+    <text x="{CX-32}" y="728" text-anchor="end" font-size="34" letter-spacing="3">FOG ORIGINALS</text>
+    <text x="{CX-32}" y="772" text-anchor="end" font-size="28" font-weight="500" letter-spacing="3">LEKKI, LAGOS</text>
+    <text x="{CX+32}" y="728" text-anchor="start" font-size="34" letter-spacing="3">27.12.2026</text>
+    <text x="{CX+32}" y="772" text-anchor="start" font-size="28" font-weight="500" letter-spacing="3">SUNDAY · 3:00 PM</text>
   </g>
 </g>
 <g id="highlights" fill="#1E2126" font-family="Cinzel" font-weight="700" text-anchor="middle">
