@@ -12,7 +12,7 @@
   </filter>
   <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7079"/><stop offset="1" stop-color="#23262B"/></linearGradient>
 </defs>
-<image id="key-visual" href="front-view-scene-v2-soft.png" xlink:href="front-view-scene-v2-soft.png" x="0" y="0" width="1760" height="2200" preserveAspectRatio="xMidYMid slice"/>
+<image id="key-visual" href="front-view-scene-v2-soft-4k.png" xlink:href="front-view-scene-v2-soft-4k.png" x="0" y="0" width="1760" height="2200" preserveAspectRatio="xMidYMid slice"/>
 <g id="text" fill="url(#ink)" text-anchor="middle" transform="translate(0 -150)">
   <text id="celebrating" x="873" y="262" font-family="Cinzel" font-weight="500" font-size="40" letter-spacing="14">CELEBRATING</text>
   <image id="anniversary-3d" href="headline-3d.png" xlink:href="headline-3d.png" x="470" y="306" width="820" height="172"/>
