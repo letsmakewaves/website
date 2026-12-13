@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<rect id="background" width="1080" height="1350" fill="#E9E1CF"/>
+<path id="stripe-1" fill="#7A1E2B" d="M 600 0 C 720 150 880 250 1080 290 L 1080 360 C 850 320 680 200 540 0 Z"/><path id="stripe-2" fill="#7A1E2B" opacity="0.6" d="M 790 0 C 870 90 960 140 1080 165 L 1080 200 C 940 175 840 115 755 0 Z"/><path id="stripe-3" fill="#7A1E2B" d="M 0 1290 C 160 1300 300 1325 380 1350 L 300 1350 C 220 1330 120 1315 0 1310 Z"/>
+<text x="90.0" y="150" font-family="Prida65" font-size="54" fill="#141414" text-anchor="start" letter-spacing="8" >JE GOLDEN</text>
+<rect x="90" y="185" width="70" height="3" fill="#7A1E2B"/>
+<text x="70" y="760" font-family="Times New Roman" font-size="640" font-weight="700" font-style="italic" fill="#141414">1</text>
+<text x="400.0" y="520" font-family="Times New Roman" font-size="120" fill="#141414" text-anchor="start" letter-spacing="0" font-style="italic">Year</text>
+<text x="400.0" y="610" font-family="Times New Roman" font-size="42" fill="#7A1E2B" text-anchor="start" letter-spacing="8" >ANNIVERSARY</text>
+<text x="90.0" y="880" font-family="Times New Roman" font-size="44" fill="#141414" text-anchor="start" letter-spacing="0" font-style="italic">Celebrating a year of style, story</text>
+<text x="90.0" y="935" font-family="Times New Roman" font-size="44" fill="#141414" text-anchor="start" letter-spacing="0" font-style="italic">and the community behind the gold.</text>
+<rect x="90" y="1010" width="900" height="1.5" fill="#141414"/>
+<text x="90.0" y="1070" font-family="Times New Roman" font-size="18" fill="#7A1E2B" text-anchor="start" letter-spacing="6" >DATE</text>
+<text x="90.0" y="1115" font-family="Times New Roman" font-size="32" fill="#141414" text-anchor="start" letter-spacing="0" >Sun, 27th December</text>
+<text x="410.0" y="1070" font-family="Times New Roman" font-size="18" fill="#7A1E2B" text-anchor="start" letter-spacing="6" >TIME</text>
+<text x="410.0" y="1115" font-family="Times New Roman" font-size="32" fill="#141414" text-anchor="start" letter-spacing="0" >3:00 PM</text>
+<text x="730.0" y="1070" font-family="Times New Roman" font-size="18" fill="#7A1E2B" text-anchor="start" letter-spacing="6" >VENUE</text>
+<text x="730.0" y="1115" font-family="Times New Roman" font-size="32" fill="#141414" text-anchor="start" letter-spacing="0" >FOG Originals</text>
+<text x="730.0" y="1155" font-family="Times New Roman" font-size="32" fill="#141414" text-anchor="start" letter-spacing="0" >Lekki, Lagos</text>
+<rect x="90" y="1210" width="900" height="1.5" fill="#141414"/>
+</svg>
