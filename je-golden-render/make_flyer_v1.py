@@ -30,14 +30,15 @@ svg=f'''<?xml version="1.0" encoding="UTF-8"?>
   <g id="details" fill="#1E2126" font-weight="700" font-family="Cinzel">
     <rect x="{CX-1.5}" y="676" width="3" height="96"/>
     <text x="{CX-32}" y="712" text-anchor="end" font-size="34" letter-spacing="3">FOG ORIGINALS</text>
-    <text x="{CX-32}" y="756" text-anchor="end" font-size="28" letter-spacing="3">LEKKI, LAGOS</text>
+    <text x="{CX-32}" y="756" text-anchor="end" font-size="28" font-weight="500" letter-spacing="3">LEKKI, LAGOS</text>
     <text x="{CX+32}" y="712" text-anchor="start" font-size="34" letter-spacing="3">27.12.2026</text>
-    <text x="{CX+32}" y="756" text-anchor="start" font-size="28" letter-spacing="3">SUNDAY · 3:00 PM</text>
+    <text x="{CX+32}" y="756" text-anchor="start" font-size="28" font-weight="500" letter-spacing="3">SUNDAY · 3:00 PM</text>
   </g>
 </g>
 <g id="highlights" fill="#1E2126" font-family="Cinzel" font-weight="700">
-  <text x="{X0}" y="2030" font-size="25" letter-spacing="4">DJ SETS  ·  FASHION  ·  FOOD  ·  DRINKS</text>
-  <text x="{X0}" y="2064" font-size="20" letter-spacing="6">EVERYONE IS WELCOME</text>
+  <text x="{X0}" y="1986" font-size="34" letter-spacing="4">DJ SETS  ·  FASHION</text>
+  <text x="{X0}" y="2032" font-size="34" letter-spacing="4">FOOD  ·  DRINKS</text>
+  <text x="{X0}" y="2076" font-size="27" letter-spacing="6">EVERYONE IS WELCOME</text>
 </g>
 </svg>
 '''
