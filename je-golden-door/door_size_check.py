@@ -1,12 +1,12 @@
 """To-scale check of the door decal on one door of the Mercedes 190 SL, beside a 1.78 m man.
-1 px = 1 mm. Door sizes are estimates for a 190 SL (measure the real car before printing).
+1 px = 1 mm. Door size measured from a 190 SL scale drawing (getoutlines.com, CC), scaled by the 2400 mm wheelbase.
 Writes door-size-check.svg; render with Playwright."""
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 BG, CAR, EDGE, RED = '#EEF0F2', '#B9C3CC', '#6F7A85', '#C0392B'
 
-DOOR_L = 1050            # door length along the body, mm (est.)
-SILL, BELT = 300, 860    # bottom edge and beltline of the door above the ground, mm (est.)
+DOOR_L = 1060            # door length at mid-height, mm (111 cm at its widest, 89 cm along the bottom edge)
+SILL, BELT = 320, 840    # bottom and top edge of the door above the ground, mm
 DOOR_H = BELT - SILL
 MAN = 1780
 
@@ -63,7 +63,7 @@ side = (DOOR_L - DW) / 2
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Liberation Sans, Arial, sans-serif">',
      f'<rect width="{W}" height="{H}" fill="{BG}"/>',
      f'<text x="60" y="110" font-size="64" font-weight="700" fill="#22262C">JE GOLDEN door decal — size on the 190 SL door (to scale)</text>',
-     f'<text x="60" y="170" font-size="36" fill="#4A5059">Decal {DW/10:.0f} × {DH/10:.0f} cm ({inch(DW)} × {inch(DH)})  ·  one door only  ·  man {MAN/10:.0f} cm  ·  door sizes are estimates: measure the real door</text>']
+     f'<text x="60" y="170" font-size="36" fill="#4A5059">Decal {DW/10:.0f} × {DH/10:.0f} cm ({inch(DW)} × {inch(DH)})  ·  one door only  ·  man {MAN/10:.0f} cm  ·  door measured from a scale drawing (±3 cm)</text>']
 
 # body around the door (simplified side view, front of car to the left)
 fw0, rq1 = DX - 700, DX1 + 750
@@ -89,9 +89,9 @@ o.append(vdim(dec_x + DW + 45, dec_top, db, f'{DH/10:.0f} cm ({inch(DH)})'))
 o.append(hdim(DX, dec_x, db + 140, f'{side/10:.0f} cm', above=False))
 o.append(hdim(dec_x + DW, DX1, db + 140, f'{side/10:.0f} cm', above=False))
 o.append(vdim(DX + 60, DTOP, dec_top, f'{gap_top/10:.0f} cm', 'right'))
-o.append(hdim(DX, DX1, DBOT + 70, f'door ≈ {DOOR_L/10:.0f} cm ({inch(DOOR_L)})', above=False))
-o.append(vdim(DX1 + 60, DTOP, DBOT, f'door panel ≈ {DOOR_H/10:.0f} cm', 'right'))
-o.append(vdim(rq1 + 70, GROUND - BELT, GROUND, f'beltline ≈ {BELT/10:.0f} cm', 'right'))
+o.append(hdim(DX, DX1, DBOT + 70, f'door ≈ {DOOR_L/10:.0f} cm ({inch(DOOR_L)}) at mid-height', above=False))
+o.append(vdim(DX1 + 60, DTOP, DBOT, f'door height ≈ {DOOR_H/10:.0f} cm', 'right'))
+o.append(vdim(rq1 + 70, GROUND - BELT, GROUND, f'top of door ≈ {BELT/10:.0f} cm', 'right'))
 
 # man
 mx = 330
