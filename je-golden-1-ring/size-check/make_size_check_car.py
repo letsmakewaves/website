@@ -4,7 +4,8 @@ The car is the 190 SL scale drawing from getoutlines.com (CC), scaled by its 240
 The "1" stands where the bottom box used to be: its base on the body line at the back seat
 (~87 cm from the ground), with boxes stacked round it like a Christmas tree.
 Writes size-check-car.svg; render with Playwright."""
-import re, os, io, base64
+import re, os, io, base64, sys
+BOXES = '--no-boxes' not in sys.argv
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -115,7 +116,7 @@ carx = ax0 + 520
 cx1 = carx + 322 * K                    # the back seat, just behind the door (drawing x ≈ 322)
 base_y = GROUND - BASE * PX
 tr, th = tree(cx1, base_y, TIERS)
-o.append(tr)
+if BOXES: o.append(tr)
 o.append(f'<image x="{carx:.1f}" y="{GROUND-gy:.1f}" width="{cw:.1f}" height="{ch:.1f}" href="data:image/png;base64,{b64}"/>')
 g, ew, eh = emblem(cx1, base_y, H1); o.append(g)
 top_y = base_y - eh
@@ -124,9 +125,9 @@ o.append(vdim(cx1 - ew/2 - 40, base_y, GROUND, f'≈ {BASE*100:.0f} cm', 'left')
 o.append(vdim(carx + cw + 30, top_y, GROUND, f'top ≈ {(BASE+H1):.2f} m', 'right'))
 o.append(f'<line x1="{cx1-ew/2-60}" y1="{base_y}" x2="{cx1+ew/2+60}" y2="{base_y}" stroke="{RED}" stroke-width="3" stroke-dasharray="10 8"/>')
 o.append(lab(cx1 - ew/2 - 70, base_y - 30, 'base of the "1"', 'end', 28, 700))
-o.append(lab(cx1 - ew/2 - 70, base_y + 4, '(where the bottom box was)', 'end', 24, 400))
-o.append(lab(cx1 - 0.65*PX - 15, base_y - 0.48*PX, 'boxes round the "1"', 'end', 26, 700, '#7A6A45'))
-o.append(lab(cx1 - 0.65*PX - 15, base_y - 0.48*PX + 30, '(like a Christmas tree)', 'end', 24, 400, '#7A6A45'))
+o.append(lab(cx1 - ew/2 - 70, base_y + 4, '(where the bottom box was)' if BOXES else '(on the body line at the back seat)', 'end', 24, 400))
+if BOXES: o.append(lab(cx1 - 0.65*PX - 15, base_y - 0.48*PX, 'boxes round the "1"', 'end', 26, 700, '#7A6A45'))
+if BOXES: o.append(lab(cx1 - 0.65*PX - 15, base_y - 0.48*PX + 30, '(like a Christmas tree)', 'end', 24, 400, '#7A6A45'))
 o.append(f'<text x="{carx + cw*0.62:.1f}" y="{GROUND+45}" text-anchor="middle" font-size="26" fill="#4A5059">190 SL · 4.29 m long · 2.40 m wheelbase</text>')
 o.append(f'<line x1="{ax0}" y1="{GROUND}" x2="{ax1}" y2="{GROUND}" stroke="#22262C" stroke-width="4"/>')
 o.append(f'<text x="{(ax0+ax1)/2}" y="{GROUND+105}" text-anchor="middle" font-size="40" font-weight="700" fill="#22262C">A · Side view</text>')
@@ -140,7 +141,7 @@ o.append(grid(bx0, bx1, GROUND, 2.5))
 rx = bx0 + 200
 rcx = rx + (215 - rear_box[0]) * K
 tr2, _ = tree(rcx, base_y, TIERS)
-o.append(tr2)
+if BOXES: o.append(tr2)
 o.append(f'<image x="{rx:.1f}" y="{GROUND-rgy:.1f}" width="{rw:.1f}" height="{rh:.1f}" href="data:image/png;base64,{b64r}"/>')
 g2, ew2, eh2 = emblem(rcx, base_y, H1); o.append(g2)
 o.append(hdim(rcx - ew2/2, rcx + ew2/2, top_y - 30, '100 cm'))
@@ -149,5 +150,5 @@ o.append(vdim(rx + rw + 30, top_y, GROUND, f'≈ {(BASE+H1):.2f} m', 'right'))
 o.append(f'<line x1="{bx0}" y1="{GROUND}" x2="{bx1}" y2="{GROUND}" stroke="#22262C" stroke-width="4"/>')
 o.append(f'<text x="{(bx0+bx1)/2}" y="{GROUND+105}" text-anchor="middle" font-size="40" font-weight="700" fill="#22262C">B · From the back</text>')
 o.append('</svg>')
-open(os.path.join(HERE, 'size-check-car.svg'), 'w').write('\n'.join(o))
+open(os.path.join(HERE, 'size-check-car.svg' if BOXES else 'size-check-car-no-boxes.svg'), 'w').write('\n'.join(o))
 print('W', W, 'used', bx1, 'top of 1', BASE + H1)
