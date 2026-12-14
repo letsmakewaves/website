@@ -6,6 +6,7 @@ The "1" stands where the bottom box used to be: its base on the body line at the
 Writes size-check-car.svg; render with Playwright."""
 import re, os, io, base64, sys
 BOXES = '--no-boxes' not in sys.argv
+REAR = '--no-rear' not in sys.argv
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -130,25 +131,30 @@ if BOXES: o.append(lab(cx1 - 0.65*PX - 15, base_y - 0.48*PX, 'boxes round the "1
 if BOXES: o.append(lab(cx1 - 0.65*PX - 15, base_y - 0.48*PX + 30, '(like a Christmas tree)', 'end', 24, 400, '#7A6A45'))
 o.append(f'<text x="{carx + cw*0.38:.1f}" y="{GROUND+45}" text-anchor="middle" font-size="26" fill="#4A5059">190 SL · 4.29 m long · 2.40 m wheelbase</text>')
 o.append(f'<line x1="{ax0}" y1="{GROUND}" x2="{ax1}" y2="{GROUND}" stroke="#22262C" stroke-width="4"/>')
-o.append(f'<text x="{(ax0+ax1)/2}" y="{GROUND+105}" text-anchor="middle" font-size="40" font-weight="700" fill="#22262C">A · Side view</text>')
+o.append(f'<text x="{(ax0+ax1)/2}" y="{GROUND+105}" text-anchor="middle" font-size="40" font-weight="700" fill="#22262C">{'A · Side view' if REAR else 'Side view'}</text>')
 
 # ---- Panel B: rear view (does 100 cm fit across the car?) --------------------------
-bx0 = ax1 + 80
-rear_box = (30, 615, 402, 873)
-b64r, rw, rh, rgy = car_png(rear_box, 871)
-bx1 = min(W - 40, bx0 + rw + 420)
-o.append(grid(bx0, bx1, GROUND, 2.5))
-rx = bx0 + 200
-rcx = rx + (215 - rear_box[0]) * K
-tr2, _ = tree(rcx, base_y, TIERS)
-if BOXES: o.append(tr2)
-o.append(f'<image x="{rx:.1f}" y="{GROUND-rgy:.1f}" width="{rw:.1f}" height="{rh:.1f}" href="data:image/png;base64,{b64r}"/>')
-g2, ew2, eh2 = emblem(rcx, base_y, H1); o.append(g2)
-o.append(hdim(rcx - ew2/2, rcx + ew2/2, top_y - 30, '100 cm'))
-o.append(lab(rcx, GROUND + 45, 'car 174 cm wide', 'middle', 26, 400, '#4A5059'))
-o.append(vdim(rx + rw + 30, top_y, GROUND, f'≈ {(BASE+H1):.2f} m', 'right'))
-o.append(f'<line x1="{bx0}" y1="{GROUND}" x2="{bx1}" y2="{GROUND}" stroke="#22262C" stroke-width="4"/>')
-o.append(f'<text x="{(bx0+bx1)/2}" y="{GROUND+105}" text-anchor="middle" font-size="40" font-weight="700" fill="#22262C">B · From the back</text>')
+if REAR:
+    bx0 = ax1 + 80
+    rear_box = (30, 615, 402, 873)
+    b64r, rw, rh, rgy = car_png(rear_box, 871)
+    bx1 = min(W - 40, bx0 + rw + 420)
+    o.append(grid(bx0, bx1, GROUND, 2.5))
+    rx = bx0 + 200
+    rcx = rx + (215 - rear_box[0]) * K
+    tr2, _ = tree(rcx, base_y, TIERS)
+    if BOXES: o.append(tr2)
+    o.append(f'<image x="{rx:.1f}" y="{GROUND-rgy:.1f}" width="{rw:.1f}" height="{rh:.1f}" href="data:image/png;base64,{b64r}"/>')
+    g2, ew2, eh2 = emblem(rcx, base_y, H1); o.append(g2)
+    o.append(hdim(rcx - ew2/2, rcx + ew2/2, top_y - 30, '100 cm'))
+    o.append(lab(rcx, GROUND + 45, 'car 174 cm wide', 'middle', 26, 400, '#4A5059'))
+    o.append(vdim(rx + rw + 30, top_y, GROUND, f'≈ {(BASE+H1):.2f} m', 'right'))
+    o.append(f'<line x1="{bx0}" y1="{GROUND}" x2="{bx1}" y2="{GROUND}" stroke="#22262C" stroke-width="4"/>')
+    o.append(f'<text x="{(bx0+bx1)/2}" y="{GROUND+105}" text-anchor="middle" font-size="40" font-weight="700" fill="#22262C">B · From the back</text>')
 o.append('</svg>')
-open(os.path.join(HERE, 'size-check-car.svg' if BOXES else 'size-check-car-no-boxes.svg'), 'w').write('\n'.join(o))
-print('W', W, 'used', bx1, 'top of 1', BASE + H1)
+if not REAR:
+    W2 = int(ax1 + 60)
+    o[0] = o[0].replace(f'width="{W}"', f'width="{W2}"').replace(f'viewBox="0 0 {W} {H}"', f'viewBox="0 0 {W2} {H}"')
+    o[1] = o[1].replace(f'width="{W}"', f'width="{W2}"')
+open(os.path.join(HERE, 'size-check-car' + ('' if BOXES else '-no-boxes') + ('' if REAR else '-side-only') + '.svg'), 'w').write('\n'.join(o))
+print('top of 1', BASE + H1)
