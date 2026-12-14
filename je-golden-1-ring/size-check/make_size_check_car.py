@@ -113,11 +113,11 @@ o.append(grid(ax0, ax1, GROUND, 2.5))
 mx = ax0 + 330
 o.append(man(mx, GROUND, MAN)); o.append(vdim(mx - 170, GROUND - MAN*PX, GROUND, f'{MAN*100:.0f} cm', 'left'))
 carx = ax0 + 520
-cx1 = carx + 322 * K                    # the back seat, just behind the door (drawing x ≈ 322)
+cx1 = carx + cw - 322 * K               # the back seat, just behind the door (drawing x ≈ 322); car drawn mirrored, front to the left
 base_y = GROUND - BASE * PX
 tr, th = tree(cx1, base_y, TIERS)
 if BOXES: o.append(tr)
-o.append(f'<image x="{carx:.1f}" y="{GROUND-gy:.1f}" width="{cw:.1f}" height="{ch:.1f}" href="data:image/png;base64,{b64}"/>')
+o.append(f'<image transform="translate({2*carx+cw:.1f} 0) scale(-1 1)" x="{carx:.1f}" y="{GROUND-gy:.1f}" width="{cw:.1f}" height="{ch:.1f}" href="data:image/png;base64,{b64}"/>')
 g, ew, eh = emblem(cx1, base_y, H1); o.append(g)
 top_y = base_y - eh
 o.append(vdim(cx1 + ew/2 + 40, top_y, base_y, '3 ft (91 cm)', 'right'))
@@ -128,7 +128,7 @@ o.append(lab(cx1 - ew/2 - 70, base_y - 30, 'base of the "1"', 'end', 28, 700))
 o.append(lab(cx1 - ew/2 - 70, base_y + 4, '(where the bottom box was)' if BOXES else '(on the body line at the back seat)', 'end', 24, 400))
 if BOXES: o.append(lab(cx1 - 0.65*PX - 15, base_y - 0.48*PX, 'boxes round the "1"', 'end', 26, 700, '#7A6A45'))
 if BOXES: o.append(lab(cx1 - 0.65*PX - 15, base_y - 0.48*PX + 30, '(like a Christmas tree)', 'end', 24, 400, '#7A6A45'))
-o.append(f'<text x="{carx + cw*0.62:.1f}" y="{GROUND+45}" text-anchor="middle" font-size="26" fill="#4A5059">190 SL · 4.29 m long · 2.40 m wheelbase</text>')
+o.append(f'<text x="{carx + cw*0.38:.1f}" y="{GROUND+45}" text-anchor="middle" font-size="26" fill="#4A5059">190 SL · 4.29 m long · 2.40 m wheelbase</text>')
 o.append(f'<line x1="{ax0}" y1="{GROUND}" x2="{ax1}" y2="{GROUND}" stroke="#22262C" stroke-width="4"/>')
 o.append(f'<text x="{(ax0+ax1)/2}" y="{GROUND+105}" text-anchor="middle" font-size="40" font-weight="700" fill="#22262C">A · Side view</text>')
 
