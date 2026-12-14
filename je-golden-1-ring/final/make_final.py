@@ -38,8 +38,8 @@ o += [f'<g stroke="{R}" stroke-width="4"><line x1="{x1+70}" y1="{ey}" x2="{x1+70
 rows = [('Height', '3 ft  (91.4 cm / 914 mm)'),
         ('Width', f'3 ft 3 in  ({W_MM/10:.1f} cm / {W_MM:.0f} mm)'),
         ('Finish', 'Chrome / polished silver'),
-        ('Placement', 'Standing on the boxes in the back of the Mercedes 190 SL'),
-        ('Top of the "1"', '≈ 2.26 m above the ground when mounted')]
+        ('Placement', 'Back seat of the Mercedes 190 SL, base on the body line (≈ 87 cm), boxes round it'),
+        ('Top of the "1"', '≈ 1.78 m above the ground when mounted')]
 ty = y1 + 120
 for i, (a, b) in enumerate(rows):
     y = ty + i*62
