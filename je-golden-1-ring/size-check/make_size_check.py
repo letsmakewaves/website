@@ -4,9 +4,9 @@ import re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 PX = 300                       # pixels per metre
 BG = '#EEF0F2'
-H1 = 1.20                      # height of the "1" emblem in metres (recommended)
+H1 = 0.9144                    # height of the "1" emblem: 3 ft
 MAN = 1.78                     # man's height in metres (5 ft 10 in)
-DECK, BOXES = 1.00, 0.45       # car rear-deck height and box stack (approx.)
+DECK, BOXES = 0.90, 0.45       # Mercedes 190 SL rear-deck height and box stack (approx.)
 
 src = open(os.path.join(HERE, '..', 'je-golden-1-ring-flat-silver.svg')).read()
 art = re.search(r'<g id="artwork".*</g>\s*</svg>', src, re.S).group(0).rsplit('</svg>', 1)[0]
@@ -60,7 +60,7 @@ GROUND = H - 160
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Liberation Sans, Arial, sans-serif">',
        f'<rect width="{W}" height="{H}" fill="{BG}"/>',
        '<text x="60" y="90" font-size="56" font-weight="700" fill="#22262C">JE GOLDEN "1" — size check (to scale)</text>',
-       f'<text x="60" y="145" font-size="32" fill="#4A5059">Emblem {H1*100:.0f} cm high × {H1*AW/AH*100:.0f} cm wide  ·  man {MAN*100:.0f} cm (5 ft 10 in)  ·  grid lines every 50 cm</text>']
+       f'<text x="60" y="145" font-size="32" fill="#4A5059">Emblem 3 ft ({H1*100:.0f} cm) high × {H1*AW/AH*100:.0f} cm wide  ·  man {MAN*100:.0f} cm (5 ft 10 in)  ·  grid lines every 50 cm</text>']
 
 # Panel A: on the floor
 ax0, ax1 = 60, 1180
@@ -70,19 +70,19 @@ out.append(f'<text x="{(ax0+ax1)/2}" y="{GROUND+80}" text-anchor="middle" font-s
 mx = 430
 out.append(man(mx, GROUND, MAN)); out.append(vdim(mx-150, GROUND-MAN*PX, GROUND, f'{MAN*100:.0f} cm'))
 g, ew, eh = emblem(640, GROUND, H1); out.append(g)
-out.append(vdim(640+ew+40, GROUND-eh, GROUND, f'{H1*100:.0f} cm', 'right'))
-out.append(hdim(640, 640+ew, GROUND-eh-40, f'{H1*AW/AH*100:.0f} cm'))
+out.append(vdim(640+ew+40, GROUND-eh, GROUND, f'3 ft ({H1*100:.0f} cm)', 'right'))
+out.append(hdim(640, 640+ew, GROUND-eh-40, f'3 ft 3 in ({H1*AW/AH*100:.0f} cm)'))
 
 # Panel B: on the car (side elevation, simplified)
 bx0, bx1 = 1300, 2560
 out.append(grid(bx0, bx1, GROUND, 3.0))
 out.append(f'<line x1="{bx0}" y1="{GROUND}" x2="{bx1}" y2="{GROUND}" stroke="#22262C" stroke-width="4"/>')
-out.append(f'<text x="{(bx0+bx1)/2}" y="{GROUND+80}" text-anchor="middle" font-size="40" font-weight="700" fill="#22262C">B · Mounted in the car on boxes</text>')
+out.append(f'<text x="{(bx0+bx1)/2}" y="{GROUND+80}" text-anchor="middle" font-size="40" font-weight="700" fill="#22262C">B · Mounted in the 190 SL on boxes</text>')
 deck = GROUND - DECK*PX
 cx0, cx1 = 1720, 2560   # rear half of the car
 out.append(f'<path d="M{cx0},{deck} L{cx1-40},{deck} Q{cx1},{deck} {cx1},{deck+60} L{cx1},{GROUND-70} L{cx0},{GROUND-70} Z" fill="#B9BDC4" stroke="#8A9099" stroke-width="3"/>')
 out.append(f'<circle cx="{cx1-260}" cy="{GROUND-0.32*PX}" r="{0.32*PX}" fill="#2B2F35"/><circle cx="{cx1-260}" cy="{GROUND-0.32*PX}" r="{0.18*PX}" fill="#B9BDC4"/>')
-out.append(f'<text x="{cx0+20}" y="{deck+60}" font-size="28" fill="#3B4048">car rear deck ≈ {DECK*100:.0f} cm</text>')
+out.append(f'<text x="{cx0+20}" y="{deck+60}" font-size="28" fill="#3B4048">190 SL rear deck ≈ {DECK*100:.0f} cm</text>')
 bt = deck - BOXES*PX; bxl = 1880; bw = 0.80*PX
 for i, (dx, dy, w) in enumerate([(0, 0, bw), (bw*0.12, -BOXES*PX/2, bw*0.76)]):
     y = deck + dy - BOXES*PX/2
@@ -93,7 +93,7 @@ mx2 = 1540
 out.append(man(mx2, GROUND, MAN)); out.append(vdim(mx2-150, GROUND-MAN*PX, GROUND, f'{MAN*100:.0f} cm'))
 top = DECK + BOXES + H1
 ex = bxl + bw/2 + ew/2 + 40
-out.append(vdim(ex, bt-eh, bt, f'{H1*100:.0f} cm', 'right'))
+out.append(vdim(ex, bt-eh, bt, f'3 ft ({H1*100:.0f} cm)', 'right'))
 out.append(vdim(bx1-30, bt-eh, GROUND, '', 'left'))
 out.append(f'<text x="{bx1-50}" y="{bt-eh-20}" text-anchor="end" font-size="34" font-weight="700" fill="#C0392B">top ≈ {top:.2f} m from ground</text>')
 out.append('</svg>')
