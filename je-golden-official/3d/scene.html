@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><style>html,body{margin:0;background:transparent}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
+import { Font } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const cfg = await (await fetch(new URLSearchParams(location.search).get('cfg') || 'layout.json')).json();
+const W = cfg.width, H = cfg.height, S = cfg.scale || 1;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W * S, H * S);
+renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = cfg.exposure || 1.0;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentRotation = new THREE.Euler(...(cfg.envRot || [0.35, 0.6, 0]));
+
+const fov = cfg.fov || 18;
+const dist = (H / 2) / Math.tan(THREE.MathUtils.degToRad(fov / 2));
+const cam = new THREE.PerspectiveCamera(fov, W / H, 10, dist * 3);
+cam.position.set(0, 0, dist); cam.lookAt(0, 0, 0);
+
+const key = new THREE.DirectionalLight(0xffffff, cfg.keyI ?? 2.2);
+key.position.set(-dist * 0.35, dist * 0.55, dist);
+key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+const sc = key.shadow.camera; sc.left = -W; sc.right = W; sc.top = H; sc.bottom = -H; sc.near = 10; sc.far = dist * 3;
+key.shadow.radius = cfg.shadowRadius || 8; key.shadow.bias = -0.0005;
+scene.add(key);
+scene.add(new THREE.AmbientLight(0xffffff, cfg.ambI ?? 0.25));
+
+const plane = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.ShadowMaterial({ opacity: cfg.shadowOpacity ?? 0.5 }));
+plane.receiveShadow = true; scene.add(plane);
+
+const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(cfg.metal || '#D5D9DF'), metalness: cfg.metalness ?? 1.0, roughness: cfg.rough ?? 0.22, envMapIntensity: cfg.envI ?? 1.3 });
+const side = new THREE.MeshStandardMaterial({ color: new THREE.Color(cfg.sideColor || '#9AA0A8'), metalness: cfg.sideMetal ?? 0.7, roughness: cfg.sideRough ?? 0.5, envMapIntensity: (cfg.envI ?? 1.3) * 0.8 });
+
+const fonts = {};
+const loader = new TTFLoader();
+for (const it of cfg.items) {
+  if (!fonts[it.font]) { loader.reversed = !!it.reversed; fonts[it.font] = new Font(await loader.loadAsync(it.font)); }
+  const size = it.size, depth = it.depth ?? size * 0.22, bev = it.bevel ?? size * 0.035;
+  const g = new TextGeometry(it.text, { font: fonts[it.font], size, depth, curveSegments: 10,
+      bevelEnabled: true, bevelThickness: bev, bevelSize: bev * 0.6, bevelSegments: 3 });
+  // letter-spacing: rebuild per character when requested
+  let mesh;
+  const shear = new THREE.Matrix4().set(1,0,(cfg.shx ?? 0.35),0, 0,1,-(cfg.shy ?? 0.55),0, 0,0,1,0, 0,0,0,1);
+  if (it.tracking) {
+    const grp = new THREE.Group(); let x = 0;
+    const f = fonts[it.font];
+    for (const ch of it.text) {
+      const adv = (f.data.glyphs[ch]?.ha ?? f.data.glyphs['?'].ha) * size / f.data.resolution;
+      if (ch !== ' ') {
+        const cg = new TextGeometry(ch, { font: f, size, depth, curveSegments: 10, bevelEnabled: true, bevelThickness: bev, bevelSize: bev * 0.6, bevelSegments: 3 });
+        cg.applyMatrix4(shear); const m = new THREE.Mesh(cg, [mat, side]); m.position.x = x; m.castShadow = true; grp.add(m);
+      }
+      x += adv + it.tracking * size;
+    }
+    const box = new THREE.Box3().setFromObject(grp);
+    grp.children.forEach(m => m.position.x -= box.min.x);
+    mesh = grp; mesh.userData.w = box.max.x - box.min.x;
+  } else {
+    g.applyMatrix4(shear); g.computeBoundingBox(); g.translate(-g.boundingBox.min.x, 0, 0);
+    mesh = new THREE.Mesh(g, [mat, side]); mesh.castShadow = true;
+    mesh.userData.w = g.boundingBox.max.x - g.boundingBox.min.x;
+  }
+  // position: it.x,it.y are pixel coords of the baseline anchor (origin top-left)
+  if (it.fit) { const k = it.fit / mesh.userData.w; mesh.scale.set(k, k, k); mesh.userData.w = it.fit; }
+  const w = mesh.userData.w;
+  const ax = it.anchor === 'start' ? 0 : it.anchor === 'end' ? -w : -w / 2;
+  mesh.position.x = (it.x - W / 2) + ax;
+  mesh.position.y = (H / 2 - it.y);
+  mesh.position.z = it.z ?? 0;
+  scene.add(mesh);
+}
+if (cfg.emblem) {
+  const e = cfg.emblem;
+  const data = new SVGLoader().parse(await (await fetch(e.svg)).text());
+  const grp = new THREE.Group();
+  const emat = new THREE.MeshStandardMaterial({ color: new THREE.Color(e.color || '#C3C8CF'), metalness: e.metalness ?? 0.85, roughness: e.rough ?? 0.38, envMapIntensity: e.envI ?? 1.0 });
+  let k = 0;
+  for (const path of data.paths) {
+    const fill = path.userData.style.fill;
+    if (!fill || fill === 'none' || fill.toLowerCase() === '#000000' || path.userData.node.id === 'background') continue;
+    for (const sh of SVGLoader.createShapes(path)) {
+      const g = new THREE.ExtrudeGeometry(sh, { depth: e.depth, bevelEnabled: true, bevelThickness: e.bevel, bevelSize: e.bevel * 0.7, bevelSegments: 3, curveSegments: 48 });
+      const m = new THREE.Mesh(g, emat); m.position.z = k * e.step; m.castShadow = true; m.receiveShadow = true; grp.add(m);
+    }
+    k++;
+  }
+  const box = new THREE.Box3().setFromObject(grp); const size = box.getSize(new THREE.Vector3());
+  const sc = e.width / size.x;
+  grp.scale.set(sc, -sc, sc);
+  const box2 = new THREE.Box3().setFromObject(grp); const c = box2.getCenter(new THREE.Vector3());
+  grp.position.set((e.x - W / 2) - c.x, (H / 2 - e.y) - c.y, 1);
+  scene.add(grp);
+}
+renderer.render(scene, cam);
+window.__done = true;
+</script></body></html>
