@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Oswald;src:url(fonts/oswald-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Prida;src:url(fonts/Prida65.otf)}
+:root{--silver:#E4E7EC;--gold:#D9AE55;--ink:#0b0b0c}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:var(--ink);overflow:hidden}
+.page{position:relative;width:1080px;height:1350px;background:url(orbit-bg/JE-GOLDEN-orbit-background.png) center/cover}
+#tex{position:absolute;inset:0}
+.small{font-family:Oswald;font-weight:700;letter-spacing:.06em;line-height:1.08;text-transform:uppercase}
+.gold{color:var(--gold)} .silver{color:var(--silver)}
+.head{position:absolute;left:92px;top:158px;filter:url(#grit)}
+.row{display:flex;align-items:flex-end;gap:22px}
+.word{font-family:Anton;color:var(--silver);font-size:300px;line-height:.85;letter-spacing:-.005em}
+.side{padding-bottom:20px}
+.label{font-family:Oswald;font-weight:700;font-size:27px;color:var(--silver);opacity:.85;letter-spacing:.04em}
+.val{font-family:Oswald;font-weight:700;font-size:33px;color:var(--gold);letter-spacing:.04em;line-height:1.08}
+.brand{position:absolute;left:100px;top:84px;font-family:Prida;font-size:60px;letter-spacing:6px;color:var(--gold);}
+.presents{position:absolute;right:96px;top:92px;text-align:right;font-size:22px}
+.date{padding-bottom:26px}
+.date .day{font-family:Oswald;font-weight:700;font-size:44px;color:var(--gold);letter-spacing:.02em;line-height:1}
+.date .big{font-family:Anton;font-size:120px;line-height:.9;color:var(--gold)}
+.date .time{font-family:Oswald;font-weight:700;font-size:34px;color:var(--silver);line-height:1.05}
+.foot{position:absolute;left:98px;top:1228px;font-size:26px}
+.emb{position:absolute;right:90px;top:1172px;height:150px;opacity:.9}
+.mo{position:relative}
+.trail{position:absolute;left:0;top:0;pointer-events:none}
+.t1{transform:translateX(-80px);opacity:.16;filter:url(#mblur)}
+.t2{transform:translateX(-44px);opacity:.22;filter:url(#mblur2)}
+.t3{transform:translateX(-18px);opacity:.30;filter:url(#mblur2)}
+.mo .word:last-child{position:relative;filter:url(#mblur2) url(#grit);filter:none}
+</style></head><body>
+<div class="page">
+<svg width="0" height="0" style="position:absolute">
+  <filter id="grit" x="-15%" y="0" width="130%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 10.2" result="holes"/>
+    <feComposite in="SourceGraphic" in2="holes" operator="in" result="speck"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="9" result="m"/>
+    <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.25" result="mot"/>
+    <feComposite in="speck" in2="mot" operator="in"/>
+  </filter>
+  <filter id="mblur" x="-40%" y="0" width="180%" height="100%"><feGaussianBlur stdDeviation="30 0"/></filter>
+  <filter id="mblur2" x="-40%" y="0" width="180%" height="100%"><feGaussianBlur stdDeviation="14 0"/></filter>
+</svg>
+
+
+<div class="brand">JE GOLDEN</div>
+<div class="presents small silver">1st year<br>anniversary<br><span class="gold">party</span></div>
+
+<div class="head">
+  <div class="row"><div class="word">ONE</div>
+    <div class="side"><div class="label">EXPECT:</div><div class="val">MUSIC • FASHION<br>FOOD • DRINKS</div></div></div>
+  <div class="row"><div class="word">YEAR</div>
+    <div class="side"><div class="val" style="color:var(--silver)">EVERYONE IS<br><span style="color:var(--gold)">WELCOME!</span></div></div></div>
+  <div class="row"><div class="word">IN</div>
+    <div class="side date"><div class="day">sunday</div><div class="big">DEC 27</div><div class="time">3PM <span style="opacity:.7">·</span> 2026</div></div></div>
+  <div class="row"><div class="mo">
+    <div class="word trail t1">MOTION</div>
+    <div class="word trail t2">MOTION</div>
+    <div class="word trail t3">MOTION</div>
+    <div class="word">MOTION</div></div></div>
+</div>
+
+<div class="foot small"><span class="silver" style="font-size:30px">FOG ORIGINALS</span><br><span class="gold">LEKKI, LAGOS</span></div>
+<img class="emb" src="emblem.svg">
+</div>
+<script>
+// crumpled-plastic texture: soft creases + light scratches + dust
+const c=document.getElementById('tex'),x=c.getContext('2d');let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+
+
+
+
+</script>
+</body></html>
