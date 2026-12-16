@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1856" height="2304" viewBox="0 0 1856 2304">
+<defs>
+  <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FDFEFF"/><stop offset="0.28" stop-color="#D9DDE2"/>
+    <stop offset="0.46" stop-color="#7E858E"/><stop offset="0.52" stop-color="#2F343A"/>
+    <stop offset="0.60" stop-color="#8A9099"/><stop offset="0.82" stop-color="#D3D7DC"/>
+    <stop offset="1" stop-color="#F3F5F7"/>
+  </linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6B717A"/><stop offset="0.5" stop-color="#3A3E44"/><stop offset="1" stop-color="#22252A"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.25"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.7"/>
+  </linearGradient>
+  <filter id="wallshadow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<image id="wall" href="concrete-wall-v1.png" x="0" y="0" width="1856" height="2304" preserveAspectRatio="xMidYMid slice"/>
+<rect id="wall-tone" width="1856" height="2304" fill="#1A1C1F" opacity="0.16"/>
+<g id="text">
+<g id="je-golden">
+<text x="947.0" y="327.5" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="#000" opacity="0.38" filter="url(#wallshadow)">JE GOLDEN</text>
+<text x="937.52" y="321.15" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="937.14" y="320.31" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="936.76" y="319.46" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="936.38" y="318.61" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="936.00" y="317.77" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="935.62" y="316.92" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="935.23" y="316.08" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="934.85" y="315.23" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="934.47" y="314.38" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="934.09" y="313.54" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="933.71" y="312.69" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="933.33" y="311.85" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="932.95" y="311.00" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="932.57" y="310.15" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="932.19" y="309.31" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="931.81" y="308.46" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="931.43" y="307.62" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="931.05" y="306.77" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="930.67" y="305.92" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="930.28" y="305.08" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="929.90" y="304.23" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="929.52" y="303.38" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="929.14" y="302.54" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="928.76" y="301.69" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="928.38" y="300.85" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#side)">JE GOLDEN</text>
+<text x="928.0" y="300.0" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="#1B1D21" stroke="#1B1D21" stroke-width="8.71" stroke-linejoin="round">JE GOLDEN</text>
+<text x="928.0" y="300.0" font-family="Prida65" font-weight="400" font-size="248.9" letter-spacing="12.44" text-anchor="middle" fill="url(#chrome)" stroke="url(#rim)" stroke-width="2.99">JE GOLDEN</text>
+</g>
+<g id="anniversary">
+<text x="934.4" y="484.3" font-family="Cinzel" font-weight="800" font-size="84.2" letter-spacing="5.05" text-anchor="middle" fill="#000" opacity="0.38" filter="url(#wallshadow)">1ST YEAR ANNIVERSARY</text>
+<text x="931.22" y="482.15" font-family="Cinzel" font-weight="800" font-size="84.2" letter-spacing="5.05" text-anchor="middle" fill="url(#side)">1ST YEAR ANNIVERSARY</text>
+<text x="930.82" y="481.26" font-family="Cinzel" font-weight="800" font-size="84.2" letter-spacing="5.05" text-anchor="middle" fill="url(#side)">1ST YEAR ANNIVERSARY</text>
+<text x="930.41" y="480.37" font-family="Cinzel" font-weight="800" font-size="84.2" letter-spacing="5.05" text-anchor="middle" fill="url(#side)">1ST YEAR ANNIVERSARY</text>
+<text x="930.01" y="479.47" font-family="Cinzel" font-weight="800" font-size="84.2" letter-spacing="5.05" text-anchor="middle" fill="url(#side)">1ST YEAR ANNIVERSARY</text>
+<text x="929.61" y="478.58" font-family="Cinzel" font-weight="800" font-size="84.2" letter-spacing="5.05" text-anchor="middle" fill="url(#side)">1ST YEAR ANNIVERSARY</text>
+<text x="929.21" y="477.68" font-family="Cinzel" font-weight="800" font-size="84.2" letter-spacing="5.05" text-anchor="middle" fill="url(#side)">1ST YEAR ANNIVERSARY</text>
+<text x="928.80" y="476.79" font-family="Cinzel" font-weight="800" font-size="84.2" letter-spacing="5.05" text-anchor="middle" fill="url(#side)">1ST YEAR ANNIVERSARY</text>
+<text x="928.40" y="475.89" font-family="Cinzel" font-weight="800" font-size="84.2" letter-spacing="5.05" text-anchor="middle" fill="url(#side)">1ST YEAR ANNIVERSARY</text>
+<text x="928.0" y="475.0" font-family="Cinzel" font-weight="800" font-size="84.2" letter-spacing="5.05" text-anchor="middle" fill="#1B1D21" stroke="#1B1D21" stroke-width="2.95" stroke-linejoin="round">1ST YEAR ANNIVERSARY</text>
+<text x="928.0" y="475.0" font-family="Cinzel" font-weight="800" font-size="84.2" letter-spacing="5.05" text-anchor="middle" fill="url(#chrome)" stroke="url(#rim)" stroke-width="1.01">1ST YEAR ANNIVERSARY</text>
+</g>
+<g id="highlights">
+<text x="933.0" y="1842.3" font-family="Cinzel" font-weight="800" font-size="66.0" letter-spacing="3.30" text-anchor="middle" fill="#000" opacity="0.38" filter="url(#wallshadow)">DJ SETS · FASHION · FOOD · DRINKS</text>
+<text x="930.52" y="1840.61" font-family="Cinzel" font-weight="800" font-size="66.0" letter-spacing="3.30" text-anchor="middle" fill="url(#side)">DJ SETS · FASHION · FOOD · DRINKS</text>
+<text x="930.10" y="1839.67" font-family="Cinzel" font-weight="800" font-size="66.0" letter-spacing="3.30" text-anchor="middle" fill="url(#side)">DJ SETS · FASHION · FOOD · DRINKS</text>
+<text x="929.68" y="1838.74" font-family="Cinzel" font-weight="800" font-size="66.0" letter-spacing="3.30" text-anchor="middle" fill="url(#side)">DJ SETS · FASHION · FOOD · DRINKS</text>
+<text x="929.26" y="1837.81" font-family="Cinzel" font-weight="800" font-size="66.0" letter-spacing="3.30" text-anchor="middle" fill="url(#side)">DJ SETS · FASHION · FOOD · DRINKS</text>
+<text x="928.84" y="1836.87" font-family="Cinzel" font-weight="800" font-size="66.0" letter-spacing="3.30" text-anchor="middle" fill="url(#side)">DJ SETS · FASHION · FOOD · DRINKS</text>
+<text x="928.42" y="1835.93" font-family="Cinzel" font-weight="800" font-size="66.0" letter-spacing="3.30" text-anchor="middle" fill="url(#side)">DJ SETS · FASHION · FOOD · DRINKS</text>
+<text x="928.0" y="1835.0" font-family="Cinzel" font-weight="800" font-size="66.0" letter-spacing="3.30" text-anchor="middle" fill="#1B1D21" stroke="#1B1D21" stroke-width="2.31" stroke-linejoin="round">DJ SETS · FASHION · FOOD · DRINKS</text>
+<text x="928.0" y="1835.0" font-family="Cinzel" font-weight="800" font-size="66.0" letter-spacing="3.30" text-anchor="middle" fill="url(#chrome)" stroke="url(#rim)" stroke-width="1.00">DJ SETS · FASHION · FOOD · DRINKS</text>
+</g>
+<g id="welcome">
+<text x="931.6" y="1920.2" font-family="Cinzel" font-weight="800" font-size="46.0" letter-spacing="5.52" text-anchor="middle" fill="#000" opacity="0.38" filter="url(#wallshadow)">EVERYONE IS WELCOME</text>
+<text x="929.80" y="1919.00" font-family="Cinzel" font-weight="800" font-size="46.0" letter-spacing="5.52" text-anchor="middle" fill="url(#side)">EVERYONE IS WELCOME</text>
+<text x="929.50" y="1918.33" font-family="Cinzel" font-weight="800" font-size="46.0" letter-spacing="5.52" text-anchor="middle" fill="url(#side)">EVERYONE IS WELCOME</text>
+<text x="929.20" y="1917.67" font-family="Cinzel" font-weight="800" font-size="46.0" letter-spacing="5.52" text-anchor="middle" fill="url(#side)">EVERYONE IS WELCOME</text>
+<text x="928.90" y="1917.00" font-family="Cinzel" font-weight="800" font-size="46.0" letter-spacing="5.52" text-anchor="middle" fill="url(#side)">EVERYONE IS WELCOME</text>
+<text x="928.60" y="1916.33" font-family="Cinzel" font-weight="800" font-size="46.0" letter-spacing="5.52" text-anchor="middle" fill="url(#side)">EVERYONE IS WELCOME</text>
+<text x="928.30" y="1915.67" font-family="Cinzel" font-weight="800" font-size="46.0" letter-spacing="5.52" text-anchor="middle" fill="url(#side)">EVERYONE IS WELCOME</text>
+<text x="928.0" y="1915.0" font-family="Cinzel" font-weight="800" font-size="46.0" letter-spacing="5.52" text-anchor="middle" fill="#1B1D21" stroke="#1B1D21" stroke-width="2.00" stroke-linejoin="round">EVERYONE IS WELCOME</text>
+<text x="928.0" y="1915.0" font-family="Cinzel" font-weight="800" font-size="46.0" letter-spacing="5.52" text-anchor="middle" fill="url(#chrome)" stroke="url(#rim)" stroke-width="1.00">EVERYONE IS WELCOME</text>
+</g>
+<g id="venue">
+<text x="485.7" y="2093.2" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="#000" opacity="0.38" filter="url(#wallshadow)">FOG ORIGINALS</text>
+<text x="482.83" y="2091.29" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">FOG ORIGINALS</text>
+<text x="482.43" y="2090.39" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">FOG ORIGINALS</text>
+<text x="482.02" y="2089.49" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">FOG ORIGINALS</text>
+<text x="481.62" y="2088.59" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">FOG ORIGINALS</text>
+<text x="481.21" y="2087.70" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">FOG ORIGINALS</text>
+<text x="480.81" y="2086.80" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">FOG ORIGINALS</text>
+<text x="480.40" y="2085.90" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">FOG ORIGINALS</text>
+<text x="480.0" y="2085.0" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="#1B1D21" stroke="#1B1D21" stroke-width="2.59" stroke-linejoin="round">FOG ORIGINALS</text>
+<text x="480.0" y="2085.0" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#chrome)" stroke="url(#rim)" stroke-width="1.00">FOG ORIGINALS</text>
+</g>
+<g id="city">
+<text x="483.8" y="2175.5" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="#000" opacity="0.38" filter="url(#wallshadow)">LEKKI, LAGOS</text>
+<text x="481.91" y="2174.25" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">LEKKI, LAGOS</text>
+<text x="481.59" y="2173.54" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">LEKKI, LAGOS</text>
+<text x="481.27" y="2172.83" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">LEKKI, LAGOS</text>
+<text x="480.96" y="2172.12" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">LEKKI, LAGOS</text>
+<text x="480.64" y="2171.42" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">LEKKI, LAGOS</text>
+<text x="480.32" y="2170.71" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">LEKKI, LAGOS</text>
+<text x="480.0" y="2170.0" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="#1B1D21" stroke="#1B1D21" stroke-width="2.00" stroke-linejoin="round">LEKKI, LAGOS</text>
+<text x="480.0" y="2170.0" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#chrome)" stroke="url(#rim)" stroke-width="1.00">LEKKI, LAGOS</text>
+</g>
+<g id="date">
+<text x="1381.7" y="2093.2" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="#000" opacity="0.38" filter="url(#wallshadow)">27.12.2026</text>
+<text x="1378.83" y="2091.29" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">27.12.2026</text>
+<text x="1378.43" y="2090.39" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">27.12.2026</text>
+<text x="1378.02" y="2089.49" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">27.12.2026</text>
+<text x="1377.62" y="2088.59" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">27.12.2026</text>
+<text x="1377.21" y="2087.70" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">27.12.2026</text>
+<text x="1376.81" y="2086.80" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">27.12.2026</text>
+<text x="1376.40" y="2085.90" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#side)">27.12.2026</text>
+<text x="1376.0" y="2085.0" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="#1B1D21" stroke="#1B1D21" stroke-width="2.59" stroke-linejoin="round">27.12.2026</text>
+<text x="1376.0" y="2085.0" font-family="Cinzel" font-weight="800" font-size="74.0" letter-spacing="2.22" text-anchor="middle" fill="url(#chrome)" stroke="url(#rim)" stroke-width="1.00">27.12.2026</text>
+</g>
+<g id="time">
+<text x="1379.8" y="2175.5" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="#000" opacity="0.38" filter="url(#wallshadow)">SUNDAY · 3:00 PM</text>
+<text x="1377.91" y="2174.25" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">SUNDAY · 3:00 PM</text>
+<text x="1377.59" y="2173.54" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">SUNDAY · 3:00 PM</text>
+<text x="1377.28" y="2172.83" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">SUNDAY · 3:00 PM</text>
+<text x="1376.96" y="2172.12" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">SUNDAY · 3:00 PM</text>
+<text x="1376.64" y="2171.42" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">SUNDAY · 3:00 PM</text>
+<text x="1376.32" y="2170.71" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#side)">SUNDAY · 3:00 PM</text>
+<text x="1376.0" y="2170.0" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="#1B1D21" stroke="#1B1D21" stroke-width="2.00" stroke-linejoin="round">SUNDAY · 3:00 PM</text>
+<text x="1376.0" y="2170.0" font-family="Cinzel" font-weight="800" font-size="50.0" letter-spacing="3.00" text-anchor="middle" fill="url(#chrome)" stroke="url(#rim)" stroke-width="1.00">SUNDAY · 3:00 PM</text>
+</g>
+<g transform="translate(480 1985) scale(1.25)"><path d="M0,-22 C-12,-22 -20,-13 -20,-2 C-20,12 0,30 0,30 C0,30 20,12 20,-2 C20,-13 12,-22 0,-22 Z" fill="#6E1F2B" stroke="#2A0E13" stroke-width="1.5"/><circle cx="0" cy="-3" r="7" fill="#E9E6E2"/></g>
+</g>
+</svg>
