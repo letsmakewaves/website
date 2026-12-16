@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Oswald;src:url(fonts/oswald-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Prida;src:url(fonts/Prida65.otf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+.bg{position:absolute;inset:0;background:url(container-car-v3.png) center/cover}
+.shade{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(to bottom,rgba(10,20,30,0),rgba(10,20,30,.55))}
+.top{position:absolute;top:70px;left:0;right:0;text-align:center;color:#fff}
+.brand{font-family:Prida;font-size:58px;letter-spacing:4px;color:#fff;text-shadow:0 2px 14px rgba(0,30,70,.35)}
+.kick{font-family:Oswald;font-weight:700;font-size:26px;letter-spacing:9px;margin-top:14px;text-shadow:0 2px 10px rgba(0,30,70,.35)}
+.title{position:relative;font-family:Anton;font-size:150px;line-height:.98;letter-spacing:2px;margin-top:26px;
+ background:linear-gradient(180deg,#ffffff 0%,#eef2f7 45%,#b9c3cf 55%,#ffffff 100%);-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 18px rgba(0,25,60,.35))}
+.mrow{position:relative;display:inline-block}
+.trail{position:absolute;top:0;left:0;color:#fff;-webkit-text-fill-color:#fff;background:none}
+.t1{transform:translateX(-80px);opacity:.14;filter:blur(14px)}
+.t2{transform:translateX(-44px);opacity:.2;filter:blur(7px)}
+.t3{transform:translateX(-18px);opacity:.28;filter:blur(2px)}
+.bot{position:absolute;left:0;right:0;bottom:90px;text-align:center;color:#fff}
+.date{font-family:Anton;font-size:76px;letter-spacing:3px}
+.date span{font-family:Oswald;font-size:30px;letter-spacing:8px;vertical-align:middle;margin:0 18px;opacity:.9}
+.venue{font-family:Oswald;font-weight:700;font-size:34px;letter-spacing:8px;margin-top:10px}
+.line{width:120px;height:2px;background:rgba(255,255,255,.7);margin:30px auto}
+.info{font-family:Oswald;font-weight:700;font-size:25px;letter-spacing:7px;opacity:.95}
+.info+.info{margin-top:10px}
+.emb{position:absolute;right:56px;bottom:56px;width:84px;opacity:.95}
+</style></head><body>
+<div class="bg"></div><div class="shade"></div>
+<div class="top">
+ <div class="brand">JE GOLDEN</div>
+ <div class="kick">1ST YEAR ANNIVERSARY PARTY</div>
+ <div class="title">ONE YEAR IN<br><span class="mrow"><span class="trail t1">MOTION</span><span class="trail t2">MOTION</span><span class="trail t3">MOTION</span>MOTION</span></div>
+</div>
+<div class="bot">
+ <div class="date">SUN<span>27.12.2026</span>3PM</div>
+ <div class="venue">FOG ORIGINALS · LEKKI, LAGOS</div>
+ <div class="line"></div>
+ <div class="info">MUSIC • FASHION • FOOD • DRINKS</div>
+ <div class="info">EVERYONE IS WELCOME!</div>
+</div>
+<img class="emb" src="emblem.svg">
+</body></html>
