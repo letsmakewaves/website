@@ -63,6 +63,7 @@ import os
 if os.environ.get('DUMP'):
     for i, (l, pos) in enumerate(layers):
         c = Image.new('RGBA', (W, H), (0, 0, 0, 0)); c.alpha_composite(l, pos); c.save(os.environ['DUMP'] + f'_{i}.png')
+for l, pos in layers: shadow(l, pos, (30, 80), 55, 0.14)   # soft ambient shadow, light from upper left
 for l, pos in layers: shadow(l, pos, (8, 22), 14, 0.22)   # subtle contact shadow: just resting on the surface
 for l, pos in layers: canvas.alpha_composite(l, pos)
 canvas.convert('RGB').save(OUT)
