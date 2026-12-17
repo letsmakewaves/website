@@ -22,19 +22,29 @@ pt = np.polyfit(xs, ts, 1); pb = np.polyfit(xs, bs, 1)
 X0 = int(1050*K)
 # keep (nearly) the same width: top edge parallel to the bottom edge plus the
 # slight perspective taper the top temple shows (~0.02)
-t0 = np.polyval(pt, X0); pt = np.array([pb[0] + 0.02, t0 - (pb[0] + 0.02)*X0])
 print('fit', pt, pb, 'resid', np.abs(np.polyval(pt, xs)-ts).max(), np.abs(np.polyval(pb, xs)-bs).max())
+# the top edge leaves the measured edge with no kink: its slope eases (smoothstep,
+# over R px) from the measured slope to the target slope, then stays straight
+R = 260*K
+s_tgt = pb[0] + 0.02
+gx = np.arange(W, dtype=np.float64)
+u_ = np.clip((gx - X0)/R, 0, 1); ss = u_*u_*(3 - 2*u_)
+slope = pt[0] + (s_tgt - pt[0])*ss
+tg = np.polyval(pt, X0) + np.concatenate([[0], np.cumsum((slope[1:] + slope[:-1])/2)]) - \
+     np.sum((slope[1:X0+1] + slope[:X0])/2)
+tg = np.where(gx <= X0, np.polyval(pt, gx), tg)
+def tfun(x): return np.interp(x, gx, tg)
 X1, WIN = int(1080*K), int(90*K)
 M = 40*K                                   # sampled margin outside the edges
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-t = np.polyval(pt, xx); b = np.polyval(pb, xx)
+t = tfun(xx).astype(np.float32); b = np.polyval(pb, xx)
 v = (yy - t)/(b - t)
 # mean cross-section over [X0-WIN, X0] as a function of v
 NV = int(600*K); vg = np.linspace(-0.6, 1.6, NV)
 prof = np.zeros((NV, 3), np.float32)
 cols = range(X0-WIN, X0)
 for x in cols:
-    tx, bx = np.polyval(pt, x), np.polyval(pb, x)
+    tx, bx = tfun(x), np.polyval(pb, x)
     ysmp = (tx + vg*(bx-tx)).astype(np.float32)
     prof += cv2.remap(im, np.full((NV, 1), x, np.float32), ysmp[:, None], cv2.INTER_LINEAR)[:, 0]
 prof /= len(cols)
