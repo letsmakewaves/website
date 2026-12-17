@@ -118,21 +118,27 @@ fd = ImageFont.truetype(INTER.format('Medium'), 118)      # date: the largest li
 fv = ImageFont.truetype(INTER.format('Medium'), 70)
 date = text_layer('SUN. 27 DEC 2026', fd, 0.05)
 v1 = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), 80), 0.06)   # venue name: own line, bold
-v2 = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1', ImageFont.truetype(INTER.format('Regular'), 60), 0.04)
+fa = ImageFont.truetype(INTER.format('Regular'), 64)
+v2, v3 = text_layer('15A ADMIRALTY WAY', fa, 0.05), text_layer('LEKKI PHASE 1', fa, 0.05)
 time = text_layer('3PM', fd, 0.05)
-gap = int(fv.size * 1.0); vh = v1.height + int(fv.size * 0.6) + v2.height
-T_DROP = 0                                                # no per-item offsets: everything shares the face's centre line
-blk_h = max(vh, date.height) + 10 + 2 * T_DROP
-blk_w = date.width + time.width + max(v1.width, v2.width) + 4 * gap
+gap = int(fv.size * 1.0); gap2 = int(fv.size * 0.8)       # tighter spacing around the last divider and 3PM
+ls = int(fa.size * 0.42)                                  # line spacing in the venue stack
+vh = v1.height + v2.height + v3.height + 2 * ls
+blk_h = max(vh, date.height) + 10
+vw = max(v1.width, v2.width, v3.width)
+blk_w = date.width + vw + time.width + 2 * gap + 2 * gap2
 lay = Image.new('RGBA', (blk_w, blk_h), (0, 0, 0, 0)); x = 0; cy = lay.height // 2
+dv = lambda x: ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=5)
 lay.alpha_composite(date, (x, cy - date.height // 2)); x += date.width + gap
-ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=5); x += gap
-lay.alpha_composite(v1, (x, cy - vh // 2)); lay.alpha_composite(v2, (x, cy + vh // 2 - v2.height))
-x += max(v1.width, v2.width) + gap
-ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=5); x += gap
-lay.alpha_composite(time, (x, cy - time.height // 2 + T_DROP))
+dv(x); x += gap
+y = cy - vh // 2
+for v in (v1, v2, v3):
+    lay.alpha_composite(v, (x, y)); y += v.height + ls
+x += vw + gap2
+dv(x); x += gap2
+lay.alpha_composite(time, (x, cy - time.height // 2))
 lay = Image.fromarray((np.asarray(lay).astype(float) * [0.94, 0.93, 0.91, 0.95]).astype(np.uint8), 'RGBA')
-half = 0.25                                                # text block = middle half of the front face
+half = 0.31                                                # text block = middle ~60% of the front face (3-line venue)
 print('bottom temple', temple_print(lay, None, pt2, pb2, 0.5 - half, 0.5 + half, x_left=440), 'face h', round(fh))
 
 # ---------- footer ----------
