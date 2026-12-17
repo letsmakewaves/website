@@ -127,13 +127,13 @@ fv = ImageFont.truetype(INTER.format('Medium'), 70)
 date = text_layer('SUN. 27 DEC 2026', fd, 0.05)
 # venue on ONE line: name bold, address regular, same size (cap tops aligned)
 fvn = int(os.environ.get('VEN_PT', 100))
-v1 = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), fvn), 0.03)
+v1 = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), fvn), 0.015)
 # the address sits further along the receding temple, so perspective shrinks it: set it slightly larger
 # so it READS the same size as FOG ORIGINALS (ratio = local face heights at the two words, measured below)
 ADDR_K = float(os.environ.get('ADDR_K', 1.05))
-v2 = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1', ImageFont.truetype(INTER.format('Regular'), int(fvn*ADDR_K)), 0.03)
+v2 = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1', ImageFont.truetype(INTER.format('Regular'), int(fvn*ADDR_K)), 0.015)
 time = text_layer('3PM', ImageFont.truetype(INTER.format('SemiBold'), 130), 0.05)
-sp = int(fvn * 0.45)
+sp = int(fvn * 0.40)
 stack = Image.new('RGBA', (v1.width + sp + v2.width, max(v1.height, v2.height)), (0, 0, 0, 0))
 stack.alpha_composite(v1, (0, (stack.height - v1.height)//2)); stack.alpha_composite(v2, (v1.width + sp, (stack.height - v2.height)//2))
 bar = Image.new('RGBA', (8, 400), (255, 255, 255, 200))
@@ -143,7 +143,7 @@ date, stack, time, bar = map(tint, (date, stack, time, bar))
 # so one warp for the whole line bends the near end). Sizes/offsets are fractions of the local face height.
 C = 0.5                                                   # common centre line of the front face
 VH = float(os.environ.get('VEN_H', 0.26))
-ITEMS = [(date, 0.28, 0.0), ('bar', 0.60, 0.0), (stack, VH*stack.height/v1.height, 0.0), ('bar', 0.60, 0.0), (time, 0.30, 0.0)]
+ITEMS = [(date, 0.22, 0.0), ('bar', 0.60, 0.0), (stack, VH*stack.height/v1.height, 0.0), ('bar', 0.60, 0.0), (time, 0.27, 0.0)]
 #          layer, height fraction, vertical offset (negative = up: venue sits a little higher, off the bottom edge)
 X_LEFT, X_RIGHT = u(int(os.environ.get('X_LEFT', 480))), u(int(os.environ.get('X_RIGHT', 1605)))
 SC = 1.0
