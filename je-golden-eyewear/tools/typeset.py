@@ -15,6 +15,8 @@ IVORY = (242, 236, 228)
 INK = (40, 36, 34) if os.environ.get('TEXT') == 'dark' else IVORY
 
 im = Image.open(sys.argv[1]).convert('RGB'); W, H = im.size
+K = W / 1752                                               # layout is in 1752-px units; scales to any size (e.g. 4K)
+def u(v): return int(round(v * K))                         # layout units -> pixels
 L = np.asarray(im).astype(float) @ [0.299, 0.587, 0.114]
 
 def text_layer(text, font, track=0.0, fill=(255, 255, 255, 255)):
@@ -36,13 +38,13 @@ def place_center(base, lay, cx, cy):
 canvas = im.convert('RGBA')
 # ---------- header ----------
 je = text_layer('JE GOLDEN', fit_width(PRIDA, 'JE GOLDEN', W * 0.52, 0.06), 0.06, INK + (255,))
-place_center(canvas, je, W / 2, 245)
-cz = ImageFont.truetype(CINZEL, 38); cz.set_variation_by_axes([400])
+place_center(canvas, je, W / 2, u(245))
+cz = ImageFont.truetype(CINZEL, u(38)); cz.set_variation_by_axes([400])
 ann = text_layer('1ST  ANNIVERSARY', cz, 0.42, INK + (235,))
-place_center(canvas, ann, W / 2, 245 + je.height / 2 + 75)
-d = ImageDraw.Draw(canvas); y = 245 + je.height / 2 + 75; g = 40; ln = 120
-d.line([(W / 2 - ann.width / 2 - g - ln, y), (W / 2 - ann.width / 2 - g, y)], fill=INK + (200,), width=2)
-d.line([(W / 2 + ann.width / 2 + g, y), (W / 2 + ann.width / 2 + g + ln, y)], fill=INK + (200,), width=2)
+place_center(canvas, ann, W / 2, u(245) + je.height / 2 + u(75))
+d = ImageDraw.Draw(canvas); y = u(245) + je.height / 2 + u(75); g = u(40); ln = u(120)
+d.line([(W / 2 - ann.width / 2 - g - ln, y), (W / 2 - ann.width / 2 - g, y)], fill=INK + (200,), width=u(2))
+d.line([(W / 2 + ann.width / 2 + g, y), (W / 2 + ann.width / 2 + g + ln, y)], fill=INK + (200,), width=u(2))
 
 # ---------- temple prints (measured) ----------
 def temple_line(x0, x1, y0, y1, deg=1):
@@ -90,7 +92,7 @@ def temple_print(lay, x_center, pt, pb, v0=0.30, v1=0.70, SS=3, x_left=None, dry
     face = np.zeros((H, W), bool)
     for x in range(W):
         t, b = np.polyval(pt, x), np.polyval(pb, x)
-        face[max(0, int(t + 8)):max(0, int(b - 8)), x] = True
+        face[max(0, int(t + u(8))):max(0, int(b - u(8))), x] = True
     m = np.zeros((H, W), bool); m[y0:y1, x0:x1] = np.asarray(r)[..., 3] > 20
     outside = (m & ~face).sum() / max(m.sum(), 1)
     canvas.alpha_composite(r, (int(x0), int(y0)))
@@ -98,25 +100,25 @@ def temple_print(lay, x_center, pt, pb, v0=0.30, v1=0.70, SS=3, x_left=None, dry
     return dict(x=(round(tl[0]), round(tr[0])), cap_h=(round(hl, 1), round(hr, 1)), outside=round(outside, 4))
 
 # top temple (outer face): JE GOLDEN wordmark after the crystals
-pt, pb = temple_line(1150, 1560, 450, 1100)
+pt, pb = temple_line(u(1150), u(1560), u(450), u(1100))
 face_h = np.polyval(pb, 1360) - np.polyval(pt, 1360)
 wm = text_layer('JE GOLDEN', ImageFont.truetype(PRIDA, 300), 0.04, (238, 234, 228, 240))
-print('top temple', temple_print(wm, 1395, pt, pb, 0.33, 0.67), 'face h', round(face_h))
+print('top temple', temple_print(wm, u(1395), pt, pb, 0.33, 0.67), 'face h', round(face_h))
 
 def face_line(x0, x1, y0, y1, deg=2):
     """front face only: from just below the glossy top bevel (darkest band) down to the temple's bottom edge"""
-    Lm = nd.median_filter(L, 5); xs, tops, bots = [], [], []
+    Lm = nd.median_filter(L, max(5, u(5))); xs, tops, bots = [], [], []
     for x in range(x0, x1, 10):
         col = Lm[y0:y1, x]; dark = col < 70; lab, n = nd.label(dark)
         if n == 0: continue
         k = np.argmax(nd.sum(dark, lab, range(1, n + 1))) + 1; r = np.where(lab == k)[0]
         bev = np.where(col[r[0]:r[-1] + 1] < 22)[0]
         if len(bev) == 0: continue
-        xs.append(x); tops.append(r[0] + bev.max() + y0 + 3); bots.append(r[-1] + y0)
+        xs.append(x); tops.append(r[0] + bev.max() + y0 + u(3)); bots.append(r[-1] + y0)
     return np.polyfit(xs, tops, deg), np.polyfit(xs, bots, deg)
 
 # bottom temple (inner face): event details  DATE | VENUE (full address, FOG Originals' site) | TIME
-pt2, pb2 = face_line(400, 1330, 1050, 1720)              # the flat front face, measured below the bevel            # flat face runs from the hinge (x~370) to the bend
+pt2, pb2 = face_line(u(400), u(1330), u(1050), u(1720))              # the flat front face, measured below the bevel            # flat face runs from the hinge (x~370) to the bend
 fh = np.polyval(pb2, 900) - np.polyval(pt2, 900)
 fd = ImageFont.truetype(INTER.format('Medium'), 118)      # date: the largest line
 fv = ImageFont.truetype(INTER.format('Medium'), 70)
@@ -138,7 +140,7 @@ date, stack, time, bar = map(tint, (date, stack, time, bar))
 C = 0.5                                                   # common centre line of the front face
 ITEMS = [(date, 0.30, 0.0), ('bar', 0.60, 0.0), (stack, 0.58, -0.05), ('bar', 0.60, 0.0), (time, 0.30, 0.0)]
 #          layer, height fraction, vertical offset (negative = up: venue sits a little higher, off the bottom edge)
-X_LEFT, X_RIGHT = 440, 1290
+X_LEFT, X_RIGHT = u(440), u(1290)
 def lay_out(gap_frac, draw):
     x = X_LEFT
     for it, hf, off in ITEMS:
@@ -159,13 +161,13 @@ for _ in range(25):                                       # equal (face-relative
 print('gap frac', round(lo, 3)); lay_out(lo, True)
 
 # ---------- footer ----------
-fl = ImageFont.truetype(INTER.format('SemiBold'), 40)
+fl = ImageFont.truetype(INTER.format('SemiBold'), u(40))
 oy = text_layer('ONE YEAR IN MOTION.', fl, 0.5, INK + (240,))
 # bottom-left is filled by the lower frame: centre the footer block on the clear backdrop to its right
-FX = W - 110 - oy.width / 2
-place_center(canvas, oy, FX, 1985)
-fs = ImageFont.truetype(INTER.format('Regular'), 26)
-place_center(canvas, text_layer('MUSIC  •  FASHION  •  FOOD  •  DRINKS', fs, 0.32, INK + (215,)), FX, 2120)
-place_center(canvas, text_layer('EVERYONE IS WELCOME!', fs, 0.32, INK + (215,)), FX, 2170)
+FX = W - u(110) - oy.width / 2
+place_center(canvas, oy, FX, u(1985))
+fs = ImageFont.truetype(INTER.format('Regular'), u(26))
+place_center(canvas, text_layer('MUSIC  •  FASHION  •  FOOD  •  DRINKS', fs, 0.32, INK + (215,)), FX, u(2120))
+place_center(canvas, text_layer('EVERYONE IS WELCOME!', fs, 0.32, INK + (215,)), FX, u(2170))
 canvas.convert('RGB').save(sys.argv[2])
 print('ONE YEAR width', oy.width)
