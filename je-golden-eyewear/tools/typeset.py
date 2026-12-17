@@ -42,7 +42,7 @@ d.line([(W / 2 - ann.width / 2 - g - ln, y), (W / 2 - ann.width / 2 - g, y)], fi
 d.line([(W / 2 + ann.width / 2 + g, y), (W / 2 + ann.width / 2 + g + ln, y)], fill=IVORY + (200,), width=2)
 
 # ---------- temple prints (measured) ----------
-def temple_line(x0, x1, y0, y1):
+def temple_line(x0, x1, y0, y1, deg=1):
     """per column: longest dark (acetate) run -> top/bottom edges; fit straight lines"""
     xs, tops, bots = [], [], []
     for x in range(x0, x1, 10):
@@ -51,7 +51,7 @@ def temple_line(x0, x1, y0, y1):
         k = np.argmax(nd.sum(col, lab, range(1, n + 1))) + 1; r = np.where(lab == k)[0]
         xs.append(x); tops.append(r[0] + y0); bots.append(r[-1] + y0)
     xs, tops, bots = map(np.array, (xs, tops, bots))
-    pt, pb = np.polyfit(xs, tops, 1), np.polyfit(xs, bots, 1)
+    pt, pb = np.polyfit(xs, tops, deg), np.polyfit(xs, bots, deg)
     return pt, pb
 
 LEAN = -0.045      # measured: the temple's end joint (= the face's vertical) leans ~2.6 deg, x per y
@@ -68,7 +68,7 @@ def temple_print(lay, x_center, pt, pb, v0=0.30, v1=0.70, SS=3, x_left=None):
         yt = band_t(x); xb = x
         for _ in range(3): yb = band_b(xb); xb = x + LEAN * (yb - yt)
         return (x, yt), (xb, yb)
-    asp = lay.width / lay.height; slope = (pt[0] + pb[0]) / 2
+    asp = lay.width / lay.height; slope = (pt[-2] + pb[-2]) / 2 if len(pt) == 2 else np.polyval(np.polyder(pt), x_center or 900)
     hw = 50.0                                 # solve half-width so the text keeps its proportions
     for _ in range(30):
         if x_left is not None: x_center = x_left + hw   # anchored at the near (hinge) end
@@ -100,16 +100,17 @@ wm = text_layer('JE GOLDEN', ImageFont.truetype(PRIDA, 300), 0.04, (238, 234, 22
 print('top temple', temple_print(wm, 1395, pt, pb, 0.33, 0.67), 'face h', round(face_h))
 
 # bottom temple (inner face): event details  DATE | VENUE (full address, FOG Originals' site) | TIME
-pt2, pb2 = temple_line(400, 1330, 1050, 1700)            # flat face runs from the hinge (x~370) to the bend
+pt2, pb2 = temple_line(400, 1330, 1050, 1700, deg=2)   # curved fit: the temple starts to bend near 3PM            # flat face runs from the hinge (x~370) to the bend
 fh = np.polyval(pb2, 900) - np.polyval(pt2, 900)
 fd = ImageFont.truetype(INTER.format('Medium'), 118)      # date: the largest line
 fv = ImageFont.truetype(INTER.format('Medium'), 70)
 date = text_layer('SUN. 27 DEC 2026', fd, 0.05)
 v1 = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), 80), 0.06)   # venue name: own line, bold
-v2 = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1, LAGOS', ImageFont.truetype(INTER.format('Regular'), 60), 0.04)
+v2 = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1', ImageFont.truetype(INTER.format('Regular'), 60), 0.04)
 time = text_layer('3PM', fd, 0.05)
 gap = int(fv.size * 1.0); vh = v1.height + int(fv.size * 0.6) + v2.height
-blk_h = max(vh, date.height) + 10
+T_DROP = 72                                               # 3PM sits lower: the face narrows under the glossy top bevel at the bend
+blk_h = max(vh, date.height) + 10 + 2 * T_DROP
 blk_w = date.width + time.width + max(v1.width, v2.width) + 4 * gap
 lay = Image.new('RGBA', (blk_w, blk_h), (0, 0, 0, 0)); x = 0; cy = lay.height // 2
 lay.alpha_composite(date, (x, cy - date.height // 2)); x += date.width + gap
@@ -117,9 +118,10 @@ ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255,
 lay.alpha_composite(v1, (x, cy - vh // 2)); lay.alpha_composite(v2, (x, cy + vh // 2 - v2.height))
 x += max(v1.width, v2.width) + gap
 ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=5); x += gap
-lay.alpha_composite(time, (x, cy - time.height // 2))
+lay.alpha_composite(time, (x, cy - time.height // 2 + T_DROP))
 lay = Image.fromarray((np.asarray(lay).astype(float) * [0.94, 0.93, 0.91, 0.95]).astype(np.uint8), 'RGBA')
-print('bottom temple', temple_print(lay, None, pt2, pb2, 0.31, 0.69, x_left=440), 'face h', round(fh))
+h0 = blk_h - 2 * T_DROP; half = 0.19 * blk_h / h0          # keep the text size: widen the band by the 3PM drop
+print('bottom temple', temple_print(lay, None, pt2, pb2, 0.5 - half, 0.5 + half, x_left=440), 'face h', round(fh))
 
 # ---------- footer ----------
 fl = ImageFont.truetype(INTER.format('Light'), 40)
