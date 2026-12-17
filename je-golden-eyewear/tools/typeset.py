@@ -120,32 +120,34 @@ def face_line(x0, x1, y0, y1, deg=2):
     return np.polyfit(xs, tops, deg), np.polyfit(xs, bots, deg)
 
 # bottom temple (inner face): event details  DATE | VENUE (full address, FOG Originals' site) | TIME
-pt2, pb2 = face_line(u(400), u(1330), u(1050), u(1720))              # the flat front face, measured below the bevel            # flat face runs from the hinge (x~370) to the bend
+pt2, pb2 = face_line(u(400), u(1700), u(900), u(1720))              # the flat front face, measured below the bevel            # flat face runs from the hinge (x~370) to the bend
 fh = np.polyval(pb2, 900) - np.polyval(pt2, 900)
 fd = ImageFont.truetype(INTER.format('Medium'), 118)      # date: the largest line
 fv = ImageFont.truetype(INTER.format('Medium'), 70)
 date = text_layer('SUN. 27 DEC 2026', fd, 0.05)
-v1 = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), 100), 0.05)   # venue name: own line, bold
-fa = ImageFont.truetype(INTER.format('Medium'), 82)
-v2, v3 = text_layer('15A ADMIRALTY WAY', fa, 0.05), text_layer('LEKKI PHASE 1', fa, 0.05)
+# venue on ONE line: name bold, address regular, same size (cap tops aligned)
+fvn = int(os.environ.get('VEN_PT', 100))
+v1 = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), fvn), 0.03)
+v2 = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1', ImageFont.truetype(INTER.format('Regular'), fvn), 0.03)
 time = text_layer('3PM', ImageFont.truetype(INTER.format('SemiBold'), 130), 0.05)
-ls = int(fa.size * 0.24)                                  # line spacing in the venue stack
-stack = Image.new('RGBA', (max(v1.width, v2.width, v3.width), v1.height + v2.height + v3.height + 2 * ls), (0, 0, 0, 0))
-y = 0
-for v in (v1, v2, v3):
-    stack.alpha_composite(v, (0, y)); y += v.height + ls
+sp = int(fvn * 0.45)
+stack = Image.new('RGBA', (v1.width + sp + v2.width, max(v1.height, v2.height)), (0, 0, 0, 0))
+stack.alpha_composite(v1, (0, 0)); stack.alpha_composite(v2, (v1.width + sp, 0))
 bar = Image.new('RGBA', (8, 400), (255, 255, 255, 200))
 def tint(l): return Image.fromarray((np.asarray(l).astype(float) * [0.94, 0.93, 0.91, 0.95]).astype(np.uint8), 'RGBA')
 date, stack, time, bar = map(tint, (date, stack, time, bar))
 # Each item gets its OWN perspective warp on its own stretch of the face (the face curves and narrows,
 # so one warp for the whole line bends the near end). Sizes/offsets are fractions of the local face height.
 C = 0.5                                                   # common centre line of the front face
-ITEMS = [(date, 0.30, 0.0), ('bar', 0.60, 0.0), (stack, 0.58, -0.05), ('bar', 0.60, 0.0), (time, 0.30, 0.0)]
+VH = float(os.environ.get('VEN_H', 0.26))
+ITEMS = [(date, 0.28, 0.0), ('bar', 0.60, 0.0), (stack, VH*stack.height/v1.height, 0.0), ('bar', 0.60, 0.0), (time, 0.30, 0.0)]
 #          layer, height fraction, vertical offset (negative = up: venue sits a little higher, off the bottom edge)
-X_LEFT, X_RIGHT = u(440), u(1290)
+X_LEFT, X_RIGHT = u(440), u(int(os.environ.get('X_RIGHT', 1650)))
+SC = 1.0
 def lay_out(gap_frac, draw):
     x = X_LEFT
     for it, hf, off in ITEMS:
+        if it is stack: hf = hf*SC          # only the long venue line gives way
         l = bar if it == 'bar' else it
         v0, v1_ = C + off - hf / 2, C + off + hf / 2
         if draw:
@@ -156,6 +158,14 @@ def lay_out(gap_frac, draw):
         fh_here = np.polyval(pb2, x_end) - np.polyval(pt2, x_end)
         x = x_end + gap_frac * fh_here
     return x_end
+MIN_GAP = 0.15                                            # gap at least ~20% of the face height
+slo, shi = 0.3, 1.0
+if lay_out(MIN_GAP, False) > X_RIGHT:                     # too long: shrink all text equally until it fits
+    for _ in range(25):
+        SC = (slo + shi)/2
+        slo, shi = (SC, shi) if lay_out(MIN_GAP, False) <= X_RIGHT else (slo, SC)
+    SC = slo
+print('text scale', round(SC, 3))
 lo, hi = 0.02, 1.5
 for _ in range(25):                                       # equal (face-relative) gaps, line ends before the bend
     g = (lo + hi) / 2
