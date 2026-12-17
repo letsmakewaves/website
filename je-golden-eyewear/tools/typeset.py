@@ -9,7 +9,10 @@ HERE = '/home/user/website'
 PRIDA = f'{HERE}/je-golden-door/font/Prida65.otf'
 CINZEL = '/root/.fonts/Cinzel.ttf'
 INTER = '/usr/share/fonts/opentype/inter/Inter-{}.otf'
+import os
 IVORY = (242, 236, 228)
+# header/footer ink: ivory on a dark backdrop, charcoal on a light one (TEXT=dark)
+INK = (40, 36, 34) if os.environ.get('TEXT') == 'dark' else IVORY
 
 im = Image.open(sys.argv[1]).convert('RGB'); W, H = im.size
 L = np.asarray(im).astype(float) @ [0.299, 0.587, 0.114]
@@ -32,14 +35,14 @@ def place_center(base, lay, cx, cy):
 
 canvas = im.convert('RGBA')
 # ---------- header ----------
-je = text_layer('JE GOLDEN', fit_width(PRIDA, 'JE GOLDEN', W * 0.52, 0.06), 0.06, IVORY + (255,))
+je = text_layer('JE GOLDEN', fit_width(PRIDA, 'JE GOLDEN', W * 0.52, 0.06), 0.06, INK + (255,))
 place_center(canvas, je, W / 2, 245)
 cz = ImageFont.truetype(CINZEL, 38); cz.set_variation_by_axes([400])
-ann = text_layer('1ST  ANNIVERSARY', cz, 0.42, IVORY + (235,))
+ann = text_layer('1ST  ANNIVERSARY', cz, 0.42, INK + (235,))
 place_center(canvas, ann, W / 2, 245 + je.height / 2 + 75)
 d = ImageDraw.Draw(canvas); y = 245 + je.height / 2 + 75; g = 40; ln = 120
-d.line([(W / 2 - ann.width / 2 - g - ln, y), (W / 2 - ann.width / 2 - g, y)], fill=IVORY + (200,), width=2)
-d.line([(W / 2 + ann.width / 2 + g, y), (W / 2 + ann.width / 2 + g + ln, y)], fill=IVORY + (200,), width=2)
+d.line([(W / 2 - ann.width / 2 - g - ln, y), (W / 2 - ann.width / 2 - g, y)], fill=INK + (200,), width=2)
+d.line([(W / 2 + ann.width / 2 + g, y), (W / 2 + ann.width / 2 + g + ln, y)], fill=INK + (200,), width=2)
 
 # ---------- temple prints (measured) ----------
 def temple_line(x0, x1, y0, y1, deg=1):
@@ -157,12 +160,12 @@ print('gap frac', round(lo, 3)); lay_out(lo, True)
 
 # ---------- footer ----------
 fl = ImageFont.truetype(INTER.format('Light'), 40)
-oy = text_layer('ONE YEAR IN MOTION.', fl, 0.5, IVORY + (240,))
+oy = text_layer('ONE YEAR IN MOTION.', fl, 0.5, INK + (240,))
 # bottom-left is filled by the lower frame: centre the footer block on the clear backdrop to its right
 FX = W - 110 - oy.width / 2
 place_center(canvas, oy, FX, 1985)
 fs = ImageFont.truetype(INTER.format('Regular'), 26)
-place_center(canvas, text_layer('MUSIC  •  FASHION  •  FOOD  •  DRINKS', fs, 0.32, IVORY + (215,)), FX, 2120)
-place_center(canvas, text_layer('EVERYONE IS WELCOME!', fs, 0.32, IVORY + (215,)), FX, 2170)
+place_center(canvas, text_layer('MUSIC  •  FASHION  •  FOOD  •  DRINKS', fs, 0.32, INK + (215,)), FX, 2120)
+place_center(canvas, text_layer('EVERYONE IS WELCOME!', fs, 0.32, INK + (215,)), FX, 2170)
 canvas.convert('RGB').save(sys.argv[2])
 print('ONE YEAR width', oy.width)
