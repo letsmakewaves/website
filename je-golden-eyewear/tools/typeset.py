@@ -56,7 +56,7 @@ def temple_line(x0, x1, y0, y1, deg=1):
 
 LEAN = -0.045      # measured: the temple's end joint (= the face's vertical) leans ~2.6 deg, x per y
 
-def temple_print(lay, x_center, pt, pb, v0=0.30, v1=0.70, SS=3, x_left=None):
+def temple_print(lay, x_center, pt, pb, v0=0.30, v1=0.70, SS=3, x_left=None, dry=False):
     """Perspective print: map the flat text onto the temple face as seen by the camera.
     The face is the quad between the fitted top/bottom edge lines (which converge with distance);
     the text's verticals follow the face's own vertical (the measured end-joint lean), its baseline
@@ -75,6 +75,7 @@ def temple_print(lay, x_center, pt, pb, v0=0.30, v1=0.70, SS=3, x_left=None):
         hl = (band_b(x_center - hw) - band_t(x_center - hw)); hr = (band_b(x_center + hw) - band_t(x_center + hw))
         hw = asp * (hl + hr) / 2 / 2 / np.sqrt(1 + slope ** 2)
     (tl, bl), (tr, br) = side(x_center - hw), side(x_center + hw)
+    if dry: return tr[0]
     quad = np.float32([tl, tr, br, bl])
     x0, y0 = np.floor(quad.min(0)).astype(int) - 4; x1, y1 = np.ceil(quad.max(0)).astype(int) + 4
     src = np.float32([[0, 0], [lay.width, 0], [lay.width, lay.height], [0, lay.height]])
@@ -117,29 +118,35 @@ fh = np.polyval(pb2, 900) - np.polyval(pt2, 900)
 fd = ImageFont.truetype(INTER.format('Medium'), 118)      # date: the largest line
 fv = ImageFont.truetype(INTER.format('Medium'), 70)
 date = text_layer('SUN. 27 DEC 2026', fd, 0.05)
-v1 = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), 80), 0.06)   # venue name: own line, bold
-fa = ImageFont.truetype(INTER.format('Regular'), 64)
+v1 = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), 100), 0.05)   # venue name: own line, bold
+fa = ImageFont.truetype(INTER.format('Medium'), 82)
 v2, v3 = text_layer('15A ADMIRALTY WAY', fa, 0.05), text_layer('LEKKI PHASE 1', fa, 0.05)
-time = text_layer('3PM', fd, 0.05)
-gap = int(fv.size * 1.0); gap2 = int(fv.size * 0.8)       # tighter spacing around the last divider and 3PM
-ls = int(fa.size * 0.42)                                  # line spacing in the venue stack
+time = text_layer('3PM', ImageFont.truetype(INTER.format('SemiBold'), 130), 0.05)
+ls = int(fa.size * 0.24)                                  # line spacing in the venue stack
 vh = v1.height + v2.height + v3.height + 2 * ls
 blk_h = max(vh, date.height) + 10
 vw = max(v1.width, v2.width, v3.width)
-blk_w = date.width + vw + time.width + 2 * gap + 2 * gap2
-lay = Image.new('RGBA', (blk_w, blk_h), (0, 0, 0, 0)); x = 0; cy = lay.height // 2
-dv = lambda x: ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=5)
-lay.alpha_composite(date, (x, cy - date.height // 2)); x += date.width + gap
-dv(x); x += gap
-y = cy - vh // 2
-for v in (v1, v2, v3):
-    lay.alpha_composite(v, (x, y)); y += v.height + ls
-x += vw + gap2
-dv(x); x += gap2
-lay.alpha_composite(time, (x, cy - time.height // 2))
+def build(gap):                                           # one equal gap on both sides of both dividers
+    lay = Image.new('RGBA', (date.width + vw + time.width + 4 * gap, blk_h), (0, 0, 0, 0)); x = 0; cy = lay.height // 2
+    dv = lambda x: ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=6)
+    lay.alpha_composite(date, (x, cy - date.height // 2)); x += date.width + gap
+    dv(x); x += gap
+    y = cy - vh // 2
+    for v in (v1, v2, v3):
+        lay.alpha_composite(v, (x, y)); y += v.height + ls
+    x += vw + gap
+    dv(x); x += gap
+    lay.alpha_composite(time, (x, cy - time.height // 2))
+    return lay
+X_LEFT, X_RIGHT, half = 440, 1290, 0.34                  # text: middle ~68% of the face, spread hinge -> before the bend
+lo, hi = 20, 600
+for _ in range(25):                                       # widest equal gap that still ends before the bend
+    gap = (lo + hi) / 2
+    end = temple_print(build(int(gap)), None, pt2, pb2, 0.5 - half, 0.5 + half, x_left=X_LEFT, dry=True)
+    lo, hi = (gap, hi) if end < X_RIGHT else (lo, gap)
+lay = build(int(lo)); print('gap', int(lo))
 lay = Image.fromarray((np.asarray(lay).astype(float) * [0.94, 0.93, 0.91, 0.95]).astype(np.uint8), 'RGBA')
-half = 0.31                                                # text block = middle ~60% of the front face (3-line venue)
-print('bottom temple', temple_print(lay, None, pt2, pb2, 0.5 - half, 0.5 + half, x_left=440), 'face h', round(fh))
+print('bottom temple', temple_print(lay, None, pt2, pb2, 0.5 - half, 0.5 + half, x_left=X_LEFT), 'face h', round(fh))
 
 # ---------- footer ----------
 fl = ImageFont.truetype(INTER.format('Light'), 40)
