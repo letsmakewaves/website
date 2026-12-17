@@ -161,7 +161,7 @@ def lay_out(gap_frac, draw):
         fh_here = np.polyval(pb2, x_end) - np.polyval(pt2, x_end)
         x = x_end + gap_frac * fh_here
     return x_end
-MIN_GAP = 0.12                                            # gap at least ~20% of the face height
+MIN_GAP = 0.24                                            # gap at least ~20% of the face height
 slo, shi = 0.3, 1.0
 if lay_out(MIN_GAP, False) > X_RIGHT:                     # too long: shrink all text equally until it fits
     for _ in range(25):
