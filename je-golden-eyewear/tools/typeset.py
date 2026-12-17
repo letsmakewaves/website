@@ -123,30 +123,37 @@ fa = ImageFont.truetype(INTER.format('Medium'), 82)
 v2, v3 = text_layer('15A ADMIRALTY WAY', fa, 0.05), text_layer('LEKKI PHASE 1', fa, 0.05)
 time = text_layer('3PM', ImageFont.truetype(INTER.format('SemiBold'), 130), 0.05)
 ls = int(fa.size * 0.24)                                  # line spacing in the venue stack
-vh = v1.height + v2.height + v3.height + 2 * ls
-blk_h = max(vh, date.height) + 10
-vw = max(v1.width, v2.width, v3.width)
-def build(gap):                                           # one equal gap on both sides of both dividers
-    lay = Image.new('RGBA', (date.width + vw + time.width + 4 * gap, blk_h), (0, 0, 0, 0)); x = 0; cy = lay.height // 2
-    dv = lambda x: ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=6)
-    lay.alpha_composite(date, (x, cy - date.height // 2)); x += date.width + gap
-    dv(x); x += gap
-    y = cy - vh // 2
-    for v in (v1, v2, v3):
-        lay.alpha_composite(v, (x, y)); y += v.height + ls
-    x += vw + gap
-    dv(x); x += gap
-    lay.alpha_composite(time, (x, cy - time.height // 2))
-    return lay
-X_LEFT, X_RIGHT, half = 440, 1290, 0.34                  # text: middle ~68% of the face, spread hinge -> before the bend
-lo, hi = 20, 600
-for _ in range(25):                                       # widest equal gap that still ends before the bend
-    gap = (lo + hi) / 2
-    end = temple_print(build(int(gap)), None, pt2, pb2, 0.5 - half, 0.5 + half, x_left=X_LEFT, dry=True)
-    lo, hi = (gap, hi) if end < X_RIGHT else (lo, gap)
-lay = build(int(lo)); print('gap', int(lo))
-lay = Image.fromarray((np.asarray(lay).astype(float) * [0.94, 0.93, 0.91, 0.95]).astype(np.uint8), 'RGBA')
-print('bottom temple', temple_print(lay, None, pt2, pb2, 0.5 - half, 0.5 + half, x_left=X_LEFT), 'face h', round(fh))
+stack = Image.new('RGBA', (max(v1.width, v2.width, v3.width), v1.height + v2.height + v3.height + 2 * ls), (0, 0, 0, 0))
+y = 0
+for v in (v1, v2, v3):
+    stack.alpha_composite(v, (0, y)); y += v.height + ls
+bar = Image.new('RGBA', (8, 400), (255, 255, 255, 200))
+def tint(l): return Image.fromarray((np.asarray(l).astype(float) * [0.94, 0.93, 0.91, 0.95]).astype(np.uint8), 'RGBA')
+date, stack, time, bar = map(tint, (date, stack, time, bar))
+# Each item gets its OWN perspective warp on its own stretch of the face (the face curves and narrows,
+# so one warp for the whole line bends the near end). Sizes/offsets are fractions of the local face height.
+C = 0.5                                                   # common centre line of the front face
+ITEMS = [(date, 0.30, 0.0), ('bar', 0.60, 0.0), (stack, 0.58, -0.05), ('bar', 0.60, 0.0), (time, 0.30, 0.0)]
+#          layer, height fraction, vertical offset (negative = up: venue sits a little higher, off the bottom edge)
+X_LEFT, X_RIGHT = 440, 1290
+def lay_out(gap_frac, draw):
+    x = X_LEFT
+    for it, hf, off in ITEMS:
+        l = bar if it == 'bar' else it
+        v0, v1_ = C + off - hf / 2, C + off + hf / 2
+        if draw:
+            r = temple_print(l, None, pt2, pb2, v0, v1_, x_left=x); x_end = r['x'][1]
+            if it != 'bar': print('  item', r)
+        else:
+            x_end = temple_print(l, None, pt2, pb2, v0, v1_, x_left=x, dry=True)
+        fh_here = np.polyval(pb2, x_end) - np.polyval(pt2, x_end)
+        x = x_end + gap_frac * fh_here
+    return x_end
+lo, hi = 0.02, 1.5
+for _ in range(25):                                       # equal (face-relative) gaps, line ends before the bend
+    g = (lo + hi) / 2
+    lo, hi = (g, hi) if lay_out(g, False) < X_RIGHT else (lo, g)
+print('gap frac', round(lo, 3)); lay_out(lo, True)
 
 # ---------- footer ----------
 fl = ImageFont.truetype(INTER.format('Light'), 40)
