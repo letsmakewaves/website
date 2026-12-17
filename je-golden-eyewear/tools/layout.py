@@ -57,7 +57,7 @@ R = 2160 / 1760
 INNER = Image.open(sys.argv[4]).convert('RGBA') if len(sys.argv) > 4 else None   # rear view: inner temple, no crystals
 INNER_START = (470, 1024)   # temple start (centre line) in the rear-view cutout; temple 186 px thick, 25 deg
 P = [dict(src=NEAR_HINGE, scale=172 * R / 81, angle=-4.5, dst=(740 * R, 931 * R), keep=[(0, 0, 1150, 300)]),   # top: outer temple, crystals
-     dict(src=INNER_START, scale=187 * R / 186, angle=-15.3, dst=(355 * R - 100, 1614 * R), img=INNER, k=1)]          # bottom: inner temple
+     dict(src=INNER_START, scale=187 * R / 186, angle=-8.0, dst=(355 * R - 100, 1614 * R), img=INNER, k=1)]          # bottom: inner temple
 layers = [place(p['src'], p['scale'], p['angle'], p['dst'], p.get('keep'), p.get('img'), p.get('k')) for p in P]
 import os
 if os.environ.get('DUMP'):
