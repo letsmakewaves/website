@@ -56,7 +56,7 @@ def temple_line(x0, x1, y0, y1):
 
 LEAN = -0.045      # measured: the temple's end joint (= the face's vertical) leans ~2.6 deg, x per y
 
-def temple_print(lay, x_center, pt, pb, v0=0.30, v1=0.70, SS=3):
+def temple_print(lay, x_center, pt, pb, v0=0.30, v1=0.70, SS=3, x_left=None):
     """Perspective print: map the flat text onto the temple face as seen by the camera.
     The face is the quad between the fitted top/bottom edge lines (which converge with distance);
     the text's verticals follow the face's own vertical (the measured end-joint lean), its baseline
@@ -71,6 +71,7 @@ def temple_print(lay, x_center, pt, pb, v0=0.30, v1=0.70, SS=3):
     asp = lay.width / lay.height; slope = (pt[0] + pb[0]) / 2
     hw = 50.0                                 # solve half-width so the text keeps its proportions
     for _ in range(30):
+        if x_left is not None: x_center = x_left + hw   # anchored at the near (hinge) end
         hl = (band_b(x_center - hw) - band_t(x_center - hw)); hr = (band_b(x_center + hw) - band_t(x_center + hw))
         hw = asp * (hl + hr) / 2 / 2 / np.sqrt(1 + slope ** 2)
     (tl, bl), (tr, br) = side(x_center - hw), side(x_center + hw)
@@ -98,24 +99,27 @@ face_h = np.polyval(pb, 1360) - np.polyval(pt, 1360)
 wm = text_layer('JE GOLDEN', ImageFont.truetype(PRIDA, 300), 0.04, (238, 234, 228, 240))
 print('top temple', temple_print(wm, 1395, pt, pb, 0.33, 0.67), 'face h', round(face_h))
 
-# bottom temple (inner face): event details  DATE | VENUE | TIME
-pt2, pb2 = temple_line(640, 1330, 1050, 1700)
-fh = np.polyval(pb2, 980) - np.polyval(pt2, 980)
-f = ImageFont.truetype(INTER.format('Medium'), 90)
-date = text_layer('SUN. 27 DEC 2026', f, 0.06)
-v1, v2 = text_layer('FOG ORIGINALS', f, 0.06), text_layer('LEKKI, LAGOS', f, 0.06)
-time = text_layer('3PM', f, 0.06)
-gap = int(f.size * 1.6); vh = v1.height + int(f.size * 0.55) + v2.height
+# bottom temple (inner face): event details  DATE | VENUE (full address, FOG Originals' site) | TIME
+pt2, pb2 = temple_line(400, 1330, 1050, 1700)            # flat face runs from the hinge (x~370) to the bend
+fh = np.polyval(pb2, 900) - np.polyval(pt2, 900)
+fd = ImageFont.truetype(INTER.format('Medium'), 118)      # date: the largest line
+fv = ImageFont.truetype(INTER.format('Medium'), 70)
+date = text_layer('SUN. 27 DEC 2026', fd, 0.05)
+v1 = text_layer('FOG ORIGINALS, 15A ADMIRALTY WAY', fv, 0.06)
+v2 = text_layer('LEKKI PHASE 1, LAGOS', fv, 0.06)
+time = text_layer('3PM', fd, 0.05)
+gap = int(fv.size * 1.0); vh = v1.height + int(fv.size * 0.6) + v2.height
+blk_h = max(vh, date.height) + 10
 blk_w = date.width + time.width + max(v1.width, v2.width) + 4 * gap
-lay = Image.new('RGBA', (blk_w, vh + 20), (0, 0, 0, 0)); x = 0; cy = lay.height // 2
+lay = Image.new('RGBA', (blk_w, blk_h), (0, 0, 0, 0)); x = 0; cy = lay.height // 2
 lay.alpha_composite(date, (x, cy - date.height // 2)); x += date.width + gap
-ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=6); x += gap
+ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=5); x += gap
 lay.alpha_composite(v1, (x, cy - vh // 2)); lay.alpha_composite(v2, (x, cy + vh // 2 - v2.height))
 x += max(v1.width, v2.width) + gap
-ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=6); x += gap
+ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=5); x += gap
 lay.alpha_composite(time, (x, cy - time.height // 2))
 lay = Image.fromarray((np.asarray(lay).astype(float) * [0.94, 0.93, 0.91, 0.95]).astype(np.uint8), 'RGBA')
-print('bottom temple', temple_print(lay, 985, pt2, pb2, 0.31, 0.69), 'face h', round(fh))
+print('bottom temple', temple_print(lay, None, pt2, pb2, 0.31, 0.69, x_left=440), 'face h', round(fh))
 
 # ---------- footer ----------
 fl = ImageFont.truetype(INTER.format('Light'), 40)
