@@ -54,33 +54,54 @@ def temple_line(x0, x1, y0, y1):
     pt, pb = np.polyfit(xs, tops, 1), np.polyfit(xs, bots, 1)
     return pt, pb
 
-def temple_print(lay, x_center, pt, pb, rel_y=0.5):
-    """rotate the print to the temple angle and centre it between the fitted edges"""
-    slope = (pt[0] + pb[0]) / 2; ang = np.degrees(np.arctan(slope))
-    cy = np.polyval(pt, x_center) * (1 - rel_y) + np.polyval(pb, x_center) * rel_y
-    r = lay.rotate(-ang, resample=Image.BICUBIC, expand=True)
-    ox, oy = int(round(x_center - r.width / 2)), int(round(cy - r.height / 2))
-    # containment check: every printed pixel must sit on the dark temple face, with margin
-    face = np.zeros((H, W), bool); xx = np.arange(W)
+LEAN = -0.045      # measured: the temple's end joint (= the face's vertical) leans ~2.6 deg, x per y
+
+def temple_print(lay, x_center, pt, pb, v0=0.30, v1=0.70, SS=3):
+    """Perspective print: map the flat text onto the temple face as seen by the camera.
+    The face is the quad between the fitted top/bottom edge lines (which converge with distance);
+    the text's verticals follow the face's own vertical (the measured end-joint lean), its baseline
+    follows the edges, and a homography gives the foreshortening along the temple."""
+    import cv2
+    band_t = lambda x: np.polyval(pt, x) * (1 - v0) + np.polyval(pb, x) * v0
+    band_b = lambda x: np.polyval(pt, x) * (1 - v1) + np.polyval(pb, x) * v1
+    def side(x):                              # one vertical side of the text quad starting at top x
+        yt = band_t(x); xb = x
+        for _ in range(3): yb = band_b(xb); xb = x + LEAN * (yb - yt)
+        return (x, yt), (xb, yb)
+    asp = lay.width / lay.height; slope = (pt[0] + pb[0]) / 2
+    hw = 50.0                                 # solve half-width so the text keeps its proportions
+    for _ in range(30):
+        hl = (band_b(x_center - hw) - band_t(x_center - hw)); hr = (band_b(x_center + hw) - band_t(x_center + hw))
+        hw = asp * (hl + hr) / 2 / 2 / np.sqrt(1 + slope ** 2)
+    (tl, bl), (tr, br) = side(x_center - hw), side(x_center + hw)
+    quad = np.float32([tl, tr, br, bl])
+    x0, y0 = np.floor(quad.min(0)).astype(int) - 4; x1, y1 = np.ceil(quad.max(0)).astype(int) + 4
+    src = np.float32([[0, 0], [lay.width, 0], [lay.width, lay.height], [0, lay.height]])
+    M = cv2.getPerspectiveTransform(src, ((quad - [x0, y0]) * SS).astype(np.float32))
+    big = cv2.warpPerspective(np.asarray(lay), M, ((x1 - x0) * SS, (y1 - y0) * SS), flags=cv2.INTER_CUBIC,
+                              borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    r = Image.fromarray(big, 'RGBA').resize((x1 - x0, y1 - y0), Image.LANCZOS)
+    # containment: every printed pixel on the dark temple face, 8 px inside its edges
+    face = np.zeros((H, W), bool)
     for x in range(W):
         t, b = np.polyval(pt, x), np.polyval(pb, x)
         face[max(0, int(t + 8)):max(0, int(b - 8)), x] = True
-    m = np.zeros((H, W), bool); al = np.asarray(r)[..., 3] > 20
-    m[oy:oy + r.height, ox:ox + r.width] = al
+    m = np.zeros((H, W), bool); m[y0:y1, x0:x1] = np.asarray(r)[..., 3] > 20
     outside = (m & ~face).sum() / max(m.sum(), 1)
-    canvas.alpha_composite(r, (ox, oy))
-    return ang, cy, outside
+    canvas.alpha_composite(r, (int(x0), int(y0)))
+    hl, hr = bl[1] - tl[1], br[1] - tr[1]
+    return dict(x=(round(tl[0]), round(tr[0])), cap_h=(round(hl, 1), round(hr, 1)), outside=round(outside, 4))
 
 # top temple (outer face): JE GOLDEN wordmark after the crystals
 pt, pb = temple_line(1150, 1560, 450, 1100)
 face_h = np.polyval(pb, 1360) - np.polyval(pt, 1360)
-wm = text_layer('JE GOLDEN', ImageFont.truetype(PRIDA, int(face_h * 0.42)), 0.04, (238, 234, 228, 240))
-print('top temple', temple_print(wm, 1395, pt, pb), 'face h', round(face_h))
+wm = text_layer('JE GOLDEN', ImageFont.truetype(PRIDA, 300), 0.04, (238, 234, 228, 240))
+print('top temple', temple_print(wm, 1395, pt, pb, 0.33, 0.67), 'face h', round(face_h))
 
 # bottom temple (inner face): event details  DATE | VENUE | TIME
 pt2, pb2 = temple_line(640, 1330, 1050, 1700)
 fh = np.polyval(pb2, 980) - np.polyval(pt2, 980)
-f = ImageFont.truetype(INTER.format('Medium'), int(fh * 0.17))
+f = ImageFont.truetype(INTER.format('Medium'), 90)
 date = text_layer('SUN. 27 DEC 2026', f, 0.06)
 v1, v2 = text_layer('FOG ORIGINALS', f, 0.06), text_layer('LEKKI, LAGOS', f, 0.06)
 time = text_layer('3PM', f, 0.06)
@@ -88,13 +109,13 @@ gap = int(f.size * 1.6); vh = v1.height + int(f.size * 0.55) + v2.height
 blk_w = date.width + time.width + max(v1.width, v2.width) + 4 * gap
 lay = Image.new('RGBA', (blk_w, vh + 20), (0, 0, 0, 0)); x = 0; cy = lay.height // 2
 lay.alpha_composite(date, (x, cy - date.height // 2)); x += date.width + gap
-ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=2); x += gap
+ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=6); x += gap
 lay.alpha_composite(v1, (x, cy - vh // 2)); lay.alpha_composite(v2, (x, cy + vh // 2 - v2.height))
 x += max(v1.width, v2.width) + gap
-ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=2); x += gap
+ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=6); x += gap
 lay.alpha_composite(time, (x, cy - time.height // 2))
 lay = Image.fromarray((np.asarray(lay).astype(float) * [0.94, 0.93, 0.91, 0.95]).astype(np.uint8), 'RGBA')
-print('bottom temple', temple_print(lay, 990, pt2, pb2), 'face h', round(fh))
+print('bottom temple', temple_print(lay, 985, pt2, pb2, 0.31, 0.69), 'face h', round(fh))
 
 # ---------- footer ----------
 fl = ImageFont.truetype(INTER.format('Light'), 40)
