@@ -105,8 +105,8 @@ fh = np.polyval(pb2, 900) - np.polyval(pt2, 900)
 fd = ImageFont.truetype(INTER.format('Medium'), 118)      # date: the largest line
 fv = ImageFont.truetype(INTER.format('Medium'), 70)
 date = text_layer('SUN. 27 DEC 2026', fd, 0.05)
-v1 = text_layer('FOG ORIGINALS, 15A ADMIRALTY WAY', fv, 0.06)
-v2 = text_layer('LEKKI PHASE 1, LAGOS', fv, 0.06)
+v1 = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), 80), 0.06)   # venue name: own line, bold
+v2 = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1, LAGOS', ImageFont.truetype(INTER.format('Regular'), 60), 0.04)
 time = text_layer('3PM', fd, 0.05)
 gap = int(fv.size * 1.0); vh = v1.height + int(fv.size * 0.6) + v2.height
 blk_h = max(vh, date.height) + 10
