@@ -1,0 +1,109 @@
+"""Typeset the JE GOLDEN anniversary flyer on the relit eyewear image (all text in code).
+JE GOLDEN = official wordmark font Prida65 (as on the door decal / plate); 1ST ANNIVERSARY = Cinzel.
+Temple prints are placed on measured centre lines of each temple face and checked to stay inside them.
+usage: typeset.py relit.png out.png"""
+import sys, numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from scipy import ndimage as nd
+HERE = '/home/user/website'
+PRIDA = f'{HERE}/je-golden-door/font/Prida65.otf'
+CINZEL = '/root/.fonts/Cinzel.ttf'
+INTER = '/usr/share/fonts/opentype/inter/Inter-{}.otf'
+IVORY = (242, 236, 228)
+
+im = Image.open(sys.argv[1]).convert('RGB'); W, H = im.size
+L = np.asarray(im).astype(float) @ [0.299, 0.587, 0.114]
+
+def text_layer(text, font, track=0.0, fill=(255, 255, 255, 255)):
+    """single line with letter-spacing (track in em); returns RGBA tightly cropped"""
+    size = font.size; pad = size
+    w = int(sum(font.getlength(c) for c in text) + track * size * (len(text) - 1) + 2 * pad)
+    lay = Image.new('RGBA', (w, int(size * 2.2)), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); x = pad
+    for c in text:
+        d.text((x, size * 0.4), c, font=font, fill=fill); x += font.getlength(c) + track * size
+    return lay.crop(lay.getbbox())
+
+def fit_width(path, text, target, track, idx=0):
+    f = ImageFont.truetype(path, 200, index=idx); w = text_layer(text, f, track).width
+    return ImageFont.truetype(path, int(200 * target / w), index=idx)
+
+def place_center(base, lay, cx, cy):
+    base.alpha_composite(lay, (int(round(cx - lay.width / 2)), int(round(cy - lay.height / 2))))
+
+canvas = im.convert('RGBA')
+# ---------- header ----------
+je = text_layer('JE GOLDEN', fit_width(PRIDA, 'JE GOLDEN', W * 0.52, 0.06), 0.06, IVORY + (255,))
+place_center(canvas, je, W / 2, 245)
+cz = ImageFont.truetype(CINZEL, 38); cz.set_variation_by_axes([400])
+ann = text_layer('1ST  ANNIVERSARY', cz, 0.42, IVORY + (235,))
+place_center(canvas, ann, W / 2, 245 + je.height / 2 + 75)
+d = ImageDraw.Draw(canvas); y = 245 + je.height / 2 + 75; g = 40; ln = 120
+d.line([(W / 2 - ann.width / 2 - g - ln, y), (W / 2 - ann.width / 2 - g, y)], fill=IVORY + (200,), width=2)
+d.line([(W / 2 + ann.width / 2 + g, y), (W / 2 + ann.width / 2 + g + ln, y)], fill=IVORY + (200,), width=2)
+
+# ---------- temple prints (measured) ----------
+def temple_line(x0, x1, y0, y1):
+    """per column: longest dark (acetate) run -> top/bottom edges; fit straight lines"""
+    xs, tops, bots = [], [], []
+    for x in range(x0, x1, 10):
+        col = L[y0:y1, x] < 45; lab, n = nd.label(col)
+        if n == 0: continue
+        k = np.argmax(nd.sum(col, lab, range(1, n + 1))) + 1; r = np.where(lab == k)[0]
+        xs.append(x); tops.append(r[0] + y0); bots.append(r[-1] + y0)
+    xs, tops, bots = map(np.array, (xs, tops, bots))
+    pt, pb = np.polyfit(xs, tops, 1), np.polyfit(xs, bots, 1)
+    return pt, pb
+
+def temple_print(lay, x_center, pt, pb, rel_y=0.5):
+    """rotate the print to the temple angle and centre it between the fitted edges"""
+    slope = (pt[0] + pb[0]) / 2; ang = np.degrees(np.arctan(slope))
+    cy = np.polyval(pt, x_center) * (1 - rel_y) + np.polyval(pb, x_center) * rel_y
+    r = lay.rotate(-ang, resample=Image.BICUBIC, expand=True)
+    ox, oy = int(round(x_center - r.width / 2)), int(round(cy - r.height / 2))
+    # containment check: every printed pixel must sit on the dark temple face, with margin
+    face = np.zeros((H, W), bool); xx = np.arange(W)
+    for x in range(W):
+        t, b = np.polyval(pt, x), np.polyval(pb, x)
+        face[max(0, int(t + 8)):max(0, int(b - 8)), x] = True
+    m = np.zeros((H, W), bool); al = np.asarray(r)[..., 3] > 20
+    m[oy:oy + r.height, ox:ox + r.width] = al
+    outside = (m & ~face).sum() / max(m.sum(), 1)
+    canvas.alpha_composite(r, (ox, oy))
+    return ang, cy, outside
+
+# top temple (outer face): JE GOLDEN wordmark after the crystals
+pt, pb = temple_line(1150, 1560, 450, 1100)
+face_h = np.polyval(pb, 1360) - np.polyval(pt, 1360)
+wm = text_layer('JE GOLDEN', ImageFont.truetype(PRIDA, int(face_h * 0.42)), 0.04, (238, 234, 228, 240))
+print('top temple', temple_print(wm, 1395, pt, pb), 'face h', round(face_h))
+
+# bottom temple (inner face): event details  DATE | VENUE | TIME
+pt2, pb2 = temple_line(640, 1330, 1050, 1700)
+fh = np.polyval(pb2, 980) - np.polyval(pt2, 980)
+f = ImageFont.truetype(INTER.format('Medium'), int(fh * 0.17))
+date = text_layer('SUN. 27 DEC 2026', f, 0.06)
+v1, v2 = text_layer('FOG ORIGINALS', f, 0.06), text_layer('LEKKI, LAGOS', f, 0.06)
+time = text_layer('3PM', f, 0.06)
+gap = int(f.size * 1.6); vh = v1.height + int(f.size * 0.55) + v2.height
+blk_w = date.width + time.width + max(v1.width, v2.width) + 4 * gap
+lay = Image.new('RGBA', (blk_w, vh + 20), (0, 0, 0, 0)); x = 0; cy = lay.height // 2
+lay.alpha_composite(date, (x, cy - date.height // 2)); x += date.width + gap
+ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=2); x += gap
+lay.alpha_composite(v1, (x, cy - vh // 2)); lay.alpha_composite(v2, (x, cy + vh // 2 - v2.height))
+x += max(v1.width, v2.width) + gap
+ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=2); x += gap
+lay.alpha_composite(time, (x, cy - time.height // 2))
+lay = Image.fromarray((np.asarray(lay).astype(float) * [0.94, 0.93, 0.91, 0.95]).astype(np.uint8), 'RGBA')
+print('bottom temple', temple_print(lay, 990, pt2, pb2), 'face h', round(fh))
+
+# ---------- footer ----------
+fl = ImageFont.truetype(INTER.format('Light'), 40)
+oy = text_layer('ONE YEAR IN MOTION.', fl, 0.5, IVORY + (240,))
+# bottom-left is filled by the lower frame: centre the footer block on the clear backdrop to its right
+FX = W - 110 - oy.width / 2
+place_center(canvas, oy, FX, 1985)
+fs = ImageFont.truetype(INTER.format('Regular'), 26)
+place_center(canvas, text_layer('MUSIC  •  FASHION  •  FOOD  •  DRINKS', fs, 0.32, IVORY + (215,)), FX, 2120)
+place_center(canvas, text_layer('EVERYONE IS WELCOME!', fs, 0.32, IVORY + (215,)), FX, 2170)
+canvas.convert('RGB').save(sys.argv[2])
+print('ONE YEAR width', oy.width)
