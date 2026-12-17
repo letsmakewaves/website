@@ -143,9 +143,9 @@ date, stack, time, bar = map(tint, (date, stack, time, bar))
 # so one warp for the whole line bends the near end). Sizes/offsets are fractions of the local face height.
 C = 0.5                                                   # common centre line of the front face
 VH = float(os.environ.get('VEN_H', 0.26))
-ITEMS = [(date, 0.22, 0.0), ('bar', 0.60, 0.0), (stack, VH*stack.height/v1.height, 0.0), ('bar', 0.60, 0.0), (time, 0.27, 0.0)]
+ITEMS = [(date, 0.25, 0.0), ('bar', 0.60, 0.0), (stack, VH*stack.height/v1.height, 0.0), ('bar', 0.60, 0.0), (time, 0.30, 0.0)]
 #          layer, height fraction, vertical offset (negative = up: venue sits a little higher, off the bottom edge)
-X_LEFT, X_RIGHT = u(int(os.environ.get('X_LEFT', 480))), u(int(os.environ.get('X_RIGHT', 1605)))
+X_LEFT, X_RIGHT = u(int(os.environ.get('X_LEFT', 435))), u(int(os.environ.get('X_RIGHT', 1665)))
 SC = 1.0
 def lay_out(gap_frac, draw):
     x = X_LEFT
@@ -161,7 +161,7 @@ def lay_out(gap_frac, draw):
         fh_here = np.polyval(pb2, x_end) - np.polyval(pt2, x_end)
         x = x_end + gap_frac * fh_here
     return x_end
-MIN_GAP = 0.24                                            # gap at least ~20% of the face height
+MIN_GAP = 0.22                                            # gap at least ~20% of the face height
 slo, shi = 0.3, 1.0
 if lay_out(MIN_GAP, False) > X_RIGHT:                     # too long: shrink all text equally until it fits
     for _ in range(25):
