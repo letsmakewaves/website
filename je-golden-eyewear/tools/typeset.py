@@ -17,7 +17,9 @@ INK = (40, 36, 34) if os.environ.get('TEXT') == 'dark' else IVORY
 im = Image.open(sys.argv[1]).convert('RGB'); W, H = im.size
 K = W / 1752                                               # layout is in 1752-px units; scales to any size (e.g. 4K)
 def u(v): return int(round(v * K))                         # layout units -> pixels
-L = np.asarray(im).astype(float) @ [0.299, 0.587, 0.114]
+_g = os.environ.get('GEOM')                                # optional: measure temple geometry on another render of the same shot
+_gi = Image.open(_g).convert('RGB').resize((W, H), Image.LANCZOS) if _g else im
+L = np.asarray(_gi).astype(float) @ [0.299, 0.587, 0.114]
 
 def text_layer(text, font, track=0.0, fill=(255, 255, 255, 255)):
     """single line with letter-spacing (track in em); returns RGBA tightly cropped"""
