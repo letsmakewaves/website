@@ -159,7 +159,7 @@ for _ in range(25):                                       # equal (face-relative
 print('gap frac', round(lo, 3)); lay_out(lo, True)
 
 # ---------- footer ----------
-fl = ImageFont.truetype(INTER.format('Light'), 40)
+fl = ImageFont.truetype(INTER.format('SemiBold'), 40)
 oy = text_layer('ONE YEAR IN MOTION.', fl, 0.5, INK + (240,))
 # bottom-left is filled by the lower frame: centre the footer block on the clear backdrop to its right
 FX = W - 110 - oy.width / 2
