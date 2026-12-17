@@ -128,11 +128,14 @@ date = text_layer('SUN. 27 DEC 2026', fd, 0.05)
 # venue on ONE line: name bold, address regular, same size (cap tops aligned)
 fvn = int(os.environ.get('VEN_PT', 100))
 v1 = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), fvn), 0.03)
-v2 = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1', ImageFont.truetype(INTER.format('Regular'), fvn), 0.03)
+# the address sits further along the receding temple, so perspective shrinks it: set it slightly larger
+# so it READS the same size as FOG ORIGINALS (ratio = local face heights at the two words, measured below)
+ADDR_K = float(os.environ.get('ADDR_K', 1.05))
+v2 = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1', ImageFont.truetype(INTER.format('Regular'), int(fvn*ADDR_K)), 0.03)
 time = text_layer('3PM', ImageFont.truetype(INTER.format('SemiBold'), 130), 0.05)
 sp = int(fvn * 0.45)
 stack = Image.new('RGBA', (v1.width + sp + v2.width, max(v1.height, v2.height)), (0, 0, 0, 0))
-stack.alpha_composite(v1, (0, 0)); stack.alpha_composite(v2, (v1.width + sp, 0))
+stack.alpha_composite(v1, (0, (stack.height - v1.height)//2)); stack.alpha_composite(v2, (v1.width + sp, (stack.height - v2.height)//2))
 bar = Image.new('RGBA', (8, 400), (255, 255, 255, 200))
 def tint(l): return Image.fromarray((np.asarray(l).astype(float) * [0.94, 0.93, 0.91, 0.95]).astype(np.uint8), 'RGBA')
 date, stack, time, bar = map(tint, (date, stack, time, bar))
@@ -142,7 +145,7 @@ C = 0.5                                                   # common centre line o
 VH = float(os.environ.get('VEN_H', 0.26))
 ITEMS = [(date, 0.28, 0.0), ('bar', 0.60, 0.0), (stack, VH*stack.height/v1.height, 0.0), ('bar', 0.60, 0.0), (time, 0.30, 0.0)]
 #          layer, height fraction, vertical offset (negative = up: venue sits a little higher, off the bottom edge)
-X_LEFT, X_RIGHT = u(440), u(int(os.environ.get('X_RIGHT', 1650)))
+X_LEFT, X_RIGHT = u(int(os.environ.get('X_LEFT', 480))), u(int(os.environ.get('X_RIGHT', 1605)))
 SC = 1.0
 def lay_out(gap_frac, draw):
     x = X_LEFT
@@ -158,7 +161,7 @@ def lay_out(gap_frac, draw):
         fh_here = np.polyval(pb2, x_end) - np.polyval(pt2, x_end)
         x = x_end + gap_frac * fh_here
     return x_end
-MIN_GAP = 0.15                                            # gap at least ~20% of the face height
+MIN_GAP = 0.12                                            # gap at least ~20% of the face height
 slo, shi = 0.3, 1.0
 if lay_out(MIN_GAP, False) > X_RIGHT:                     # too long: shrink all text equally until it fits
     for _ in range(25):
