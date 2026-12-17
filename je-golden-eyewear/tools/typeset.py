@@ -99,8 +99,20 @@ face_h = np.polyval(pb, 1360) - np.polyval(pt, 1360)
 wm = text_layer('JE GOLDEN', ImageFont.truetype(PRIDA, 300), 0.04, (238, 234, 228, 240))
 print('top temple', temple_print(wm, 1395, pt, pb, 0.33, 0.67), 'face h', round(face_h))
 
+def face_line(x0, x1, y0, y1, deg=2):
+    """front face only: from just below the glossy top bevel (darkest band) down to the temple's bottom edge"""
+    Lm = nd.median_filter(L, 5); xs, tops, bots = [], [], []
+    for x in range(x0, x1, 10):
+        col = Lm[y0:y1, x]; dark = col < 70; lab, n = nd.label(dark)
+        if n == 0: continue
+        k = np.argmax(nd.sum(dark, lab, range(1, n + 1))) + 1; r = np.where(lab == k)[0]
+        bev = np.where(col[r[0]:r[-1] + 1] < 22)[0]
+        if len(bev) == 0: continue
+        xs.append(x); tops.append(r[0] + bev.max() + y0 + 3); bots.append(r[-1] + y0)
+    return np.polyfit(xs, tops, deg), np.polyfit(xs, bots, deg)
+
 # bottom temple (inner face): event details  DATE | VENUE (full address, FOG Originals' site) | TIME
-pt2, pb2 = temple_line(400, 1330, 1050, 1700, deg=2)   # curved fit: the temple starts to bend near 3PM            # flat face runs from the hinge (x~370) to the bend
+pt2, pb2 = face_line(400, 1330, 1050, 1720)              # the flat front face, measured below the bevel            # flat face runs from the hinge (x~370) to the bend
 fh = np.polyval(pb2, 900) - np.polyval(pt2, 900)
 fd = ImageFont.truetype(INTER.format('Medium'), 118)      # date: the largest line
 fv = ImageFont.truetype(INTER.format('Medium'), 70)
@@ -109,7 +121,7 @@ v1 = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), 80), 0
 v2 = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1', ImageFont.truetype(INTER.format('Regular'), 60), 0.04)
 time = text_layer('3PM', fd, 0.05)
 gap = int(fv.size * 1.0); vh = v1.height + int(fv.size * 0.6) + v2.height
-T_DROP = 72                                               # 3PM sits lower: the face narrows under the glossy top bevel at the bend
+T_DROP = 0                                                # no per-item offsets: everything shares the face's centre line
 blk_h = max(vh, date.height) + 10 + 2 * T_DROP
 blk_w = date.width + time.width + max(v1.width, v2.width) + 4 * gap
 lay = Image.new('RGBA', (blk_w, blk_h), (0, 0, 0, 0)); x = 0; cy = lay.height // 2
@@ -120,7 +132,7 @@ x += max(v1.width, v2.width) + gap
 ImageDraw.Draw(lay).line([(x, cy - vh // 2), (x, cy + vh // 2)], fill=(255, 255, 255, 200), width=5); x += gap
 lay.alpha_composite(time, (x, cy - time.height // 2 + T_DROP))
 lay = Image.fromarray((np.asarray(lay).astype(float) * [0.94, 0.93, 0.91, 0.95]).astype(np.uint8), 'RGBA')
-h0 = blk_h - 2 * T_DROP; half = 0.19 * blk_h / h0          # keep the text size: widen the band by the 3PM drop
+half = 0.25                                                # text block = middle half of the front face
 print('bottom temple', temple_print(lay, None, pt2, pb2, 0.5 - half, 0.5 + half, x_left=440), 'face h', round(fh))
 
 # ---------- footer ----------
