@@ -56,11 +56,13 @@ U, V = uv[..., 0], uv[..., 1]
 inner = cv2.erode(front, np.ones((int(6 * K) | 1,) * 2, np.uint8))
 lowsat = ((hsv[..., 1] < 160) & (inner > 0)).astype(np.uint8)
 n, lab, st, _ = cv2.connectedComponentsWithStats(lowsat)
-txt = np.zeros((H, W), np.uint8)
+txt = np.zeros((H, W), np.uint8); rope_m = np.zeros((H, W), np.uint8)
 for i in range(1, n):
     comp = lab == i
     if V[comp].min() > 0.40:                         # rope + its holes sit high on the face; the text is lower
         txt[comp] = 1
+    elif st[i, 4] > 200 * K * K:
+        rope_m[comp] = 1
 txt = cv2.dilate(txt, np.ones((int(5 * K) | 1,) * 2, np.uint8))
 clean = cv2.inpaint(a, txt, 5 * K, cv2.INPAINT_TELEA)
 Yc = cv2.cvtColor(clean, cv2.COLOR_BGR2GRAY).astype(np.float32)
@@ -129,7 +131,11 @@ def fit(path, text, target, track):
 def put(lay, cx, cy):
     art.alpha_composite(lay, (int(round(cx - lay.width / 2)), int(round(cy - lay.height / 2))))
 je = text_layer('JE GOLDEN', fit(PRIDA, 'JE GOLDEN', CW * 0.56, 0.06), 0.06)
-JY = CH * 0.585
+# the rope rests on the wordmark: its lowest point overlaps the letter tops (OVER = fraction of cap height)
+ROPE_V = float(V[rope_m > 0].max()); OVER = float(os.environ.get('OVER', 0.30))
+cap = je.height
+JY = ROPE_V * CH - OVER * cap + cap / 2
+print('rope bottom v %.3f, wordmark v %.3f-%.3f' % (ROPE_V, (JY - cap / 2) / CH, (JY + cap / 2) / CH))
 put(je, CW / 2, JY)
 cz = ImageFont.truetype(CINZEL, int(CW * 0.026)); cz.set_variation_by_axes([400])
 ann = text_layer('1ST  ANNIVERSARY', cz, 0.42)
@@ -139,12 +145,17 @@ dr = ImageDraw.Draw(art); gp, ln, lw = CW * 0.027, CW * 0.08, max(2, int(CW * 0.
 dr.line([(CW / 2 - ann.width / 2 - gp - ln, AY), (CW / 2 - ann.width / 2 - gp, AY)], fill=(255, 255, 255, 255), width=lw)
 dr.line([(CW / 2 + ann.width / 2 + gp, AY), (CW / 2 + ann.width / 2 + gp + ln, AY)], fill=(255, 255, 255, 255), width=lw)
 oy = text_layer('ONE YEAR IN MOTION.', ImageFont.truetype(INTER.format('SemiBold'), int(CW * 0.024)), 0.5)
-put(oy, CW / 2, CH * 0.835)
+OYG = float(os.environ.get('OYG', 0.085))
+put(oy, CW / 2, AY + CH * OYG + oy.height / 2)
+print('one year line v %.3f' % ((AY + CH * OYG + oy.height / 2) / CH))
 A = np.asarray(art)[..., 3].astype(np.float32) / 255
 SS = 2                                                            # supersample the warp, then area-downsample
 Hs = cv2.getPerspectiveTransform(np.float32([[0, 0], [CW, 0], [CW, CH], [0, CH]]), C * SS)
 Aw = cv2.warpPerspective(A, Hs, (W * SS, H * SS), flags=cv2.INTER_LINEAR)
 Aw = cv2.resize(Aw, (W, H), interpolation=cv2.INTER_AREA)[..., None] * frontf[..., None]
+# the rope hangs in front of the print
+ropeA = cv2.GaussianBlur(cv2.dilate(rope_m, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 0.6 * K)
+Aw = Aw * (1 - ropeA[..., None])
 ink = np.float32(INK[::-1])
 # printed ink under the gloss laminate: the bright reflections still pass over the print, softened
 gloss = np.clip(sheen + edge, 0, None)[..., None] * 0.30
