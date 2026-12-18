@@ -12,7 +12,8 @@ HERE = '/home/user/website'
 PRIDA = f'{HERE}/je-golden-door/font/Prida65.otf'
 CINZEL = '/root/.fonts/Cinzel.ttf'
 INTER = '/usr/share/fonts/opentype/inter/Inter-{}.otf'
-INK = tuple(int(v) for v in os.environ.get('INK', '22,22,24').split(','))
+STYLE = os.environ.get('STYLE', 'silver')                       # silver: full lockup in black ink; black: white wordmark only
+INK = tuple(int(v) for v in os.environ.get('INK', '22,22,24' if STYLE == 'silver' else '240,238,234').split(','))
 
 a = cv2.imread(SRC)
 H, W = a.shape[:2]; K = W / 1200
@@ -91,6 +92,14 @@ gO += 30 * np.exp(-((Ys - 55) / 10) ** 2)                         # sheen on the
 gO += 38 * np.exp(-((gx / K - 0.55 * (gy / K) - 168) / 14) ** 2) * (gy > 330 * K)   # soft reflection streak down the gusset
 g = gF * frontf + gO * (1 - frontf)
 tint = np.float32([1.02, 0.995, 0.975])                           # BGR: a cool, slightly blue silver
+if STYLE == 'black':
+    # glossy black: deep base, the same reflections much softer, folds still readable
+    sheen *= 0.42; dark *= 0.25; edge *= 0.9
+    gF = 20 + 16 * tf + 6 * (1 - V) + sheen + dark + edge
+    gO = 9 + 0.55 * (Ys - 16) + 12 * np.exp(-((Ys - 55) / 10) ** 2)
+    gO += 13 * np.exp(-((gx / K - 0.55 * (gy / K) - 168) / 14) ** 2) * (gy > 330 * K)
+    g = gF * frontf + gO * (1 - frontf)
+    tint = np.float32([1.0, 1.0, 1.0])
 silver = np.clip(g[..., None] * tint, 0, 255)
 
 # blend: how "bag" each pixel is (anti-aliased edges, rope stays)
@@ -136,18 +145,21 @@ ROPE_V = float(V[rope_m > 0].max()); OVER = float(os.environ.get('OVER', 0.30))
 cap = je.height
 JY = ROPE_V * CH - OVER * cap + cap / 2
 print('rope bottom v %.3f, wordmark v %.3f-%.3f' % (ROPE_V, (JY - cap / 2) / CH, (JY + cap / 2) / CH))
+if STYLE == 'black':
+    JY = CH * float(os.environ.get('JV', 0.5))                   # centred on the face
 put(je, CW / 2, JY)
-cz = ImageFont.truetype(CINZEL, int(CW * 0.026)); cz.set_variation_by_axes([400])
-ann = text_layer('1ST  ANNIVERSARY', cz, 0.42)
-AY = JY + je.height / 2 + CW * 0.045
-put(ann, CW / 2, AY)
-dr = ImageDraw.Draw(art); gp, ln, lw = CW * 0.027, CW * 0.08, max(2, int(CW * 0.0016))
-dr.line([(CW / 2 - ann.width / 2 - gp - ln, AY), (CW / 2 - ann.width / 2 - gp, AY)], fill=(255, 255, 255, 255), width=lw)
-dr.line([(CW / 2 + ann.width / 2 + gp, AY), (CW / 2 + ann.width / 2 + gp + ln, AY)], fill=(255, 255, 255, 255), width=lw)
-oy = text_layer('ONE YEAR IN MOTION.', ImageFont.truetype(INTER.format('SemiBold'), int(CW * 0.024)), 0.5)
-OYV = float(os.environ.get('OYV', 0.765))                         # centre of the ONE YEAR line on the face
-put(oy, CW / 2, CH * OYV)
-print('one year line v %.3f' % OYV)
+if STYLE == 'silver':
+    cz = ImageFont.truetype(CINZEL, int(CW * 0.026)); cz.set_variation_by_axes([400])
+    ann = text_layer('1ST  ANNIVERSARY', cz, 0.42)
+    AY = JY + je.height / 2 + CW * 0.045
+    put(ann, CW / 2, AY)
+    dr = ImageDraw.Draw(art); gp, ln, lw = CW * 0.027, CW * 0.08, max(2, int(CW * 0.0016))
+    dr.line([(CW / 2 - ann.width / 2 - gp - ln, AY), (CW / 2 - ann.width / 2 - gp, AY)], fill=(255, 255, 255, 255), width=lw)
+    dr.line([(CW / 2 + ann.width / 2 + gp, AY), (CW / 2 + ann.width / 2 + gp + ln, AY)], fill=(255, 255, 255, 255), width=lw)
+    oy = text_layer('ONE YEAR IN MOTION.', ImageFont.truetype(INTER.format('SemiBold'), int(CW * 0.024)), 0.5)
+    OYV = float(os.environ.get('OYV', 0.765))                         # centre of the ONE YEAR line on the face
+    put(oy, CW / 2, CH * OYV)
+    print('one year line v %.3f' % OYV)
 A = np.asarray(art)[..., 3].astype(np.float32) / 255
 SS = 2                                                            # supersample the warp, then area-downsample
 Hs = cv2.getPerspectiveTransform(np.float32([[0, 0], [CW, 0], [CW, CH], [0, CH]]), C * SS)
@@ -158,7 +170,7 @@ ropeA = cv2.GaussianBlur(cv2.dilate(rope_m, np.ones((3, 3), np.uint8)).astype(np
 Aw = Aw * (1 - ropeA[..., None])
 ink = np.float32(INK[::-1])
 # printed ink under the gloss laminate: the bright reflections still pass over the print, softened
-gloss = np.clip(sheen + edge, 0, None)[..., None] * 0.30
+gloss = np.clip(sheen + edge, 0, None)[..., None] * (0.30 if STYLE == 'silver' else 0.15)
 out = out * (1 - Aw) + (ink + gloss) * Aw
 # backdrop: the mockup's JPEG banding (sharpened by the upscale) shows as faint shapes; smooth it away
 # from the bag, keep a fine grain so it does not band again
