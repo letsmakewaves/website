@@ -2,7 +2,8 @@
 usage: python3 make_print_pdf.py silver|silver-ink|black out.pdf
   silver     = printed on metallised silver stock: only the black prints, the silver is the material
   silver-ink = silver printed as PANTONE 877 C metallic ink flood
-Flat bag template 400 x 300 x 120 mm (W x H x gusset), 40 mm turn-top, 80 mm bottom, 20 mm glue flap, 3 mm bleed.
+Flat bag template, default 400 x 300 x 120 mm (W x H x gusset), 40 mm turn-top, 80 mm bottom, 20 mm glue flap, 3 mm bleed.
+SIZE=A3 / SIZE=A4: front panel = A3 / A4 landscape (420 x 297 x 120, 297 x 210 x 90); the artwork scales with the panel.
 All text is converted to vector outlines (no fonts needed at the printer).
 Silver files open with a visual-reference page (the glossy silver render, do not print), then:
 artwork + dieline (spot colour 'Dieline', overprint, do not print) | artwork as printed | specification sheet."""
@@ -27,13 +28,20 @@ CINZEL = '/root/.fonts/Cinzel.ttf'
 INTER_SB = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 
 # ---------- bag template (mm) ----------
-W, H, G = 400.0, 300.0, 120.0
-TOP, BOT, GLUE, BLEED, SLUG = 40.0, 80.0, 20.0, 3.0, 22.0
+import os
+SIZE = os.environ.get('SIZE', '')
+#            W      H      G     TOP   GLUE  hole drop
+SIZES = {'': (400.0, 300.0, 120.0, 40.0, 20.0, 25.0),
+         'A3': (420.0, 297.0, 120.0, 40.0, 20.0, 25.0),
+         'A4': (297.0, 210.0, 90.0, 30.0, 15.0, 20.0)}
+W, H, G, TOP, GLUE, HOLE_DY = SIZES[SIZE]
+BOT = G / 2 + 20                                               # bottom: half the gusset + 20 mm overlap
+BLEED, SLUG = 3.0, 22.0
 SW, SH = GLUE + 2 * W + 2 * G, BOT + H + TOP                  # flat sheet (trim) 1060 x 420
 PANELS = [('GLUE', 0, GLUE), ('FRONT', GLUE, GLUE + W), ('GUSSET', GLUE + W, GLUE + W + G),
           ('BACK', GLUE + W + G, GLUE + 2 * W + G), ('GUSSET', GLUE + 2 * W + G, SW)]
 YB, YT = BOT, BOT + H                                          # bottom / top fold lines
-HOLE_DX, HOLE_DY, HOLE_D = 65.0, 25.0, 5.0                     # rope holes: +-65 from centre, 25 below top fold, dia 5
+HOLE_DX, HOLE_D = 0.1625 * W, 5.0                              # rope holes: +-16% of width from centre, dia 5
 
 # colours
 DIE = CMYKColorSep(0, 1, 0, 0, spotName='Dieline')
@@ -166,8 +174,8 @@ def dieline(c, X, Y):
 PW, PH = SW + 2 * (BLEED + SLUG + 40), SH + 2 * (BLEED + SLUG)
 X0, Y0 = BLEED + SLUG + 10, BLEED + SLUG
 c = rl.Canvas(OUT, pagesize=(PW * mm, PH * mm), initialFontName='Lab')
-title = 'JE GOLDEN 1st Anniversary bag - ' + {'silver': 'Silver (silver stock)', 'silver-ink': 'Silver (877 metallic ink)', 'black': 'Black'}[STYLE]
-c.setTitle(title); c.setAuthor('JE GOLDEN'); c.setSubject('Print artwork, 400 x 300 x 120 mm shopping bag')
+title = 'JE GOLDEN 1st Anniversary bag' + (f' {SIZE}' if SIZE else '') + ' - ' + {'silver': 'Silver (silver stock)', 'silver-ink': 'Silver (877 metallic ink)', 'black': 'Black'}[STYLE]
+c.setTitle(title); c.setAuthor('JE GOLDEN'); c.setSubject(f'Print artwork, {W:.0f} x {H:.0f} x {G:.0f} mm shopping bag')
 if SILVER:
     # visual reference: the finish we want, which no PDF colour can show
     c.setPageSize(landscape(A4)); pw, ph = landscape(A4)
@@ -187,7 +195,7 @@ artwork(c, X0, Y0); crop_marks(c, X0, Y0); dieline(c, X0, Y0); c.showPage()
 # artwork as printed (on silver stock: the black only)
 artwork(c, X0, Y0, bg=not STOCK); crop_marks(c, X0, Y0)
 c.setFillColor(REG); c.setFont('Lab', 8)
-c.drawString((X0 + 6) * mm, (Y0 - BLEED - 9) * mm, title + ' - print artwork, trim 1060 x 420 mm + 3 mm bleed'
+c.drawString((X0 + 6) * mm, (Y0 - BLEED - 9) * mm, title + f' - print artwork, trim {SW:.0f} x {SH:.0f} mm + {BLEED:.0f} mm bleed'
              + (' - prints 100% K only; the white here is the silver board' if STOCK else ''))
 c.showPage()
 # page 3: specification
@@ -195,7 +203,7 @@ c.setPageSize(landscape(A4)); pw, ph = landscape(A4)
 c.setFillColor(CMYKColor(0, 0, 0, 1)); c.setFont('LabB', 16); c.drawString(20 * mm, ph - 22 * mm, title)
 c.setFont('Lab', 10)
 rows = [
-    ('Finished size', f'{W:.0f} W x {H:.0f} H x {G:.0f} D mm (landscape)'),
+    ('Finished size', f'{W:.0f} W x {H:.0f} H x {G:.0f} D mm (landscape' + (f', front panel = {SIZE}' if SIZE else '') + ')'),
     ('Flat sheet (trim)', f'{SW:.0f} x {SH:.0f} mm, + {BLEED:.0f} mm bleed all round'),
     ('Panels', f'glue {GLUE:.0f} | front {W:.0f} | gusset {G:.0f} | back {W:.0f} | gusset {G:.0f}'),
     ('Folds', f'turn-top {TOP:.0f} mm (inside), bottom {BOT:.0f} mm'),
