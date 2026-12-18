@@ -149,5 +149,11 @@ ink = np.float32(INK[::-1])
 # printed ink under the gloss laminate: the bright reflections still pass over the print, softened
 gloss = np.clip(sheen + edge, 0, None)[..., None] * 0.30
 out = out * (1 - Aw) + (ink + gloss) * Aw
+# backdrop: the mockup's JPEG banding (sharpened by the upscale) shows as faint shapes; smooth it away
+# from the bag, keep a fine grain so it does not band again
+keep = cv2.dilate((bag | (Aw[..., 0] > 0)).astype(np.uint8), np.ones((int(24 * K) | 1,) * 2, np.uint8)).astype(np.float32)
+wbg = (1 - cv2.GaussianBlur(keep, (0, 0), 10 * K))[..., None]
+smooth = cv2.GaussianBlur(out, (0, 0), 18 * K) + np.random.default_rng(1).normal(0, 0.9, (H, W, 1)).astype(np.float32)
+out = out * (1 - wbg) + smooth * wbg
 cv2.imwrite(OUT, np.clip(out + 0.5, 0, 255).astype(np.uint8))
 print('saved', OUT, (W, H), 'art in face:', float(((Aw[..., 0] > 0.02) & (front == 0)).sum()), 'px outside')
