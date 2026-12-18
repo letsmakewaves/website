@@ -145,9 +145,9 @@ dr = ImageDraw.Draw(art); gp, ln, lw = CW * 0.027, CW * 0.08, max(2, int(CW * 0.
 dr.line([(CW / 2 - ann.width / 2 - gp - ln, AY), (CW / 2 - ann.width / 2 - gp, AY)], fill=(255, 255, 255, 255), width=lw)
 dr.line([(CW / 2 + ann.width / 2 + gp, AY), (CW / 2 + ann.width / 2 + gp + ln, AY)], fill=(255, 255, 255, 255), width=lw)
 oy = text_layer('ONE YEAR IN MOTION.', ImageFont.truetype(INTER.format('SemiBold'), int(CW * 0.024)), 0.5)
-OYG = float(os.environ.get('OYG', 0.085))
-put(oy, CW / 2, AY + CH * OYG + oy.height / 2)
-print('one year line v %.3f' % ((AY + CH * OYG + oy.height / 2) / CH))
+OYV = float(os.environ.get('OYV', 0.765))                         # centre of the ONE YEAR line on the face
+put(oy, CW / 2, CH * OYV)
+print('one year line v %.3f' % OYV)
 A = np.asarray(art)[..., 3].astype(np.float32) / 255
 SS = 2                                                            # supersample the warp, then area-downsample
 Hs = cv2.getPerspectiveTransform(np.float32([[0, 0], [CW, 0], [CW, CH], [0, CH]]), C * SS)
