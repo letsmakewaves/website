@@ -1,10 +1,11 @@
 """Print-ready PDF artwork for the JE GOLDEN shopping bags (silver lockup bag, black wordmark bag).
-usage: python3 make_print_pdf.py silver|black out.pdf
+usage: python3 make_print_pdf.py silver|silver-ink|black out.pdf
+  silver     = printed on metallised silver stock: only the black prints, the silver is the material
+  silver-ink = silver printed as PANTONE 877 C metallic ink flood
 Flat bag template 400 x 300 x 120 mm (W x H x gusset), 40 mm turn-top, 80 mm bottom, 20 mm glue flap, 3 mm bleed.
 All text is converted to vector outlines (no fonts needed at the printer).
-Page 1: artwork + dieline (spot colour 'Dieline', overprint, do not print)
-Page 2: artwork only, crop marks
-Page 3: specification sheet."""
+Silver files open with a visual-reference page (the glossy silver render, do not print), then:
+artwork + dieline (spot colour 'Dieline', overprint, do not print) | artwork as printed | specification sheet."""
 import sys
 from fontTools.ttLib import TTFont
 from fontTools.pens.basePen import BasePen
@@ -37,10 +38,18 @@ HOLE_DX, HOLE_DY, HOLE_D = 65.0, 25.0, 5.0                     # rope holes: +-6
 # colours
 DIE = CMYKColorSep(0, 1, 0, 0, spotName='Dieline')
 REG = CMYKColor(1, 1, 1, 1)
-if STYLE == 'silver':
-    BG = CMYKColorSep(0, 0, 0, 0.35, spotName='PANTONE 877 C')   # metallic silver (or leave unprinted on silver stock)
+SILVER = STYLE.startswith('silver')
+STOCK = STYLE == 'silver'
+if STOCK:
+    # the silver is the material: shown as a non-printing indicator spot, never printed
+    BG = CMYKColorSep(0, 0, 0, 0.30, spotName='SILVER STOCK - material, do not print')
+    INK = CMYKColor(0, 0, 0, 1)
+    BG_NAME = 'Metallised glossy silver board (or white board + gloss silver metallised film) - no background ink'
+    INK_NAME = '100% K black only (1 colour)'
+elif SILVER:
+    BG = CMYKColorSep(0, 0, 0, 0.35, spotName='PANTONE 877 C')   # metallic silver ink
     INK = CMYKColor(0, 0, 0, 1)                                    # 100K
-    BG_NAME, INK_NAME = 'PANTONE 877 C metallic silver (flood)', '100% K black'
+    BG_NAME, INK_NAME = 'PANTONE 877 C metallic silver ink (flood) on white board', '100% K black'
 else:
     BG = CMYKColor(0.60, 0.40, 0.40, 1.0)                          # rich black
     INK = CMYKColor(0, 0, 0, 0)                                    # knockout: paper white
@@ -93,7 +102,7 @@ def draw_text(c, path, text, track, cx, cy, size=None, ink_w=None, fill=INK):
 def panel_art(c, px):
     u = lambda f: px + f * W                  # face fraction -> sheet mm
     v = lambda f: YT - f * H
-    if STYLE == 'silver':
+    if SILVER:
         # rope rests on the wordmark tops: wordmark ink box v 0.384..0.456 on the face (as rendered)
         jw, jh = draw_text(c, PRIDA, 'JE GOLDEN', 0.06, u(0.5), v(0.420), ink_w=0.56 * W)
         ay = 0.420 * H + jh / 2 + 0.045 * W                       # mm below the top fold
@@ -107,9 +116,10 @@ def panel_art(c, px):
     else:
         draw_text(c, PRIDA, 'JE GOLDEN', 0.06, u(0.5), v(0.5), ink_w=0.56 * W)
 
-def artwork(c, X, Y):
+def artwork(c, X, Y, bg=True):
     c.saveState(); c.translate(X * mm, Y * mm)
-    c.setFillColor(BG); c.rect(-BLEED * mm, -BLEED * mm, (SW + 2 * BLEED) * mm, (SH + 2 * BLEED) * mm, stroke=0, fill=1)
+    if STOCK: c.setFillOverprint(True)
+    if bg: c.setFillColor(BG); c.rect(-BLEED * mm, -BLEED * mm, (SW + 2 * BLEED) * mm, (SH + 2 * BLEED) * mm, stroke=0, fill=1)
     for name, a, b in PANELS:
         if name in ('FRONT', 'BACK'): panel_art(c, a)
     c.restoreState()
@@ -156,14 +166,29 @@ def dieline(c, X, Y):
 PW, PH = SW + 2 * (BLEED + SLUG + 40), SH + 2 * (BLEED + SLUG)
 X0, Y0 = BLEED + SLUG + 10, BLEED + SLUG
 c = rl.Canvas(OUT, pagesize=(PW * mm, PH * mm), initialFontName='Lab')
-title = 'JE GOLDEN 1st Anniversary bag - ' + ('Silver' if STYLE == 'silver' else 'Black')
+title = 'JE GOLDEN 1st Anniversary bag - ' + {'silver': 'Silver (silver stock)', 'silver-ink': 'Silver (877 metallic ink)', 'black': 'Black'}[STYLE]
 c.setTitle(title); c.setAuthor('JE GOLDEN'); c.setSubject('Print artwork, 400 x 300 x 120 mm shopping bag')
-# page 1: artwork + dieline
+if SILVER:
+    # visual reference: the finish we want, which no PDF colour can show
+    c.setPageSize(landscape(A4)); pw, ph = landscape(A4)
+    c.setFillColor(CMYKColor(0, 0, 0, 1)); c.setFont('LabB', 15)
+    c.drawString(15 * mm, ph - 16 * mm, 'VISUAL REFERENCE ONLY - DO NOT PRINT THIS PAGE')
+    c.setFont('Lab', 9.5)
+    c.drawString(15 * mm, ph - 23 * mm, 'Target finish: glossy mirror-like metallic silver. Screens and PDF previews cannot show metallic; '
+                 'the silver in the artwork pages appears as flat grey.')
+    c.drawString(15 * mm, ph - 28.5 * mm, ('Achieved with metallised silver board / gloss silver metallised film - only the black artwork is printed.' if STOCK else
+                 'Here achieved with PANTONE 877 C metallic ink + gloss lamination (satin silver, less mirror-like than silver stock).'))
+    iw = (ph - 40 * mm) * 4 / 3
+    c.drawImage(f'{HERE}/je-golden-bag/JE-GOLDEN-anniversary-bag-silver.jpg', (pw - iw) / 2, 8 * mm, width=iw, height=ph - 40 * mm)
+    c.showPage()
+c.setPageSize((PW * mm, PH * mm))
+# artwork + dieline
 artwork(c, X0, Y0); crop_marks(c, X0, Y0); dieline(c, X0, Y0); c.showPage()
-# page 2: artwork only
-artwork(c, X0, Y0); crop_marks(c, X0, Y0)
+# artwork as printed (on silver stock: the black only)
+artwork(c, X0, Y0, bg=not STOCK); crop_marks(c, X0, Y0)
 c.setFillColor(REG); c.setFont('Lab', 8)
-c.drawString(X0 * mm, (Y0 - BLEED - 9) * mm, title + ' - print artwork, trim 1060 x 420 mm + 3 mm bleed')
+c.drawString((X0 + 6) * mm, (Y0 - BLEED - 9) * mm, title + ' - print artwork, trim 1060 x 420 mm + 3 mm bleed'
+             + (' - prints 100% K only; the white here is the silver board' if STOCK else ''))
 c.showPage()
 # page 3: specification
 c.setPageSize(landscape(A4)); pw, ph = landscape(A4)
@@ -177,19 +202,21 @@ rows = [
     ('Background', BG_NAME),
     ('Print', INK_NAME),
     ('Artwork', 'front and back panels identical; gussets plain'),
-    ('Finish', 'gloss lamination' if STYLE == 'silver' else 'soft-touch or gloss lamination'),
+    ('Finish', 'none needed on gloss silver stock (optional clear gloss varnish)' if STOCK else 'gloss lamination' if SILVER else 'soft-touch or gloss lamination'),
     ('Rope', f'white rope, 2 per bag, through dia {HOLE_D:.0f} mm reinforced holes, {2*HOLE_DX:.0f} mm apart, {HOLE_DY:.0f} mm below the top fold'),
     ('Text', 'all text converted to outlines (Prida65, Cinzel, Inter); no fonts required'),
 ]
-if STYLE == 'silver':
-    rows.append(('Note', 'on silver metallic stock the 877 flood can be dropped; the rope hang is drawn resting on the wordmark tops'))
+if STOCK:
+    rows.append(('Note', 'the "SILVER STOCK" spot only marks the material; it is not a printing plate. Alternative: 877 ink file'))
+elif SILVER:
+    rows.append(('Note', 'for the mirror-gloss look use the silver-stock file instead (black only on metallised board)'))
 else:
     rows.append(('Note', 'on black stock print the wordmark in white ink or white foil instead of the knockout'))
 y = ph - 36 * mm
 for k, val in rows:
     c.setFont('LabB', 10); c.drawString(20 * mm, y, k)
     c.setFont('Lab', 10); c.drawString(65 * mm, y, val); y -= 7 * mm
-img = f'{HERE}/je-golden-bag/' + ('JE-GOLDEN-anniversary-bag-silver.jpg' if STYLE == 'silver' else 'JE-GOLDEN-bag-black.jpg')
+img = f'{HERE}/je-golden-bag/' + ('JE-GOLDEN-anniversary-bag-silver.jpg' if SILVER else 'JE-GOLDEN-bag-black.jpg')
 c.drawImage(img, 20 * mm, 12 * mm, width=104 * mm, height=78 * mm)
 # small flat-layout diagram
 s = 120 / SW; dx, dy = 150 * mm, 30 * mm
