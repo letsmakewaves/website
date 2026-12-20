@@ -42,12 +42,13 @@ PART = os.environ.get('PART', 'all')       # all | temples (temple prints only) 
 HEAD_Y, FOOT_Y = float(os.environ.get('HEAD_Y', 245)), float(os.environ.get('FOOT_Y', 1985))   # layout units
 if PART != 'temples':
     # ---------- header ----------
-    je = text_layer('JE GOLDEN', fit_width(PRIDA, 'JE GOLDEN', W * 0.52, 0.06), 0.06, INK + (255,))
+    HEAD_K = float(os.environ.get('HEAD_K', 1.0))        # header scale (story: larger in the open space)
+    je = text_layer('JE GOLDEN', fit_width(PRIDA, 'JE GOLDEN', W * 0.52 * HEAD_K, 0.06), 0.06, INK + (255,))
     place_center(canvas, je, W / 2, u(HEAD_Y))
-    cz = ImageFont.truetype(CINZEL, u(38)); cz.set_variation_by_axes([400])
+    cz = ImageFont.truetype(CINZEL, u(38 * HEAD_K)); cz.set_variation_by_axes([400])
     ann = text_layer('1ST  ANNIVERSARY', cz, 0.42, INK + (235,))
-    place_center(canvas, ann, W / 2, u(HEAD_Y) + je.height / 2 + u(75))
-    d = ImageDraw.Draw(canvas); y = u(HEAD_Y) + je.height / 2 + u(75); g = u(40); ln = u(120)
+    place_center(canvas, ann, W / 2, u(HEAD_Y) + je.height / 2 + u(75 * HEAD_K))
+    d = ImageDraw.Draw(canvas); y = u(HEAD_Y) + je.height / 2 + u(75 * HEAD_K); g = u(40 * HEAD_K); ln = u(120 * HEAD_K)
     d.line([(W / 2 - ann.width / 2 - g - ln, y), (W / 2 - ann.width / 2 - g, y)], fill=INK + (200,), width=u(2))
     d.line([(W / 2 + ann.width / 2 + g, y), (W / 2 + ann.width / 2 + g + ln, y)], fill=INK + (200,), width=u(2))
 
