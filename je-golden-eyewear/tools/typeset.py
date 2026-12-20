@@ -196,7 +196,10 @@ if PART != 'temples':
     oy = text_layer('ONE YEAR IN MOTION.', fl, 0.5, INK + (240,))
     # bottom-left is filled by the lower frame: centre the footer block on the clear backdrop to its right
     FX = W - u(110) - oy.width / 2
-    place_center(canvas, oy, FX, u(FOOT_Y))
+    if os.environ.get('OY_UNDER'):                        # story: ONE YEAR IN MOTION. centred under the header
+        place_center(canvas, oy, W / 2, y + u(float(os.environ.get('OY_GAP', 150))))
+    else:
+        place_center(canvas, oy, FX, u(FOOT_Y))
     fs = ImageFont.truetype(INTER.format('Regular'), u(26))
     place_center(canvas, text_layer('MUSIC  •  FASHION  •  FOOD  •  DRINKS', fs, 0.32, INK + (215,)), FX, u(FOOT_Y + 135))
     place_center(canvas, text_layer('EVERYONE IS WELCOME!', fs, 0.32, INK + (215,)), FX, u(FOOT_Y + 185))
