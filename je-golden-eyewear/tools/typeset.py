@@ -148,6 +148,10 @@ if PART != 'hf':
     C = 0.5                                                   # common centre line of the front face
     VH = float(os.environ.get('VEN_H', 0.26))
     ITEMS = [(date, 0.25, 0.0), ('bar', 0.60, 0.0), (stack, VH*stack.height/v1.height, 0.0), ('bar', 0.60, 0.0), (time, 0.30, 0.0)]
+    BOTTOM = os.environ.get('BOTTOM', 'details')          # details | motion (ONE YEAR IN MOTION. on the temple)
+    if BOTTOM == 'motion':
+        mo = tint(text_layer('ONE YEAR IN MOTION.', ImageFont.truetype(INTER.format('SemiBold'), 130), 0.45))
+        ITEMS = [(mo, float(os.environ.get('MO_H', 0.30)), 0.0)]
     #          layer, height fraction, vertical offset (negative = up: venue sits a little higher, off the bottom edge)
     X_LEFT, X_RIGHT = u(int(os.environ.get('X_LEFT', 435))), u(int(os.environ.get('X_RIGHT', 1665)))
     SC = 1.0
@@ -165,19 +169,24 @@ if PART != 'hf':
             fh_here = np.polyval(pb2, x_end) - np.polyval(pt2, x_end)
             x = x_end + gap_frac * fh_here
         return x_end
+    if BOTTOM == 'motion':                                    # one line, centred along the face
+        xe = lay_out(0, False); X_LEFT = int(X_LEFT + (X_RIGHT - xe) / 2)
+        lay_out(0, True)
     MIN_GAP = 0.22                                            # gap at least ~20% of the face height
     slo, shi = 0.3, 1.0
-    if lay_out(MIN_GAP, False) > X_RIGHT:                     # too long: shrink all text equally until it fits
+    if BOTTOM == 'motion': pass
+    elif lay_out(MIN_GAP, False) > X_RIGHT:                     # too long: shrink all text equally until it fits
         for _ in range(25):
             SC = (slo + shi)/2
             slo, shi = (SC, shi) if lay_out(MIN_GAP, False) <= X_RIGHT else (slo, SC)
         SC = slo
     print('text scale', round(SC, 3))
     lo, hi = 0.02, 1.5
-    for _ in range(25):                                       # equal (face-relative) gaps, line ends before the bend
+    if BOTTOM == 'motion': ITEMS = []
+    for _ in range(25 if ITEMS else 0):                       # equal (face-relative) gaps, line ends before the bend
         g = (lo + hi) / 2
         lo, hi = (g, hi) if lay_out(g, False) < X_RIGHT else (lo, g)
-    print('gap frac', round(lo, 3)); lay_out(lo, True)
+    if ITEMS: print('gap frac', round(lo, 3)); lay_out(lo, True)
 
 if PART != 'temples':
     # ---------- footer ----------
