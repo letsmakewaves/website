@@ -152,6 +152,7 @@ if PART != 'hf':
     if BOTTOM == 'motion':
         mo = tint(text_layer('ONE YEAR IN MOTION.', ImageFont.truetype(INTER.format('SemiBold'), 130), 0.45))
         ITEMS = [(mo, float(os.environ.get('MO_H', 0.30)), 0.0)]
+    if BOTTOM == 'none': ITEMS = []
     #          layer, height fraction, vertical offset (negative = up: venue sits a little higher, off the bottom edge)
     X_LEFT, X_RIGHT = u(int(os.environ.get('X_LEFT', 435))), u(int(os.environ.get('X_RIGHT', 1665)))
     SC = 1.0
@@ -174,7 +175,7 @@ if PART != 'hf':
         lay_out(0, True)
     MIN_GAP = 0.22                                            # gap at least ~20% of the face height
     slo, shi = 0.3, 1.0
-    if BOTTOM == 'motion': pass
+    if BOTTOM != 'details': pass
     elif lay_out(MIN_GAP, False) > X_RIGHT:                     # too long: shrink all text equally until it fits
         for _ in range(25):
             SC = (slo + shi)/2
@@ -182,7 +183,7 @@ if PART != 'hf':
         SC = slo
     print('text scale', round(SC, 3))
     lo, hi = 0.02, 1.5
-    if BOTTOM == 'motion': ITEMS = []
+    if BOTTOM != 'details': ITEMS = []
     for _ in range(25 if ITEMS else 0):                       # equal (face-relative) gaps, line ends before the bend
         g = (lo + hi) / 2
         lo, hi = (g, hi) if lay_out(g, False) < X_RIGHT else (lo, g)

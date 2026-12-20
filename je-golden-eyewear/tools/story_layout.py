@@ -43,10 +43,11 @@ for s in (-1, 1):
 
 # ---------- event details: the main information, large and centred ----------
 DY = float(os.environ.get('DY', 0.262))
-date = text_layer('SUNDAY  27  DECEMBER  2026', fit(INTER.format('SemiBold'), 'SUNDAY  27  DECEMBER  2026', W * 0.66, 0.12), 0.12, INK + (250,))
-t3 = text_layer('3PM', ImageFont.truetype(INTER.format('SemiBold'), int(W * 0.050)), 0.12, INK + (250,))
-ven = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), int(W * 0.040)), 0.22, INK + (250,))
-adr = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1', fit(INTER.format('Regular'), '15A ADMIRALTY WAY, LEKKI PHASE 1', W * 0.60, 0.14), 0.14, INK + (235,))
+# the flyer's own wording, unchanged: only its position and size differ
+date = text_layer('SUN. 27 DEC 2026', fit(INTER.format('Medium'), 'SUN. 27 DEC 2026', W * 0.56, 0.05), 0.05, INK + (250,))
+t3 = text_layer('3PM', ImageFont.truetype(INTER.format('SemiBold'), int(W * 0.050)), 0.05, INK + (250,))
+ven = text_layer('FOG ORIGINALS', ImageFont.truetype(INTER.format('Bold'), int(W * 0.040)), 0.015, INK + (250,))
+adr = text_layer('15A ADMIRALTY WAY, LEKKI PHASE 1', fit(INTER.format('Regular'), '15A ADMIRALTY WAY, LEKKI PHASE 1', W * 0.66, 0.015), 0.015, INK + (235,))
 gap = W * 0.034
 y = f(DY)
 put(date, W / 2, y)
@@ -57,11 +58,12 @@ y += ven.height / 2 + gap * 0.75 + adr.height / 2; put(adr, W / 2, y)
 print('details block %.3f-%.3f of height' % ((f(DY) - date.height / 2) / H, (y + adr.height / 2) / H))
 
 # ---------- activities: bottom right on the clear backdrop ----------
-FY = float(os.environ.get('FY', 0.800))
-fs = ImageFont.truetype(INTER.format('Medium'), int(W * 0.019))
+FY = float(os.environ.get('FY', 0.822))
+fs = ImageFont.truetype(INTER.format('Regular'), int(W * 0.019))
 l1 = text_layer('MUSIC  •  FASHION  •  FOOD  •  DRINKS', fs, 0.32, INK + (225,))
 l2 = text_layer('EVERYONE IS WELCOME!', fs, 0.32, INK + (225,))
-FX = W - W * 0.063 - l1.width / 2
-put(l1, FX, f(FY)); put(l2, FX, f(FY) + l1.height * 2.3)
+oy = text_layer('ONE YEAR IN MOTION.', ImageFont.truetype(INTER.format('SemiBold'), int(W * 0.0275)), 0.5, INK + (240,))
+FX = W - W * 0.063 - max(l1.width, oy.width) / 2
+put(oy, FX, f(FY) - W * 0.075); put(l1, FX, f(FY)); put(l2, FX, f(FY) + l1.height * 2.3)
 print('footer ends %.3f of height' % ((f(FY) + l1.height * 2.3 + l2.height / 2) / H))
 im.convert('RGB').save(sys.argv[2])
