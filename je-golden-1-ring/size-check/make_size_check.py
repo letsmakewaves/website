@@ -11,8 +11,8 @@ DECK, BOXES = 0.90, 0.45       # Mercedes 190 SL rear-deck height and box stack 
 src = open(os.path.join(HERE, '..', 'je-golden-1-ring-flat-silver.svg')).read()
 art = re.search(r'<g id="artwork".*</g>\s*</svg>', src, re.S).group(0).rsplit('</svg>', 1)[0]
 art = art.replace('fill="#000000"', f'fill="{BG}"').replace('stroke="#000000"', 'stroke="#8A9099"')
-# artwork bbox in page px (measured): x 108..691, y 333..867 -> 583 x 534
-AX, AY, AW, AH = 108, 333, 583, 534
+# artwork bbox in page px: x 108..691, y 320.36..867 -> 583 x 546.64 (Times New Roman Bold Italic 1)
+AX, AY, AW, AH = 108, 320.36, 583, 546.64
 
 def emblem(x, ground_y, h_m):
     s = h_m * PX / AH
@@ -71,7 +71,7 @@ mx = 430
 out.append(man(mx, GROUND, MAN)); out.append(vdim(mx-150, GROUND-MAN*PX, GROUND, f'{MAN*100:.0f} cm'))
 g, ew, eh = emblem(640, GROUND, H1); out.append(g)
 out.append(vdim(640+ew+40, GROUND-eh, GROUND, f'3 ft ({H1*100:.0f} cm)', 'right'))
-out.append(hdim(640, 640+ew, GROUND-eh-40, f'3 ft 3 in ({H1*AW/AH*100:.0f} cm)'))
+out.append(hdim(640, 640+ew, GROUND-eh-40, f'3 ft {H1*AW/AH/0.0254-36:.1f} in ({H1*AW/AH*100:.0f} cm)'))
 
 # Panel B: on the car (side elevation, simplified)
 bx0, bx1 = 1300, 2560

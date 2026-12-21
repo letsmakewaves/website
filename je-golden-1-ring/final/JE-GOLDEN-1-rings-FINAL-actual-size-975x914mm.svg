@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="998.3mm" height="914.4mm" viewBox="0 0 583 534">
-<!-- JE GOLDEN "1" with crossed rings, final size 998 x 914 mm (3 ft 3 in wide x 3 ft high) -->
-<rect width="583" height="534" fill="#000000"/>
-<g transform="translate(-108 -333)"><g id="artwork" transform="translate(-100 267)">
+<svg xmlns="http://www.w3.org/2000/svg" width="975.2mm" height="914.4mm" viewBox="0 0 583 546.64">
+<!-- JE GOLDEN "1" with crossed rings, final size 975 x 914 mm (3 ft 2.4 in wide x 3 ft high) -->
+<rect width="583" height="546.64" fill="#000000"/>
+<g transform="translate(-108 -320.36)"><g id="artwork" transform="translate(-100 267)">
   <g id="rings-back">
     <path id="ring-a" fill="#A7ABB2" fill-rule="evenodd" d="M 789.74 235.70 A 305.00 87.00 -21 1 1 220.26 454.30 A 305.00 87.00 -21 1 1 789.74 235.70 Z M 761.73 246.45 A 275.00 57.00 -21 1 1 248.27 443.55 A 275.00 57.00 -21 1 1 761.73 246.45 Z"/>
     <path id="ring-b" fill="#A7ABB2" fill-rule="evenodd" d="M 779.74 454.30 A 305.00 87.00 21 1 1 210.26 235.70 A 305.00 87.00 21 1 1 779.74 454.30 Z M 751.73 443.55 A 275.00 57.00 21 1 1 238.27 246.45 A 275.00 57.00 21 1 1 751.73 443.55 Z"/>
   </g>
   <g id="number-1">
-    <path fill="#C9CCD1" stroke="#000000" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M515.88 556.55 610.28 566.03 604.35 600H306.54L312.47 566.03L409.63 556.55L479.54 159.21L379.61 187.26L385.54 153.68L550.24 66H602.38Z"/>
+    <path fill="#C9CCD1" stroke="#000000" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M647.4 53.36 516.67 502.84Q506.4 537.99 506.4 547.47Q506.4 556.95 513.71 567.02Q521.01 577.09 529.5 580.05Q538 583.02 580.65 585.39L576.31 600H306.54L310.89 585.39Q351.18 584.6 366.97 578.67Q382.77 572.75 392.84 559.32Q402.92 545.89 415.56 502.84L492.97 235.84Q510.74 175.01 511.53 171.46Q513.9 161.19 513.9 152.1Q513.9 134.33 503.04 123.86Q492.18 113.4 472.04 113.4Q462.16 113.4 432.93 116.56L429.77 101.94L630.81 53.36Z"/>
   </g>
   <g id="rings-front">
     <path id="gap-b-stem" fill="#000000" d="M 605.44 482.44 A 319.00 101.00 21 0 1 370.26 400.22 L 406.48 354.91 A 261.00 43.00 21 0 0 597.84 424.94 Z"/>

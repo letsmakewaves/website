@@ -1,107 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="4300" height="1980" viewBox="0 0 4300 1980">
-<rect width="4300" height="1980" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="4300" height="2030" viewBox="0 0 4300 2030">
+<rect width="4300" height="2030" fill="#FFFFFF"/>
 <text x="70.0" y="95.0" font-family="Liberation Sans, Arial, sans-serif" font-size="52" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">JE GOLDEN "1" with crossed rings — fabrication sizes</text>
-<text x="70.0" y="145.0" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="400" fill="#4A5059" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Final size 914 × 998 mm (3 ft × 3 ft 3 in) · all sizes in millimetres, measured from the master artwork · drawing not to scale, follow the numbers</text>
-<path d="M515.88 556.55 610.28 566.03 604.35 600H306.54L312.47 566.03L409.63 556.55L479.54 159.21L379.61 187.26L385.54 153.68L550.24 66H602.38Z" fill="#C9CCD1" stroke="#7D838C" stroke-width="1.031" transform="translate(373.83 456.70) scale(1.45551)"/>
-<text x="1041.0" y="260.0" font-family="Liberation Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#22262C" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">A · THE "1"</text>
-<line x1="1250.6" y1="552.8" x2="1572.1" y2="552.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="1253.5" y1="1330.0" x2="1572.1" y2="1330.0" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="1562.1" y1="552.8" x2="1562.1" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="1553.1" y1="552.8" x2="1571.1" y2="552.8" stroke="#C0392B" stroke-width="2"/>
-<line x1="1553.1" y1="1330.0" x2="1571.1" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<text x="1574.1" y="949.4" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">914 (3 ft)</text>
-<line x1="820.0" y1="1375.0" x2="1253.5" y2="1375.0" stroke="#C0392B" stroke-width="2"/>
+<text x="70.0" y="145.0" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="400" fill="#4A5059" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Final size 914 × 975 mm (3 ft × 3 ft 2.4 in) · all sizes in millimetres, measured from the master artwork · drawing not to scale, follow the numbers</text>
+<path d="M647.4 53.36 516.67 502.84Q506.4 537.99 506.4 547.47Q506.4 556.95 513.71 567.02Q521.01 577.09 529.5 580.05Q538 583.02 580.65 585.39L576.31 600H306.54L310.89 585.39Q351.18 584.6 366.97 578.67Q382.77 572.75 392.84 559.32Q402.92 545.89 415.56 502.84L492.97 235.84Q510.74 175.01 511.53 171.46Q513.9 161.19 513.9 152.1Q513.9 134.33 503.04 123.86Q492.18 113.4 472.04 113.4Q462.16 113.4 432.93 116.56L429.77 101.94L630.81 53.36Z" fill="#C9CCD1" stroke="#7D838C" stroke-width="1.055" transform="translate(384.15 476.89) scale(1.42185)"/>
+<text x="1066.5" y="260.0" font-family="Liberation Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#22262C" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">A · THE "1"</text>
+<line x1="1304.7" y1="552.8" x2="1404.7" y2="552.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="1203.6" y1="1330.0" x2="1404.7" y2="1330.0" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="1394.7" y1="552.8" x2="1394.7" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="1385.7" y1="552.8" x2="1403.7" y2="552.8" stroke="#C0392B" stroke-width="2"/>
+<line x1="1385.7" y1="1330.0" x2="1403.7" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<text x="1406.7" y="949.4" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">914 (3 ft)</text>
+<line x1="820.0" y1="1375.0" x2="1203.6" y2="1375.0" stroke="#C0392B" stroke-width="2"/>
 <line x1="820.0" y1="1366.0" x2="820.0" y2="1384.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="1253.5" y1="1366.0" x2="1253.5" y2="1384.0" stroke="#C0392B" stroke-width="2"/>
-<text x="1036.8" y="1401.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">510 base (bottom edge)</text>
-<line x1="1262.1" y1="1280.5" x2="1262.1" y2="1445.0" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="820.0" y1="1435.0" x2="1262.1" y2="1435.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="1203.6" y1="1366.0" x2="1203.6" y2="1384.0" stroke="#C0392B" stroke-width="2"/>
+<text x="1011.8" y="1401.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">451 base (bottom edge)</text>
+<line x1="1304.7" y1="552.8" x2="1304.7" y2="1445.0" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="820.0" y1="1435.0" x2="1304.7" y2="1435.0" stroke="#C0392B" stroke-width="2"/>
 <line x1="820.0" y1="1426.0" x2="820.0" y2="1444.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="1262.1" y1="1426.0" x2="1262.1" y2="1444.0" stroke="#C0392B" stroke-width="2"/>
-<text x="1041.0" y="1461.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">520 overall width of the "1"</text>
-<line x1="828.7" y1="1280.5" x2="765.0" y2="1280.5" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="775.0" y1="1280.5" x2="775.0" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="766.0" y1="1280.5" x2="784.0" y2="1280.5" stroke="#C0392B" stroke-width="2"/>
+<line x1="1304.7" y1="1426.0" x2="1304.7" y2="1444.0" stroke="#C0392B" stroke-width="2"/>
+<text x="1062.3" y="1461.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">570 overall width of the "1"</text>
+<line x1="826.2" y1="1309.2" x2="765.0" y2="1309.2" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="775.0" y1="1309.2" x2="775.0" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="766.0" y1="1309.2" x2="784.0" y2="1309.2" stroke="#C0392B" stroke-width="2"/>
 <line x1="766.0" y1="1330.0" x2="784.0" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<text x="763.0" y="1313.3" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">58 foot at the ends</text>
-<line x1="1124.7" y1="1266.8" x2="1312.1" y2="1266.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="1302.1" y1="1266.8" x2="1302.1" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="1293.1" y1="1266.8" x2="1311.1" y2="1266.8" stroke="#C0392B" stroke-width="2"/>
-<line x1="1293.1" y1="1330.0" x2="1311.1" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<text x="1314.1" y="1306.4" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">74 foot at the stem</text>
-<line x1="1018.7" y1="990.0" x2="1173.5" y2="990.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="1018.7" y1="981.0" x2="1018.7" y2="999.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="1173.5" y1="981.0" x2="1173.5" y2="999.0" stroke="#C0392B" stroke-width="2"/>
-<text x="1096.1" y="980.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">182 stem</text>
-<text x="1193.5" y="1030.0" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">(179 square to the slant)</text>
-<text x="1239.5" y="1117.5" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">slant 10°</text>
-<line x1="1174.7" y1="552.8" x2="1174.7" y2="502.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="1250.6" y1="552.8" x2="1250.6" y2="502.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="1174.7" y1="512.8" x2="1250.6" y2="512.8" stroke="#C0392B" stroke-width="2"/>
-<line x1="1174.7" y1="503.8" x2="1174.7" y2="521.8" stroke="#C0392B" stroke-width="2"/>
-<line x1="1250.6" y1="503.8" x2="1250.6" y2="521.8" stroke="#C0392B" stroke-width="2"/>
-<text x="1212.7" y="502.8" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">89 top</text>
-<line x1="926.3" y1="729.2" x2="926.3" y2="442.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="926.3" y1="452.8" x2="1250.6" y2="452.8" stroke="#C0392B" stroke-width="2"/>
-<line x1="926.3" y1="443.8" x2="926.3" y2="461.8" stroke="#C0392B" stroke-width="2"/>
-<line x1="1250.6" y1="443.8" x2="1250.6" y2="461.8" stroke="#C0392B" stroke-width="2"/>
-<text x="1088.5" y="442.8" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">382 flag tip to top-right corner</text>
-<line x1="1071.8" y1="688.4" x2="1071.8" y2="799.2" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="926.3" y1="789.2" x2="1071.8" y2="789.2" stroke="#C0392B" stroke-width="2"/>
-<line x1="926.3" y1="780.2" x2="926.3" y2="798.2" stroke="#C0392B" stroke-width="2"/>
-<line x1="1071.8" y1="780.2" x2="1071.8" y2="798.2" stroke="#C0392B" stroke-width="2"/>
-<text x="999.1" y="815.2" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">171 flag sticks out</text>
-<text x="912.3" y="712.8" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">58 tip edge</text>
-<line x1="935.0" y1="680.3" x2="395.0" y2="680.3" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="926.3" y1="729.2" x2="445.0" y2="729.2" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="405.0" y1="680.3" x2="405.0" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="396.0" y1="680.3" x2="414.0" y2="680.3" stroke="#C0392B" stroke-width="2"/>
-<line x1="396.0" y1="1330.0" x2="414.0" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<text x="393.0" y="1013.2" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">764 to top of flag tip</text>
-<line x1="455.0" y1="729.2" x2="455.0" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="446.0" y1="729.2" x2="464.0" y2="729.2" stroke="#C0392B" stroke-width="2"/>
-<line x1="446.0" y1="1330.0" x2="464.0" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<text x="467.0" y="1037.6" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">707 to bottom of flag tip</text>
-<text x="1032.5" y="616.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke" transform="rotate(-28 1032.5 616.0)">flag top edge 28°</text>
+<text x="763.0" y="1327.6" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">24 foot at the ends</text>
+<line x1="1118.8" y1="1191.8" x2="1269.7" y2="1191.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="1259.7" y1="1191.8" x2="1259.7" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="1250.7" y1="1191.8" x2="1268.7" y2="1191.8" stroke="#C0392B" stroke-width="2"/>
+<line x1="1250.7" y1="1330.0" x2="1268.7" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<text x="1271.7" y="1268.9" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">163 curved flare up into the stem</text>
+<line x1="1032.6" y1="993.0" x2="1176.6" y2="993.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="1032.6" y1="984.0" x2="1032.6" y2="1002.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="1176.6" y1="984.0" x2="1176.6" y2="1002.0" stroke="#C0392B" stroke-width="2"/>
+<text x="1104.6" y="983.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">169 stem</text>
+<text x="1206.2" y="1126.1" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">(163 stem square to the slant)</text>
+<text x="1206.2" y="1094.1" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">slant 16°</text>
+<line x1="1281.1" y1="552.8" x2="1281.1" y2="502.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="1304.7" y1="552.8" x2="1304.7" y2="502.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="1281.1" y1="512.8" x2="1304.7" y2="512.8" stroke="#C0392B" stroke-width="2"/>
+<line x1="1281.1" y1="503.8" x2="1281.1" y2="521.8" stroke="#C0392B" stroke-width="2"/>
+<line x1="1304.7" y1="503.8" x2="1304.7" y2="521.8" stroke="#C0392B" stroke-width="2"/>
+<text x="1292.9" y="502.8" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">28 top</text>
+<line x1="995.2" y1="621.8" x2="995.2" y2="442.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="995.2" y1="452.8" x2="1304.7" y2="452.8" stroke="#C0392B" stroke-width="2"/>
+<line x1="995.2" y1="443.8" x2="995.2" y2="461.8" stroke="#C0392B" stroke-width="2"/>
+<line x1="1304.7" y1="443.8" x2="1304.7" y2="461.8" stroke="#C0392B" stroke-width="2"/>
+<text x="1149.9" y="442.8" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">364 flag tip to top-right corner</text>
+<line x1="1114.8" y1="693.2" x2="1114.8" y2="712.6" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="995.2" y1="702.6" x2="1114.8" y2="702.6" stroke="#C0392B" stroke-width="2"/>
+<line x1="995.2" y1="693.6" x2="995.2" y2="711.6" stroke="#C0392B" stroke-width="2"/>
+<line x1="1114.8" y1="693.6" x2="1114.8" y2="711.6" stroke="#C0392B" stroke-width="2"/>
+<text x="1055.0" y="728.6" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">141 flag reaches out</text>
+<text x="985.7" y="640.2" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">25 tip edge</text>
+<line x1="995.2" y1="621.8" x2="835.2" y2="621.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="999.7" y1="642.6" x2="905.2" y2="642.6" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="845.2" y1="621.8" x2="845.2" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="836.2" y1="621.8" x2="854.2" y2="621.8" stroke="#C0392B" stroke-width="2"/>
+<line x1="836.2" y1="1330.0" x2="854.2" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<text x="833.2" y="983.9" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">833 to top of flag tip</text>
+<line x1="915.2" y1="642.6" x2="915.2" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="906.2" y1="642.6" x2="924.2" y2="642.6" stroke="#C0392B" stroke-width="2"/>
+<line x1="906.2" y1="1330.0" x2="924.2" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<text x="903.2" y="994.3" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke"></text>
+<text x="833.2" y="1046.3" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">809 to bottom of flag tip</text>
+<line x1="837.2" y1="1038.3" x2="915.2" y2="1038.3" stroke="#C0392B" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="1130.0" y="568.3" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke" transform="rotate(-13.585104921139198 1130.0 568.3)">flag top edge 14°</text>
 <text x="2200.0" y="260.0" font-family="Liberation Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#22262C" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">B · RING (make 2, identical)</text>
-<path fill-rule="evenodd" fill="#A7ABB2" stroke="#7D838C" stroke-width="1.5" d="M 1756.070786516854 830 a 443.92921348314604 126.62898876404495 0 1 0 887.8584269662921 0 a 443.92921348314604 126.62898876404495 0 1 0 -887.8584269662921 0 Z M 1799.7359550561798 830 a 400.26404494382024 82.9638202247191 0 1 0 800.5280898876405 0 a 400.26404494382024 82.9638202247191 0 1 0 -800.5280898876405 0 Z"/>
-<line x1="1756.1" y1="653.4" x2="2643.9" y2="653.4" stroke="#C0392B" stroke-width="2"/>
-<line x1="1756.1" y1="644.4" x2="1756.1" y2="662.4" stroke="#C0392B" stroke-width="2"/>
-<line x1="2643.9" y1="644.4" x2="2643.9" y2="662.4" stroke="#C0392B" stroke-width="2"/>
-<text x="2200.0" y="643.4" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">1045 outside length (3 ft 5.1 in)</text>
-<line x1="1756.1" y1="830.0" x2="1756.1" y2="643.4" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="2643.9" y1="830.0" x2="2643.9" y2="643.4" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="1799.7" y1="830.0" x2="2600.3" y2="830.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="1799.7" y1="821.0" x2="1799.7" y2="839.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="2600.3" y1="821.0" x2="2600.3" y2="839.0" stroke="#C0392B" stroke-width="2"/>
+<path fill-rule="evenodd" fill="#A7ABB2" stroke="#7D838C" stroke-width="1.5" d="M 1766.3357968681398 830 a 433.66420313186006 123.70093663105516 0 1 0 867.3284062637201 0 a 433.66420313186006 123.70093663105516 0 1 0 -867.3284062637201 0 Z M 1808.9912922581589 830 a 391.008707741841 81.04544124103614 0 1 0 782.017415483682 0 a 391.008707741841 81.04544124103614 0 1 0 -782.017415483682 0 Z"/>
+<line x1="1766.3" y1="656.3" x2="2633.7" y2="656.3" stroke="#C0392B" stroke-width="2"/>
+<line x1="1766.3" y1="647.3" x2="1766.3" y2="665.3" stroke="#C0392B" stroke-width="2"/>
+<line x1="2633.7" y1="647.3" x2="2633.7" y2="665.3" stroke="#C0392B" stroke-width="2"/>
+<text x="2200.0" y="646.3" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">1020 outside length (3 ft 4.2 in)</text>
+<line x1="1766.3" y1="830.0" x2="1766.3" y2="646.3" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="2633.7" y1="830.0" x2="2633.7" y2="646.3" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="1809.0" y1="830.0" x2="2591.0" y2="830.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="1809.0" y1="821.0" x2="1809.0" y2="839.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="2591.0" y1="821.0" x2="2591.0" y2="839.0" stroke="#C0392B" stroke-width="2"/>
 <text x="2200.0" y="820.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke"></text>
-<text x="2420.0" y="820.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">942 inside opening</text>
-<line x1="2693.9" y1="703.4" x2="2693.9" y2="956.6" stroke="#C0392B" stroke-width="2"/>
-<line x1="2684.9" y1="703.4" x2="2702.9" y2="703.4" stroke="#C0392B" stroke-width="2"/>
-<line x1="2684.9" y1="956.6" x2="2702.9" y2="956.6" stroke="#C0392B" stroke-width="2"/>
-<text x="2705.9" y="838.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">298 outside height</text>
-<line x1="2200.0" y1="703.4" x2="2703.9" y2="703.4" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="2200.0" y1="956.6" x2="2703.9" y2="956.6" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="2080.0" y1="747.0" x2="2080.0" y2="913.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="2071.0" y1="747.0" x2="2089.0" y2="747.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="2071.0" y1="913.0" x2="2089.0" y2="913.0" stroke="#C0392B" stroke-width="2"/>
+<text x="2420.0" y="820.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">920 inside opening</text>
+<line x1="2683.7" y1="706.3" x2="2683.7" y2="953.7" stroke="#C0392B" stroke-width="2"/>
+<line x1="2674.7" y1="706.3" x2="2692.7" y2="706.3" stroke="#C0392B" stroke-width="2"/>
+<line x1="2674.7" y1="953.7" x2="2692.7" y2="953.7" stroke="#C0392B" stroke-width="2"/>
+<text x="2695.7" y="838.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">291 outside height</text>
+<line x1="2200.0" y1="706.3" x2="2693.7" y2="706.3" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="2200.0" y1="953.7" x2="2693.7" y2="953.7" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="2080.0" y1="749.0" x2="2080.0" y2="911.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="2071.0" y1="749.0" x2="2089.0" y2="749.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="2071.0" y1="911.0" x2="2089.0" y2="911.0" stroke="#C0392B" stroke-width="2"/>
 <text x="2068.0" y="838.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke"></text>
-<text x="2068.0" y="808.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">195 inside</text>
-<line x1="2170.0" y1="913.0" x2="2170.0" y2="956.6" stroke="#C0392B" stroke-width="2"/>
-<line x1="2161.0" y1="913.0" x2="2179.0" y2="913.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="2161.0" y1="956.6" x2="2179.0" y2="956.6" stroke="#C0392B" stroke-width="2"/>
-<text x="2182.0" y="942.8" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke"></text>
-<text x="2180.0" y="996.6" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">51 band width (all the way round)</text>
-<text x="2200.0" y="1066.6" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Elliptical ring: outside 1045 × 298 · inside 942 × 195 · band 51 wide</text>
-<text x="2200.0" y="1101.6" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Fitted tilted 21° — one ring rising to the left, one rising to the right (see C)</text>
+<text x="2068.0" y="808.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">191 inside</text>
+<line x1="2170.0" y1="911.0" x2="2170.0" y2="953.7" stroke="#C0392B" stroke-width="2"/>
+<line x1="2161.0" y1="911.0" x2="2179.0" y2="911.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="2161.0" y1="953.7" x2="2179.0" y2="953.7" stroke="#C0392B" stroke-width="2"/>
+<text x="2182.0" y="940.4" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke"></text>
+<text x="2180.0" y="993.7" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">50 band width (all the way round)</text>
+<text x="2200.0" y="1063.7" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Elliptical ring: outside 1020 × 291 · inside 920 × 191 · band 50 wide</text>
+<text x="2200.0" y="1098.7" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Fitted tilted 21° — one ring rising to the left, one rising to the right (see C)</text>
 <text x="3432.1" y="260.0" font-family="Liberation Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#22262C" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">C · ASSEMBLED</text>
-<g transform="translate(2847.25 456.70) scale(1.45551)"><g>
+<g transform="translate(2854.26 476.89) scale(1.42185)"><g>
   <g id="rings-back">
     <path id="ring-a" fill="#A7ABB2" fill-rule="evenodd" d="M 789.74 235.70 A 305.00 87.00 -21 1 1 220.26 454.30 A 305.00 87.00 -21 1 1 789.74 235.70 Z M 761.73 246.45 A 275.00 57.00 -21 1 1 248.27 443.55 A 275.00 57.00 -21 1 1 761.73 246.45 Z"/>
     <path id="ring-b" fill="#A7ABB2" fill-rule="evenodd" d="M 779.74 454.30 A 305.00 87.00 21 1 1 210.26 235.70 A 305.00 87.00 21 1 1 779.74 454.30 Z M 751.73 443.55 A 275.00 57.00 21 1 1 238.27 246.45 A 275.00 57.00 21 1 1 751.73 443.55 Z"/>
   </g>
   <g id="number-1">
-    <path fill="#C9CCD1" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M515.88 556.55 610.28 566.03 604.35 600H306.54L312.47 566.03L409.63 556.55L479.54 159.21L379.61 187.26L385.54 153.68L550.24 66H602.38Z"/>
+    <path fill="#C9CCD1" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M647.4 53.36 516.67 502.84Q506.4 537.99 506.4 547.47Q506.4 556.95 513.71 567.02Q521.01 577.09 529.5 580.05Q538 583.02 580.65 585.39L576.31 600H306.54L310.89 585.39Q351.18 584.6 366.97 578.67Q382.77 572.75 392.84 559.32Q402.92 545.89 415.56 502.84L492.97 235.84Q510.74 175.01 511.53 171.46Q513.9 161.19 513.9 152.1Q513.9 134.33 503.04 123.86Q492.18 113.4 472.04 113.4Q462.16 113.4 432.93 116.56L429.77 101.94L630.81 53.36Z"/>
   </g>
   <g id="rings-front">
     <path id="gap-b-stem" fill="#FFFFFF" d="M 605.44 482.44 A 319.00 101.00 21 0 1 370.26 400.22 L 406.48 354.91 A 261.00 43.00 21 0 0 597.84 424.94 Z"/>
@@ -119,52 +121,55 @@
   </g>
   </g>
 </g>
-<line x1="3150.0" y1="512.8" x2="3998.6" y2="512.8" stroke="#C0392B" stroke-width="2"/>
+<line x1="3150.0" y1="512.8" x2="3978.9" y2="512.8" stroke="#C0392B" stroke-width="2"/>
 <line x1="3150.0" y1="503.8" x2="3150.0" y2="521.8" stroke="#C0392B" stroke-width="2"/>
-<line x1="3998.6" y1="503.8" x2="3998.6" y2="521.8" stroke="#C0392B" stroke-width="2"/>
-<text x="3574.3" y="502.8" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">998 overall width (3 ft 3 in)</text>
-<line x1="4038.6" y1="552.8" x2="4038.6" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="4029.6" y1="552.8" x2="4047.6" y2="552.8" stroke="#C0392B" stroke-width="2"/>
-<line x1="4029.6" y1="1330.0" x2="4047.6" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<text x="4050.6" y="949.4" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">914 overall height (3 ft)</text>
-<line x1="3545.0" y1="958.8" x2="3120.0" y2="958.8" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="3130.0" y1="958.8" x2="3130.0" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="3121.0" y1="958.8" x2="3139.0" y2="958.8" stroke="#C0392B" stroke-width="2"/>
+<line x1="3978.9" y1="503.8" x2="3978.9" y2="521.8" stroke="#C0392B" stroke-width="2"/>
+<text x="3564.5" y="502.8" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">975 overall width (3 ft 2.4 in)</text>
+<line x1="4018.9" y1="552.8" x2="4018.9" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="4009.9" y1="552.8" x2="4027.9" y2="552.8" stroke="#C0392B" stroke-width="2"/>
+<line x1="4009.9" y1="1330.0" x2="4027.9" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<text x="4030.9" y="949.4" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">914 overall height (3 ft)</text>
+<line x1="3535.2" y1="967.4" x2="3120.0" y2="967.4" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="3130.0" y1="967.4" x2="3130.0" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="3121.0" y1="967.4" x2="3139.0" y2="967.4" stroke="#C0392B" stroke-width="2"/>
 <line x1="3121.0" y1="1330.0" x2="3139.0" y2="1330.0" stroke="#C0392B" stroke-width="2"/>
-<text x="3118.0" y="1152.4" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">437 ring centre above the bottom</text>
-<line x1="3293.4" y1="1330.0" x2="3293.4" y2="1390.0" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="3293.4" y1="1380.0" x2="3575.0" y2="1380.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="3293.4" y1="1371.0" x2="3293.4" y2="1389.0" stroke="#C0392B" stroke-width="2"/>
-<line x1="3575.0" y1="1371.0" x2="3575.0" y2="1389.0" stroke="#C0392B" stroke-width="2"/>
-<text x="3434.2" y="1406.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">331 from left end of the foot to ring centre</text>
-<text x="3876.1" y="814.6" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">21°</text>
-<text x="3273.9" y="814.6" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">21°</text>
-<circle cx="3575.0" cy="958.8" r="6" fill="#C0392B"/>
+<text x="3118.0" y="1156.7" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">427 ring centre above the bottom</text>
+<line x1="3290.1" y1="1330.0" x2="3290.1" y2="1390.0" stroke="#9AA1AB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="3290.1" y1="1380.0" x2="3565.2" y2="1380.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="3290.1" y1="1371.0" x2="3290.1" y2="1389.0" stroke="#C0392B" stroke-width="2"/>
+<line x1="3565.2" y1="1371.0" x2="3565.2" y2="1389.0" stroke="#C0392B" stroke-width="2"/>
+<text x="3427.6" y="1406.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">324 from left end of the foot to ring centre</text>
+<text x="3859.6" y="826.4" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#C0392B" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">21°</text>
+<text x="3270.8" y="826.4" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#C0392B" text-anchor="end" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">21°</text>
+<circle cx="3565.2" cy="967.4" r="6" fill="#C0392B"/>
 <line x1="70.0" y1="1574.0" x2="4230.0" y2="1574.0" stroke="#E1E4E8" stroke-width="1.5"/>
 <text x="70.0" y="1560.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Whole emblem</text>
-<text x="720.0" y="1560.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">914 high × 998 wide (3 ft × 3 ft 3 in)</text>
+<text x="720.0" y="1560.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">914 high × 975 wide (3 ft × 3 ft 2.4 in)</text>
 <line x1="70.0" y1="1618.0" x2="4230.0" y2="1618.0" stroke="#E1E4E8" stroke-width="1.5"/>
-<text x="70.0" y="1604.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">"1" — height / overall width</text>
-<text x="720.0" y="1604.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">914 high · 520 wide · leans 10° (italic)</text>
+<text x="70.0" y="1604.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">"1" — font</text>
+<text x="720.0" y="1604.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Times New Roman Bold Italic — use the outline in the artwork file, do not retype it</text>
 <line x1="70.0" y1="1662.0" x2="4230.0" y2="1662.0" stroke="#E1E4E8" stroke-width="1.5"/>
-<text x="70.0" y="1648.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">"1" — base (foot)</text>
-<text x="720.0" y="1648.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">510 long at the bottom · 58 thick at the ends, 74 thick where it meets the stem</text>
+<text x="70.0" y="1648.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">"1" — height / overall width</text>
+<text x="720.0" y="1648.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">914 high · 570 wide · leans 16° (italic)</text>
 <line x1="70.0" y1="1706.0" x2="4230.0" y2="1706.0" stroke="#E1E4E8" stroke-width="1.5"/>
-<text x="70.0" y="1692.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">"1" — stem</text>
-<text x="720.0" y="1692.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">182 wide measured level (179 square to the slant) · 89 wide flat top</text>
+<text x="70.0" y="1692.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">"1" — base (foot)</text>
+<text x="720.0" y="1692.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">451 long at the bottom · 24 thick at the ends · curves up into the stem over 163</text>
 <line x1="70.0" y1="1750.0" x2="4230.0" y2="1750.0" stroke="#E1E4E8" stroke-width="1.5"/>
-<text x="70.0" y="1736.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">"1" — flag (the part pointing out)</text>
-<text x="720.0" y="1736.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">sticks out 171 from the stem · 382 from tip to top-right corner · tip edge 58 · tip sits 707–764 above the bottom</text>
+<text x="70.0" y="1736.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">"1" — stem</text>
+<text x="720.0" y="1736.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">169 wide measured level (163 square to the slant) · 28 wide flat top</text>
 <line x1="70.0" y1="1794.0" x2="4230.0" y2="1794.0" stroke="#E1E4E8" stroke-width="1.5"/>
-<text x="70.0" y="1780.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Rings (×2, identical)</text>
-<text x="720.0" y="1780.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">ellipse: outside 1045 × 298 · inside opening 942 × 195 · band 51 wide</text>
+<text x="70.0" y="1780.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">"1" — flag (the curved hook)</text>
+<text x="720.0" y="1780.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">reaches out 141 from the stem · 364 from tip to top-right corner · tip edge 25 · tip sits 809–833 above the bottom</text>
 <line x1="70.0" y1="1838.0" x2="4230.0" y2="1838.0" stroke="#E1E4E8" stroke-width="1.5"/>
-<text x="70.0" y="1824.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Ring position</text>
-<text x="720.0" y="1824.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">tilted 21° each way, crossing each other · centre 437 above the bottom · centres 17 apart</text>
+<text x="70.0" y="1824.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Rings (×2, identical)</text>
+<text x="720.0" y="1824.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">ellipse: outside 1020 × 291 · inside opening 920 × 191 · band 50 wide</text>
 <line x1="70.0" y1="1882.0" x2="4230.0" y2="1882.0" stroke="#E1E4E8" stroke-width="1.5"/>
-<text x="70.0" y="1868.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">How they cross</text>
-<text x="720.0" y="1868.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">rings pass behind the stem above the centre, in front of it below · flat sign: 12 gap round the "1", 15 gap where rings cross</text>
+<text x="70.0" y="1868.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Ring position</text>
+<text x="720.0" y="1868.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">tilted 21° each way, crossing each other · centre 427 above the bottom · centres 17 apart</text>
 <line x1="70.0" y1="1926.0" x2="4230.0" y2="1926.0" stroke="#E1E4E8" stroke-width="1.5"/>
-<text x="70.0" y="1912.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Depth / thickness</text>
-<text x="720.0" y="1912.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">not set in the artwork — fabricator to choose</text>
+<text x="70.0" y="1912.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">How they cross</text>
+<text x="720.0" y="1912.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">rings pass behind the stem above the centre, in front of it below · flat sign: 12 gap round the "1", 15 gap where rings cross</text>
+<line x1="70.0" y1="1970.0" x2="4230.0" y2="1970.0" stroke="#E1E4E8" stroke-width="1.5"/>
+<text x="70.0" y="1956.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">Depth / thickness</text>
+<text x="720.0" y="1956.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="400" fill="#22262C" text-anchor="start" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">not set in the artwork — fabricator to choose</text>
 </svg>

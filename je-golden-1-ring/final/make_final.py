@@ -4,14 +4,16 @@ import re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, '..', 'je-golden-1-ring-flat-silver.svg')).read()
 art = re.search(r'<g id="artwork".*</g>\s*</svg>', src, re.S).group(0).rsplit('</svg>', 1)[0]
-AX, AY, AW, AH = 108, 333, 583, 534          # artwork bounding box on the source page
+AX, AY, AW, AH = 108, 320.36, 583, 546.64    # artwork bounding box on the source page (top = tip of the Times New Roman Bold Italic 1)
 H_MM = 914.4                                  # 3 ft
 s = H_MM / AH; W_MM = AW * s
+def ftin(mm):
+    i = mm / 25.4; ft, r = divmod(i, 12); return f'{int(ft)} ft {r:.1f} in'
 
 # 1) actual size, canvas = the artwork exactly
-open(os.path.join(HERE, 'JE-GOLDEN-1-rings-FINAL-actual-size-998x914mm.svg'), 'w').write(
+open(os.path.join(HERE, f'JE-GOLDEN-1-rings-FINAL-actual-size-{W_MM:.0f}x{H_MM:.0f}mm.svg'), 'w').write(
     f'<svg xmlns="http://www.w3.org/2000/svg" width="{W_MM:.1f}mm" height="{H_MM:.1f}mm" viewBox="0 0 {AW} {AH}">\n'
-    f'<!-- JE GOLDEN "1" with crossed rings, final size {W_MM:.0f} x {H_MM:.0f} mm (3 ft 3 in wide x 3 ft high) -->\n'
+    f'<!-- JE GOLDEN "1" with crossed rings, final size {W_MM:.0f} x {H_MM:.0f} mm ({ftin(W_MM)} wide x 3 ft high) -->\n'
     f'<rect width="{AW}" height="{AH}" fill="#000000"/>\n'
     f'<g transform="translate({-AX} {-AY})">{art}</g>\n</svg>\n')
 
@@ -34,9 +36,9 @@ o += [f'<g stroke="{R}" stroke-width="4"><line x1="{x1+70}" y1="{ey}" x2="{x1+70
       f'<line x1="{ex}" y1="{ey-70}" x2="{x1}" y2="{ey-70}"/><line x1="{ex}" y1="{ey-88}" x2="{ex}" y2="{ey-52}"/><line x1="{x1}" y1="{ey-88}" x2="{x1}" y2="{ey-52}"/></g>',
       t(x1+100, (ey+y1)/2 - 10, 44, 'HEIGHT', 700, R), t(x1+100, (ey+y1)/2 + 45, 40, '3 ft', 700, R),
       t(x1+100, (ey+y1)/2 + 95, 34, '91.4 cm', 400, R),
-      t((ex+x1)/2, ey-90, 40, f'WIDTH  3 ft 3 in  ·  {W_MM/10:.0f} cm', 700, R, 'middle')]
+      t((ex+x1)/2, ey-90, 40, f'WIDTH  {ftin(W_MM)}  ·  {W_MM/10:.1f} cm', 700, R, 'middle')]
 rows = [('Height', '3 ft  (91.4 cm / 914 mm)'),
-        ('Width', f'3 ft 3 in  ({W_MM/10:.1f} cm / {W_MM:.0f} mm)'),
+        ('Width', f'{ftin(W_MM)}  ({W_MM/10:.1f} cm / {W_MM:.0f} mm)'),
         ('Finish', 'Chrome / polished silver'),
         ('Placement', 'Back seat of the Mercedes 190 SL, base on the body line (≈ 87 cm), boxes round it'),
         ('Top of the "1"', '≈ 1.78 m above the ground when mounted')]

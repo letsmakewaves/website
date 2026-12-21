@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1340" viewBox="0 0 2600 1340" font-family="Liberation Sans, Arial, sans-serif">
 <rect width="2600" height="1340" fill="#EEF0F2"/>
 <text x="60" y="90" font-size="56" font-weight="700" fill="#22262C">JE GOLDEN "1" — size check (to scale)</text>
-<text x="60" y="145" font-size="32" fill="#4A5059">Emblem 3 ft (91 cm) high × 100 cm wide  ·  man 178 cm (5 ft 10 in)  ·  grid lines every 50 cm</text>
+<text x="60" y="145" font-size="32" fill="#4A5059">Emblem 3 ft (91 cm) high × 98 cm wide  ·  man 178 cm (5 ft 10 in)  ·  grid lines every 50 cm</text>
 <line x1="60" y1="1180.0" x2="1180" y2="1180.0" stroke="#C9CDD3" stroke-width="2" stroke-dasharray=""/>
 <text x="66" y="1172.0" font-size="26" fill="#7A808A">0 m</text>
 <line x1="60" y1="1030.0" x2="1180" y2="1030.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="8 8"/>
@@ -29,13 +29,13 @@
 <g stroke="#C0392B" stroke-width="3" fill="none">
   <line x1="280" y1="646.0" x2="280" y2="1180"/><line x1="266" y1="646.0" x2="294" y2="646.0"/><line x1="266" y1="1180" x2="294" y2="1180"/></g>
 <text x="266" y="925.0" text-anchor="end" font-size="34" font-weight="700" fill="#C0392B">178 cm</text>
-<g transform="translate(640.0 905.7) scale(0.5137) translate(-108 -333)"><g id="artwork" transform="translate(-100 267)">
+<g transform="translate(640.0 905.7) scale(0.5018) translate(-108 -320.36)"><g id="artwork" transform="translate(-100 267)">
   <g id="rings-back">
     <path id="ring-a" fill="#A7ABB2" fill-rule="evenodd" d="M 789.74 235.70 A 305.00 87.00 -21 1 1 220.26 454.30 A 305.00 87.00 -21 1 1 789.74 235.70 Z M 761.73 246.45 A 275.00 57.00 -21 1 1 248.27 443.55 A 275.00 57.00 -21 1 1 761.73 246.45 Z"/>
     <path id="ring-b" fill="#A7ABB2" fill-rule="evenodd" d="M 779.74 454.30 A 305.00 87.00 21 1 1 210.26 235.70 A 305.00 87.00 21 1 1 779.74 454.30 Z M 751.73 443.55 A 275.00 57.00 21 1 1 238.27 246.45 A 275.00 57.00 21 1 1 751.73 443.55 Z"/>
   </g>
   <g id="number-1">
-    <path fill="#C9CCD1" stroke="#8A9099" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M515.88 556.55 610.28 566.03 604.35 600H306.54L312.47 566.03L409.63 556.55L479.54 159.21L379.61 187.26L385.54 153.68L550.24 66H602.38Z"/>
+    <path fill="#C9CCD1" stroke="#8A9099" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M647.4 53.36 516.67 502.84Q506.4 537.99 506.4 547.47Q506.4 556.95 513.71 567.02Q521.01 577.09 529.5 580.05Q538 583.02 580.65 585.39L576.31 600H306.54L310.89 585.39Q351.18 584.6 366.97 578.67Q382.77 572.75 392.84 559.32Q402.92 545.89 415.56 502.84L492.97 235.84Q510.74 175.01 511.53 171.46Q513.9 161.19 513.9 152.1Q513.9 134.33 503.04 123.86Q492.18 113.4 472.04 113.4Q462.16 113.4 432.93 116.56L429.77 101.94L630.81 53.36Z"/>
   </g>
   <g id="rings-front">
     <path id="gap-b-stem" fill="#EEF0F2" d="M 605.44 482.44 A 319.00 101.00 21 0 1 370.26 400.22 L 406.48 354.91 A 261.00 43.00 21 0 0 597.84 424.94 Z"/>
@@ -54,10 +54,10 @@
   </g>
 </g>
 <g stroke="#C0392B" stroke-width="3" fill="none">
-  <line x1="979.4916853932584" y1="905.6800000000001" x2="979.4916853932584" y2="1180"/><line x1="965.4916853932584" y1="905.6800000000001" x2="993.4916853932584" y2="905.6800000000001"/><line x1="965.4916853932584" y1="1180" x2="993.4916853932584" y2="1180"/></g>
-<text x="993.4916853932584" y="1054.8400000000001" text-anchor="start" font-size="34" font-weight="700" fill="#C0392B">3 ft (91 cm)</text>
-<g stroke="#C0392B" stroke-width="3"><line x1="640" y1="865.6800000000001" x2="939.4916853932584" y2="865.6800000000001"/><line x1="640" y1="851.6800000000001" x2="640" y2="879.6800000000001"/><line x1="939.4916853932584" y1="851.6800000000001" x2="939.4916853932584" y2="879.6800000000001"/></g>
-<text x="789.7458426966292" y="847.6800000000001" text-anchor="middle" font-size="34" font-weight="700" fill="#C0392B">3 ft 3 in (100 cm)</text>
+  <line x1="972.5665154397775" y1="905.68" x2="972.5665154397775" y2="1180"/><line x1="958.5665154397775" y1="905.68" x2="986.5665154397775" y2="905.68"/><line x1="958.5665154397775" y1="1180" x2="986.5665154397775" y2="1180"/></g>
+<text x="986.5665154397775" y="1054.84" text-anchor="start" font-size="34" font-weight="700" fill="#C0392B">3 ft (91 cm)</text>
+<g stroke="#C0392B" stroke-width="3"><line x1="640" y1="865.68" x2="932.5665154397775" y2="865.68"/><line x1="640" y1="851.68" x2="640" y2="879.68"/><line x1="932.5665154397775" y1="851.68" x2="932.5665154397775" y2="879.68"/></g>
+<text x="786.2832577198888" y="847.68" text-anchor="middle" font-size="34" font-weight="700" fill="#C0392B">3 ft 2.4 in (98 cm)</text>
 <line x1="1300" y1="1180.0" x2="2560" y2="1180.0" stroke="#C9CDD3" stroke-width="2" stroke-dasharray=""/>
 <text x="1306" y="1172.0" font-size="26" fill="#7A808A">0 m</text>
 <line x1="1300" y1="1030.0" x2="2560" y2="1030.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="8 8"/>
@@ -77,13 +77,13 @@
 <rect x="1880" y="842.5" width="240.0" height="67.5" fill="#E8DFC9" stroke="#B5A886" stroke-width="3"/>
 <rect x="1908.8" y="775.0" width="182.4" height="67.5" fill="#E8DFC9" stroke="#B5A886" stroke-width="3"/>
 <text x="2136.0" y="842.5" font-size="28" fill="#3B4048">boxes ≈ 45 cm</text>
-<g transform="translate(1850.3 500.7) scale(0.5137) translate(-108 -333)"><g id="artwork" transform="translate(-100 267)">
+<g transform="translate(1853.7 500.7) scale(0.5018) translate(-108 -320.36)"><g id="artwork" transform="translate(-100 267)">
   <g id="rings-back">
     <path id="ring-a" fill="#A7ABB2" fill-rule="evenodd" d="M 789.74 235.70 A 305.00 87.00 -21 1 1 220.26 454.30 A 305.00 87.00 -21 1 1 789.74 235.70 Z M 761.73 246.45 A 275.00 57.00 -21 1 1 248.27 443.55 A 275.00 57.00 -21 1 1 761.73 246.45 Z"/>
     <path id="ring-b" fill="#A7ABB2" fill-rule="evenodd" d="M 779.74 454.30 A 305.00 87.00 21 1 1 210.26 235.70 A 305.00 87.00 21 1 1 779.74 454.30 Z M 751.73 443.55 A 275.00 57.00 21 1 1 238.27 246.45 A 275.00 57.00 21 1 1 751.73 443.55 Z"/>
   </g>
   <g id="number-1">
-    <path fill="#C9CCD1" stroke="#8A9099" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M515.88 556.55 610.28 566.03 604.35 600H306.54L312.47 566.03L409.63 556.55L479.54 159.21L379.61 187.26L385.54 153.68L550.24 66H602.38Z"/>
+    <path fill="#C9CCD1" stroke="#8A9099" stroke-width="14" stroke-linejoin="round" paint-order="stroke" d="M647.4 53.36 516.67 502.84Q506.4 537.99 506.4 547.47Q506.4 556.95 513.71 567.02Q521.01 577.09 529.5 580.05Q538 583.02 580.65 585.39L576.31 600H306.54L310.89 585.39Q351.18 584.6 366.97 578.67Q382.77 572.75 392.84 559.32Q402.92 545.89 415.56 502.84L492.97 235.84Q510.74 175.01 511.53 171.46Q513.9 161.19 513.9 152.1Q513.9 134.33 503.04 123.86Q492.18 113.4 472.04 113.4Q462.16 113.4 432.93 116.56L429.77 101.94L630.81 53.36Z"/>
   </g>
   <g id="rings-front">
     <path id="gap-b-stem" fill="#EEF0F2" d="M 605.44 482.44 A 319.00 101.00 21 0 1 370.26 400.22 L 406.48 354.91 A 261.00 43.00 21 0 0 597.84 424.94 Z"/>
@@ -116,10 +116,10 @@
   <line x1="1390" y1="646.0" x2="1390" y2="1180"/><line x1="1376" y1="646.0" x2="1404" y2="646.0"/><line x1="1376" y1="1180" x2="1404" y2="1180"/></g>
 <text x="1376" y="925.0" text-anchor="end" font-size="34" font-weight="700" fill="#C0392B">178 cm</text>
 <g stroke="#C0392B" stroke-width="3" fill="none">
-  <line x1="2189.745842696629" y1="500.68" x2="2189.745842696629" y2="775.0"/><line x1="2175.745842696629" y1="500.68" x2="2203.745842696629" y2="500.68"/><line x1="2175.745842696629" y1="775.0" x2="2203.745842696629" y2="775.0"/></g>
-<text x="2203.745842696629" y="649.84" text-anchor="start" font-size="34" font-weight="700" fill="#C0392B">3 ft (91 cm)</text>
+  <line x1="2186.2832577198888" y1="500.67999999999995" x2="2186.2832577198888" y2="775.0"/><line x1="2172.2832577198888" y1="500.67999999999995" x2="2200.2832577198888" y2="500.67999999999995"/><line x1="2172.2832577198888" y1="775.0" x2="2200.2832577198888" y2="775.0"/></g>
+<text x="2200.2832577198888" y="649.8399999999999" text-anchor="start" font-size="34" font-weight="700" fill="#C0392B">3 ft (91 cm)</text>
 <g stroke="#C0392B" stroke-width="3" fill="none">
-  <line x1="2530" y1="500.68" x2="2530" y2="1180"/><line x1="2516" y1="500.68" x2="2544" y2="500.68"/><line x1="2516" y1="1180" x2="2544" y2="1180"/></g>
-<text x="2516" y="852.34" text-anchor="end" font-size="34" font-weight="700" fill="#C0392B"></text>
-<text x="2510" y="480.68" text-anchor="end" font-size="34" font-weight="700" fill="#C0392B">top ≈ 2.26 m from ground</text>
+  <line x1="2530" y1="500.67999999999995" x2="2530" y2="1180"/><line x1="2516" y1="500.67999999999995" x2="2544" y2="500.67999999999995"/><line x1="2516" y1="1180" x2="2544" y2="1180"/></g>
+<text x="2516" y="852.3399999999999" text-anchor="end" font-size="34" font-weight="700" fill="#C0392B"></text>
+<text x="2510" y="480.67999999999995" text-anchor="end" font-size="34" font-weight="700" fill="#C0392B">top ≈ 2.26 m from ground</text>
 </svg>

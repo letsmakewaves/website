@@ -42,8 +42,10 @@ def t_at(R,p):  # parameter on R nearest to point p
     return min((2*math.pi*k/4000 for k in range(4000)), key=lambda t:(R.c(t)[0]-p[0])**2+(R.c(t)[1]-p[1])**2)
 def span(R,t,L):  # dt giving arc length ~L around t
     d=1e-3; x0,y0=R.c(t-d); x1,y1=R.c(t+d); v=math.hypot(x1-x0,y1-y0)/(2*d); return L/v
-# --- glyph: Liberation Serif Bold "1" (metric clone of Times New Roman Bold Italic)
-_f=TTFont("/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf")
+# --- glyph: the real Times New Roman Bold Italic "1" (timesbi.ttf, Microsoft core fonts).
+# The font is not stored in the repo: point TNR_BI at your timesbi.ttf.
+import os
+_f=TTFont(os.environ.get("TNR_BI","/tmp/claude-0/s/503859110521/scratchpad/tnr/out/Timesbi.TTF"))
 _gs=_f.getGlyphSet(); _g=_gs[_f.getBestCmap()[ord("1")]]
 S=534/1352; X0=500-537.8*S; BASE=600; FS=round(2048*S,2)
 _p=SVGPathPen(_gs, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip(".")); _g.draw(TransformPen(_p,(S,0,0,-S,X0,BASE)))

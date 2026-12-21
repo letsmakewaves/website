@@ -26,7 +26,7 @@ MAN = 1.78
 src = open(os.path.join(HERE, '..', 'je-golden-1-ring-flat-silver.svg')).read()
 art = re.search(r'<g id="artwork".*</g>\s*</svg>', src, re.S).group(0).rsplit('</svg>', 1)[0]
 art = art.replace('fill="#000000"', f'fill="{BG}"').replace('stroke="#000000"', 'stroke="#8A9099"')
-AX, AY, AW, AH = 108, 333, 583, 534
+AX, AY, AW, AH = 108, 320.36, 583, 546.64
 
 def emblem(cx, bottom_y, h_m):
     s = h_m * PX / AH
@@ -103,7 +103,7 @@ GROUND = H - 150
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Liberation Sans, Arial, sans-serif">',
      f'<rect width="{W}" height="{H}" fill="{BG}"/>',
      '<text x="60" y="90" font-size="56" font-weight="700" fill="#22262C">JE GOLDEN "1" in the Mercedes 190 SL (to scale)</text>',
-     f'<text x="60" y="145" font-size="32" fill="#4A5059">"1" 3 ft (91 cm) high × 3 ft 3 in (100 cm) wide · base on the body line at the back seat (≈ {BASE*100:.0f} cm) · man {MAN*100:.0f} cm · grid every 50 cm</text>']
+     f'<text x="60" y="145" font-size="32" fill="#4A5059">"1" 3 ft (91 cm) high × 3 ft {H1*AW/AH/0.0254-36:.1f} in ({H1*AW/AH*100:.0f} cm) wide · base on the body line at the back seat (≈ {BASE*100:.0f} cm) · man {MAN*100:.0f} cm · grid every 50 cm</text>']
 
 # ---- Panel A: side view --------------------------------------------------------
 ax0 = 60
@@ -133,7 +133,7 @@ o.append(f'<text x="{carx + cw*0.38:.1f}" y="{GROUND+45}" text-anchor="middle" f
 o.append(f'<line x1="{ax0}" y1="{GROUND}" x2="{ax1}" y2="{GROUND}" stroke="#22262C" stroke-width="4"/>')
 o.append(f'<text x="{(ax0+ax1)/2}" y="{GROUND+105}" text-anchor="middle" font-size="40" font-weight="700" fill="#22262C">{'A · Side view' if REAR else 'Side view'}</text>')
 
-# ---- Panel B: rear view (does 100 cm fit across the car?) --------------------------
+# ---- Panel B: rear view (does the emblem width fit across the car?) --------------------------
 if REAR:
     bx0 = ax1 + 80
     rear_box = (30, 615, 402, 873)
@@ -146,7 +146,7 @@ if REAR:
     if BOXES: o.append(tr2)
     o.append(f'<image x="{rx:.1f}" y="{GROUND-rgy:.1f}" width="{rw:.1f}" height="{rh:.1f}" href="data:image/png;base64,{b64r}"/>')
     g2, ew2, eh2 = emblem(rcx, base_y, H1); o.append(g2)
-    o.append(hdim(rcx - ew2/2, rcx + ew2/2, top_y - 30, '100 cm'))
+    o.append(hdim(rcx - ew2/2, rcx + ew2/2, top_y - 30, f'{H1*AW/AH*100:.0f} cm'))
     o.append(lab(rcx, GROUND + 45, 'car 174 cm wide', 'middle', 26, 400, '#4A5059'))
     o.append(vdim(rx + rw + 30, top_y, GROUND, f'≈ {(BASE+H1):.2f} m', 'right'))
     o.append(f'<line x1="{bx0}" y1="{GROUND}" x2="{bx1}" y2="{GROUND}" stroke="#22262C" stroke-width="4"/>')
