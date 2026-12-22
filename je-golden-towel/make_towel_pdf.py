@@ -207,101 +207,25 @@ def header(c, title, sub):
     lab(c, PW - 12, 8, 'JE GOLDEN · 1st Anniversary towel · 27.12.2026', 7, False, GREY, 'r')
 
 if __name__ == '__main__':
+    # print files: artwork only, page = the artwork itself (no notes, marks or labels)
     mark, D = main_mark()
     jg, jw0, jh0 = jg_paths()
-    out_pdf = os.path.join(HERE, 'JE-GOLDEN-towel-embroidery.pdf')
-    c = canvas.Canvas(out_pdf, pagesize=(PW * mm, PH * mm), initialFontName='Lab')
-    c.setTitle('JE GOLDEN 1st Anniversary towel - embroidery artwork'); c.setAuthor('JE GOLDEN')
-
-    # ---- page 1: main mark at actual size ----
-    header(c, 'TOWEL EMBROIDERY — MAIN MARK (ACTUAL SIZE 100%)',
-           f'{ART_W:.0f} × {D["total_h"]:.0f} mm · 1 colour: black thread · all text converted to outlines · do not scale below 140 mm wide')
-    cx, cy = PW / 2, PH / 2 + 4
-    draw(c, mark, cx, cy, INK)
-    centre_marks(c, cx, cy, ART_W, D['total_h'])
-    dim_h(c, cx - ART_W / 2, cx + ART_W / 2, cy - D['total_h'] / 2 - 14, f'{ART_W:.0f} mm overall (bar end to bar end)')
-    dim_v(c, cx + ART_W / 2 + 14, cy - D['total_h'] / 2, cy + D['total_h'] / 2, f'{D["total_h"]:.0f} mm')
+    jg_face, _ = place(jg, jw0, jh0, 0, 0, 14.0)
+    AW, AH = ART_W, D['total_h']
+    c = canvas.Canvas(os.path.join(HERE, 'JE-GOLDEN-towel-embroidery.pdf'), pagesize=(AW * mm, AH * mm), initialFontName='Lab')
+    c.setTitle('JE GOLDEN 1st Anniversary towel - embroidery')
+    draw(c, mark, AW / 2, AH / 2, INK)
     c.showPage()
-
-    # ---- page 2: placement on the towel ----
-    header(c, 'PLACEMENT', 'centred left–right on the end panel, above the woven border · tag sewn into the side hem')
-    s = 0.18                                     # towel drawn at 18 % (bath towel 700 × 1400 mm; end panel shown)
-    TW, TH = 700, 700                            # show the bottom half of the towel
-    tx, ty = (PW - TW * s) / 2, 30
-    c.setStrokeColor(GREY); c.setLineWidth(0.6); c.setFillColor(CMYKColor(0, 0, 0, 0.03))
-    c.rect(tx * mm, ty * mm, TW * s * mm, TH * s * mm, stroke=1, fill=1)
-    border_h = 60                                # woven dobby border
-    c.setFillColor(CMYKColor(0, 0, 0, 0.08)); c.rect(tx * mm, (ty + 25 * s) * mm, TW * s * mm, border_h * s * mm, stroke=0, fill=1)
-    lab(c, tx + TW * s + 3, ty + (25 + border_h / 2) * s - 1, 'woven border', 7)
-    above = 60                                   # gap from border top to bottom of the mark
-    mcy = ty + (25 + border_h + above + D['total_h'] / 2) * s
-    small = [(op, [(x * s, y * s) for x, y in pts]) for op, pts in mark]
-    draw(c, small, PW / 2, mcy, INK)
-    dim_v(c, tx - 4, ty + (25 + border_h) * s, mcy - D['total_h'] / 2 * s, f'{above} mm', -1)
-    lab(c, PW / 2, ty + TH * s + 3, f'bath towel 700 mm wide · mark {ART_W:.0f} mm wide, centred', 7.5, False, GREY, 'c')
-    # tag on the side hem
-    tgx, tgy = tx + TW * s, ty + (25 + border_h + 40) * s
-    c.setFillColor(TAGC); c.rect((tgx - TAG_W * s * 0.5) * mm, tgy * mm, TAG_W * s * mm, TAG_H * s * mm, stroke=0, fill=1)
-    lab(c, tgx + 4, tgy, 'JG tag in the side hem', 7)
-    lab(c, 12, 22, 'Hand towel (500 × 1000 mm): scale the mark to 160 mm wide, 45 mm above the border. Face towel: 140 mm minimum.', 7.5)
-    c.showPage()
-
-    # ---- page 3: JG tag ----
-    header(c, 'JG TAG — ACTUAL SIZE', f'woven label {TAG_W:.0f} × {TAG_H:.0f} mm face · loop label folded in half · black on silver-grey')
-    # flat (unfolded) strip and the folded face
-    L = TAG_H * 2 + TAG_FOLD * 2
-    fx, fy = 70, PH / 2 - L / 2
-    c.setFillColor(TAGC); c.rect(fx * mm, fy * mm, TAG_W * mm, L * mm, stroke=0, fill=1)
-    jg_face, jgw = place(jg, jw0, jh0, 0, 0, 14.0)
-    draw(c, jg_face, fx + TAG_W / 2, fy + TAG_FOLD + TAG_H * 1.5, INK, evenodd=True)
-    c.setStrokeColor(GUIDE); c.setLineWidth(0.3); c.setDash(2, 1.5)
-    for y in (fy + TAG_FOLD, fy + TAG_FOLD + TAG_H, fy + L - TAG_FOLD):
-        c.line((fx - 4) * mm, y * mm, (fx + TAG_W + 4) * mm, y * mm)
-    c.setDash()
-    lab(c, fx + TAG_W + 6, fy + TAG_FOLD + TAG_H - 1, 'fold line', 7, False, GUIDE)
-    lab(c, fx + TAG_W + 6, fy + TAG_FOLD / 2 - 1, f'{TAG_FOLD:.0f} mm sewn into the hem', 7, False, GUIDE)
-    lab(c, fx + TAG_W + 6, fy + L - TAG_FOLD / 2 - 1, f'{TAG_FOLD:.0f} mm sewn into the hem', 7, False, GUIDE)
-    dim_v(c, fx - 8, fy, fy + L, f'{L:.0f} mm', -1)
-    dim_h(c, fx, fx + TAG_W, fy - 6, f'{TAG_W:.0f} mm')
-    lab(c, fx + TAG_W / 2, fy + L + 6, 'UNFOLDED', 8, True, GREY, 'c')
-    # folded face, plus a 3x view for checking
-    gx, gy = 170, PH / 2 - TAG_H / 2
-    c.setFillColor(TAGC); c.rect(gx * mm, gy * mm, TAG_W * mm, TAG_H * mm, stroke=0, fill=1)
-    draw(c, jg_face, gx + TAG_W / 2, gy + TAG_H / 2, INK, evenodd=True)
-    lab(c, gx + TAG_W / 2, gy + TAG_H + 6, 'FOLDED FACE 100%', 8, True, GREY, 'c')
-    dim_v(c, gx + TAG_W + 4, gy + TAG_H / 2 - 7, gy + TAG_H / 2 + 7, 'JG 14 mm high')
-    c.showPage()
-
-    # ---- page 4: spec ----
-    header(c, 'PRODUCTION NOTES', 'for the embroidery digitiser and the label maker')
-    rows = [
-        ('Main mark', f'{ART_W:.0f} mm wide × {D["total_h"]:.0f} mm high, centred on the towel end panel, {60} mm above the woven border'),
-        ('Method', 'embroidery (satin stitch for letters and bars, fill stitch only if a digitiser needs it for the wordmark)'),
-        ('Thread', '1 colour: black — polyester embroidery thread (e.g. Madeira Polyneon 1800 or Isacord 0020)'),
-        ('Wordmark', f'JE GOLDEN — {D["wordmark_w"]:.0f} × {D["wordmark_h"]:.0f} mm'),
-        ('1ST ANNIVERSARY', f'{D["ann_w"]:.0f} mm wide, capitals {D["ann_cap"]:.1f} mm high · Cinzel Black (very bold) for the embroidery'),
-        ('Bars / star', f'bars {D["bar"]:.0f} × {MIN_LINE} mm each · four-point star {D["star"]:.0f} mm high'),
-        ('Terry towel', 'use water-soluble topping on top so the stitches sit above the loops; tear-away or cut-away backing'),
-        ('Minimum size', 'do not reduce the main mark below 140 mm wide (the small line gets too thin to stitch)'),
-        ('JG tag', f'woven loop label, {TAG_W:.0f} × {TAG_H:.0f} mm face ({TAG_W:.0f} × {TAG_H * 2 + TAG_FOLD * 2:.0f} mm unfolded), silver-grey ground, black JG 14 mm high'),
-        ('Files', 'this PDF (vector, outlines) + JE-GOLDEN-towel-embroidery-artwork.svg for the digitiser'),
-    ]
-    y = PH - 38
-    for k, v in rows:
-        lab(c, 14, y, k, 9, True, CMYKColor(0, 0, 0, 0.9)); lab(c, 70, y, v, 9, False, CMYKColor(0, 0, 0, 0.8))
-        c.setStrokeColor(CMYKColor(0, 0, 0, 0.12)); c.setLineWidth(0.3); c.line(14 * mm, (y - 3) * mm, (PW - 14) * mm, (y - 3) * mm)
-        y -= 11
+    c.setPageSize((TAG_W * mm, TAG_H * mm))
+    c.setFillColor(TAGC); c.rect(0, 0, TAG_W * mm, TAG_H * mm, stroke=0, fill=1)
+    draw(c, jg_face, TAG_W / 2, TAG_H / 2, INK, evenodd=True)
     c.showPage(); c.save()
 
-    # ---- SVG: main mark and tag artwork, actual size ----
-    SVW, SVH = ART_W + 20 + 40, max(D['total_h'], TAG_H) + 20
-    d1 = svg_d(mark, 10 + ART_W / 2, SVH / 2, SVH)
-    d2 = svg_d(jg_face, 30 + ART_W + TAG_W / 2 - 10, SVH / 2, SVH)
-    tx_ = 30 + ART_W - 10
     open(os.path.join(HERE, 'JE-GOLDEN-towel-embroidery-artwork.svg'), 'w').write(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{SVW:.1f}mm" height="{SVH:.1f}mm" viewBox="0 0 {SVW:.1f} {SVH:.1f}">\n'
-        f'<!-- JE GOLDEN 1st anniversary towel: main mark {ART_W:.0f} mm wide (black thread) + JG tag {TAG_W:.0f} x {TAG_H:.0f} mm -->\n'
-        f'<g id="main-mark"><path fill="#000000" fill-rule="nonzero" d="{d1}"/></g>\n'
-        f'<g id="jg-tag"><rect x="{tx_:.2f}" y="{(SVH - TAG_H) / 2:.2f}" width="{TAG_W}" height="{TAG_H}" fill="#C8C9CB"/>'
-        f'<path fill="#000000" fill-rule="evenodd" d="{d2}"/></g>\n</svg>\n')
-    print({k: round(v, 1) for k, v in D.items() if k != 'live'})
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{AW:.2f}mm" height="{AH:.2f}mm" viewBox="0 0 {AW:.3f} {AH:.3f}">\n'
+        f'<path fill="#000000" d="{svg_d(mark, AW / 2, AH / 2, AH)}"/>\n</svg>\n')
+    open(os.path.join(HERE, 'JE-GOLDEN-towel-JG-tag.svg'), 'w').write(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{TAG_W:.0f}mm" height="{TAG_H:.0f}mm" viewBox="0 0 {TAG_W} {TAG_H}">\n'
+        f'<rect width="{TAG_W}" height="{TAG_H}" fill="#C8C9CB"/>\n'
+        f'<path fill="#000000" fill-rule="evenodd" d="{svg_d(jg_face, TAG_W / 2, TAG_H / 2, TAG_H)}"/>\n</svg>\n')
+    print(f'{AW:.1f} x {AH:.1f} mm')

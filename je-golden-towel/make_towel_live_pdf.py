@@ -62,27 +62,20 @@ def live_text(c, fontname, fpath, parts, cx, cy, ink_w, X, Y, w=None):
     c.drawText(to); c.restoreState()
 
 if __name__ == '__main__':
+    # print file: artwork only, page = the artwork itself (no notes, marks or labels)
     mark, D = T.main_mark(); L = D['live']
     jg, jw0, jh0 = T.jg_paths()
-    out = os.path.join(T.HERE, 'JE-GOLDEN-towel-embroidery-LIVE-TEXT.pdf')
-    c = canvas.Canvas(out, pagesize=(T.PW * mm, T.PH * mm), initialFontName='Lab')
-    c.setTitle('JE GOLDEN 1st Anniversary towel - embroidery artwork (live text)'); c.setAuthor('JE GOLDEN')
-
-    T.header(c, 'TOWEL EMBROIDERY — MAIN MARK (ACTUAL SIZE 100%) · LIVE TEXT',
-             f'{T.ART_W:.0f} × {D["total_h"]:.0f} mm · black thread · fonts: Prida65 (JE GOLDEN), Cinzel Black (1ST ANNIVERSARY) — embedded, text editable')
-    X, Y = T.PW / 2, T.PH / 2 + 4
+    jg_face, _ = T.place(jg, jw0, jh0, 0, 0, 14.0)
+    AW, AH = T.ART_W, D['total_h']
+    c = canvas.Canvas(os.path.join(T.HERE, 'JE-GOLDEN-towel-embroidery-LIVE-TEXT.pdf'), pagesize=(AW * mm, AH * mm), initialFontName='Cinzel-Black')
+    c.setTitle('JE GOLDEN 1st Anniversary towel - embroidery (live text)')
+    X, Y = AW / 2, AH / 2
     live_text(c, 'Prida65', T.PRIDA, [('JE GOLDEN', 1, 0, 0.06)], 0, L['dy'], L['WM'], X, Y)
     live_text(c, 'Cinzel-Black', T.CINZEL, L['an_parts'], 0, L['acy'] + L['dy'], L['an_w'], X, Y, T.CINZEL_W)
     T.draw(c, L['shapes'], X, Y, T.INK)
-    T.centre_marks(c, X, Y, T.ART_W, D['total_h'])
-    T.dim_h(c, X - T.ART_W / 2, X + T.ART_W / 2, Y - D['total_h'] / 2 - 14, f'{T.ART_W:.0f} mm overall (bar end to bar end)')
-    T.dim_v(c, X + T.ART_W / 2 + 14, Y - D['total_h'] / 2, Y + D['total_h'] / 2, f'{D["total_h"]:.0f} mm')
     c.showPage()
-
-    T.header(c, 'JG TAG — ACTUAL SIZE', f'woven label {T.TAG_W:.0f} × {T.TAG_H:.0f} mm face · black JG 14 mm high on silver-grey · logo is vector artwork')
-    jg_face, _ = T.place(jg, jw0, jh0, 0, 0, 14.0)
-    gx, gy = T.PW / 2 - T.TAG_W / 2, T.PH / 2 - T.TAG_H / 2
-    c.setFillColor(T.TAGC); c.rect(gx * mm, gy * mm, T.TAG_W * mm, T.TAG_H * mm, stroke=0, fill=1)
-    T.draw(c, jg_face, gx + T.TAG_W / 2, gy + T.TAG_H / 2, T.INK, evenodd=True)
+    c.setPageSize((T.TAG_W * mm, T.TAG_H * mm))
+    c.setFillColor(T.TAGC); c.rect(0, 0, T.TAG_W * mm, T.TAG_H * mm, stroke=0, fill=1)
+    T.draw(c, jg_face, T.TAG_W / 2, T.TAG_H / 2, T.INK, evenodd=True)
     c.showPage(); c.save()
-    print('ok', out)
+    print('ok')
