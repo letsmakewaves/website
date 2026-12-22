@@ -159,6 +159,12 @@ def main_mark(art_w=ART_W):
     dims['live'] = dict(dy=dy, acy=acy, WM=WM, an_w=an_w, an_parts=an_parts, shapes=sh(bars) + sh(stp))   # for the live-text PDF
     return sh(wm) + sh(an) + sh(bars) + sh(stp), dims
 
+def cutout(subs):
+    """move paths so their bounds start at (0, 0); return paths, width, height (mm)"""
+    xs = [x for _, pts in subs for x, _ in pts]; ys = [y for _, pts in subs for _, y in pts]
+    x0, y0 = min(xs), min(ys)
+    return [(op, [(x - x0, y - y0) for x, y in pts]) for op, pts in subs], max(xs) - x0, max(ys) - y0
+
 def draw(c, subs, X, Y, color, overprint=True, evenodd=False):
     p = c.beginPath()
     for op, pts in subs:
@@ -211,21 +217,20 @@ if __name__ == '__main__':
     mark, D = main_mark()
     jg, jw0, jh0 = jg_paths()
     jg_face, _ = place(jg, jw0, jh0, 0, 0, 14.0)
+    jg_face, JW, JH = cutout(jg_face)
     AW, AH = ART_W, D['total_h']
     c = canvas.Canvas(os.path.join(HERE, 'JE-GOLDEN-towel-embroidery.pdf'), pagesize=(AW * mm, AH * mm), initialFontName='Lab')
     c.setTitle('JE GOLDEN 1st Anniversary towel - embroidery')
     draw(c, mark, AW / 2, AH / 2, INK)
     c.showPage()
-    c.setPageSize((TAG_W * mm, TAG_H * mm))
-    c.setFillColor(TAGC); c.rect(0, 0, TAG_W * mm, TAG_H * mm, stroke=0, fill=1)
-    draw(c, jg_face, TAG_W / 2, TAG_H / 2, INK, evenodd=True)
+    c.setPageSize((JW * mm, JH * mm))                  # JG cut out: just the mark, no label background
+    draw(c, jg_face, 0, 0, INK, evenodd=True)
     c.showPage(); c.save()
 
     open(os.path.join(HERE, 'JE-GOLDEN-towel-embroidery-artwork.svg'), 'w').write(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{AW:.2f}mm" height="{AH:.2f}mm" viewBox="0 0 {AW:.3f} {AH:.3f}">\n'
         f'<path fill="#000000" d="{svg_d(mark, AW / 2, AH / 2, AH)}"/>\n</svg>\n')
     open(os.path.join(HERE, 'JE-GOLDEN-towel-JG-tag.svg'), 'w').write(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{TAG_W:.0f}mm" height="{TAG_H:.0f}mm" viewBox="0 0 {TAG_W} {TAG_H}">\n'
-        f'<rect width="{TAG_W}" height="{TAG_H}" fill="#C8C9CB"/>\n'
-        f'<path fill="#000000" fill-rule="evenodd" d="{svg_d(jg_face, TAG_W / 2, TAG_H / 2, TAG_H)}"/>\n</svg>\n')
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{JW:.2f}mm" height="{JH:.2f}mm" viewBox="0 0 {JW:.3f} {JH:.3f}">\n'
+        f'<path fill="#000000" fill-rule="evenodd" d="{svg_d(jg_face, 0, 0, JH)}"/>\n</svg>\n')
     print(f'{AW:.1f} x {AH:.1f} mm')

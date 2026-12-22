@@ -66,6 +66,7 @@ if __name__ == '__main__':
     mark, D = T.main_mark(); L = D['live']
     jg, jw0, jh0 = T.jg_paths()
     jg_face, _ = T.place(jg, jw0, jh0, 0, 0, 14.0)
+    jg_face, JW, JH = T.cutout(jg_face)
     AW, AH = T.ART_W, D['total_h']
     c = canvas.Canvas(os.path.join(T.HERE, 'JE-GOLDEN-towel-embroidery-LIVE-TEXT.pdf'), pagesize=(AW * mm, AH * mm), initialFontName='Cinzel-Black')
     c.setTitle('JE GOLDEN 1st Anniversary towel - embroidery (live text)')
@@ -74,8 +75,7 @@ if __name__ == '__main__':
     live_text(c, 'Cinzel-Black', T.CINZEL, L['an_parts'], 0, L['acy'] + L['dy'], L['an_w'], X, Y, T.CINZEL_W)
     T.draw(c, L['shapes'], X, Y, T.INK)
     c.showPage()
-    c.setPageSize((T.TAG_W * mm, T.TAG_H * mm))
-    c.setFillColor(T.TAGC); c.rect(0, 0, T.TAG_W * mm, T.TAG_H * mm, stroke=0, fill=1)
-    T.draw(c, jg_face, T.TAG_W / 2, T.TAG_H / 2, T.INK, evenodd=True)
+    c.setPageSize((JW * mm, JH * mm))                  # JG cut out: just the mark, no label background
+    T.draw(c, jg_face, 0, 0, T.INK, evenodd=True)
     c.showPage(); c.save()
     print('ok')
