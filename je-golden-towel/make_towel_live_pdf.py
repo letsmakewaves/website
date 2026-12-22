@@ -64,9 +64,6 @@ def live_text(c, fontname, fpath, parts, cx, cy, ink_w, X, Y, w=None):
 if __name__ == '__main__':
     # print file: artwork only, page = the artwork itself (no notes, marks or labels)
     mark, D = T.main_mark(); L = D['live']
-    jg, jw0, jh0 = T.jg_paths()
-    jg_face, _ = T.place(jg, jw0, jh0, 0, 0, 14.0)
-    jg_face, JW, JH = T.cutout(jg_face)
     AW, AH = T.ART_W, D['total_h']
     c = canvas.Canvas(os.path.join(T.HERE, 'JE-GOLDEN-towel-embroidery-LIVE-TEXT.pdf'), pagesize=(AW * mm, AH * mm), initialFontName='Cinzel-Black')
     c.setTitle('JE GOLDEN 1st Anniversary towel - embroidery (live text)')
@@ -74,8 +71,5 @@ if __name__ == '__main__':
     live_text(c, 'Prida65', T.PRIDA, [('JE GOLDEN', 1, 0, 0.06)], 0, L['dy'], L['WM'], X, Y)
     live_text(c, 'Cinzel-Black', T.CINZEL, L['an_parts'], 0, L['acy'] + L['dy'], L['an_w'], X, Y, T.CINZEL_W)
     T.draw(c, L['shapes'], X, Y, T.INK)
-    c.showPage()
-    c.setPageSize((JW * mm, JH * mm))                  # JG cut out: just the mark, no label background
-    T.draw(c, jg_face, 0, 0, T.INK, evenodd=True)
-    c.showPage(); c.save()
+    c.showPage(); c.save()                             # one page: the main mark only (JG tag is in its own files)
     print('ok')
