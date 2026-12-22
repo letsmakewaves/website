@@ -156,6 +156,7 @@ def main_mark(art_w=ART_W):
     # recentre vertically
     dy = -(top + bot) / 2
     sh = lambda P: [(op, [(x, y + dy) for x, y in pts]) for op, pts in P]
+    dims['live'] = dict(dy=dy, acy=acy, WM=WM, an_w=an_w, an_parts=an_parts, shapes=sh(bars) + sh(stp))   # for the live-text PDF
     return sh(wm) + sh(an) + sh(bars) + sh(stp), dims
 
 def draw(c, subs, X, Y, color, overprint=True, evenodd=False):
@@ -303,4 +304,4 @@ if __name__ == '__main__':
         f'<g id="main-mark"><path fill="#000000" fill-rule="nonzero" d="{d1}"/></g>\n'
         f'<g id="jg-tag"><rect x="{tx_:.2f}" y="{(SVH - TAG_H) / 2:.2f}" width="{TAG_W}" height="{TAG_H}" fill="#C8C9CB"/>'
         f'<path fill="#000000" fill-rule="evenodd" d="{d2}"/></g>\n</svg>\n')
-    print({k: round(v, 1) for k, v in D.items()})
+    print({k: round(v, 1) for k, v in D.items() if k != 'live'})
