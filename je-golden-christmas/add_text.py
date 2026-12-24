@@ -59,7 +59,7 @@ OPT = {1: ('PinyonScript-Regular', ITAL, 21, 600), 2: ('ImperialScript-Regular',
        5: ('HerrVonMuellerhoff-Regular', ITAL, 21, 600), 6: ('MonsieurLaDoulaise-Regular', ITAL, 21, 600),
        7: ('BodoniModa-Italic', HERE + '/fonts/BodoniModa-Italic.ttf', 16.5, None),
        8: ('InstrumentSerif-Italic', HERE + '/fonts/InstrumentSerif-Italic.ttf', 20.5, None)}
-name, body, bs, bw = OPT[int(sys.argv[3]) if len(sys.argv) > 3 else 1]
+name, body, bs, bw = OPT[int(sys.argv[3]) if len(sys.argv) > 3 else 4]
 hf = f'{HERE}/fonts/{name}.ttf'
 # fit the headline's ink inside a box on the card (max 370 wide, 74 tall, serifs smaller), centred at y=538
 b = ImageFont.truetype(hf, 1000).getbbox('Merry Christmas', anchor='ls')
