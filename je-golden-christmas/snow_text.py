@@ -46,7 +46,7 @@ def groove(mask, press, depth, wall, rough, crumbs, big):
 YY, XX = np.mgrid[0:60, 0:60].astype(np.float32)
 #         mask                                                     press depth wall rough crumbs big
 lines = [(text('JE GOLDEN', PRIDA, 230, 432, 92, .10),              1.6, 12., 3.8, .72, .030, 2.3),
-         (text('Merry Christmas', SCRIPT, 350, 432, 960),           1.7, 14., 4.0, .50, .020, 2.2),
+         (text('Merry Christmas', SCRIPT, 440, 432, 948),           2.3, 15., 4.8, .62, .020, 2.5),
          (text('Thank you for seeing the world with us.', ITAL, 340, 432, 1040, 0, 600), .9, 11., 2.8, .15, .004, 1.5)]
 h = np.zeros((H, W), np.float32); inside = np.zeros((H, W), np.float32)
 for m, *a in lines:
