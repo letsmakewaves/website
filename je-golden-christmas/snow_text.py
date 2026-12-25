@@ -1,12 +1,12 @@
 """Write the JE GOLDEN wordmark (real Prida65) and the Christmas message INTO the snow, as grooves in a height map
-that is then lit from the top like the photo. usage: snow_text.py in.jpg out.png ["message"]"""
+that is then lit from the top like the photo. usage: snow_text.py in.jpg out.png ["message"] [tree style, 0 = none]"""
 import sys, os
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); K = 2
 PRIDA = HERE+'/../je-golden-door/font/Prida65.otf'; SCRIPT = HERE+'/fonts/WindSong-Medium.ttf'; ITAL = HERE+'/fonts/CormorantGaramond-Italic.ttf'
 src = Image.open(sys.argv[1]).convert('RGB'); W, H = src.width*K, src.height*K
-im = np.asarray(src.resize((W, H), Image.LANCZOS)).astype(np.float32); rng = np.random.default_rng(12)
+im = np.asarray(src.resize((W, H), Image.LANCZOS)).astype(np.float32); rng = np.random.default_rng(12); im0 = im.copy()
 G = lambda x, s: cv2.GaussianBlur(x, (0, 0), s)
 def noise(s):
     a = G(rng.standard_normal((H, W)).astype(np.float32), s); return a/a.std()
@@ -51,9 +51,31 @@ lines = [(text('JE GOLDEN', PRIDA, 230, 432, 92, .10),              1.6, 12., 3.
          (text('Merry Christmas', SCRIPT, 500, 432, 915),           2.7, 15.5, 5.2, .68, .020, 2.6),
          (text(MSG, ITAL, MW, 432, 1008, 0, 600),                   .95, 11., 2.8, .15, .004, 1.5),
          (np.minimum(text('\u2014 JE GOLDEN', PRIDA, 184, 432, 1058, .12)*2.6, 1), 1.0, 13., 2.8, .15, .004, 1.5)]
+def tree(style, cx=432, top=150, base=494, half=146):
+    """one-line Christmas tree standing on the glasses, drawn with the same stick: centre line + changing pressure"""
+    m = np.zeros((H*2, W*2), np.uint8)
+    def stroke(x, y, w):                                      # photo px path, w = full width in output px
+        for a, b, c in zip(x, y, w): cv2.circle(m, (int(a*K*2*16), int(b*K*2*16)), int(max(c, .6)*16), 255, -1, cv2.LINE_AA, 4)
+    # one flowing line: each branch sags like a garland and flicks up at the tip, pen pressure swells mid-stroke
+    n, sag, rnd, pw, x0 = {1: (6, .17, .985, 1.0, .05), 2: (5, .24, .97, 1.0, .05), 3: (7, .13, .985, 1.0, .05)}[style]
+    t = np.linspace(0, 1, 14000); ph = np.pi*n*t                                      # one branch per half turn
+    tri = np.arcsin(rnd*np.cos(ph))/np.arcsin(rnd)*(-1 if n % 2 else 1)               # side to side with small round turns
+    w = half*(x0+(1-x0)*t**pw); x = cx+w*tri+5*(1-t)**6
+    y = top+(base-top)*t**1.0 + sag*w*(1-tri**2)
+    sp = np.abs(np.sin(ph)); stroke(x, y, (6.0+6.5*sp**1.2)*np.clip(.35+t*7, 0, 1))
+    m = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)/255
+    # the glasses lie on top of the drawing: nothing is drawn below the upper edge of the frame
+    hsv = cv2.cvtColor(im.clip(0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV); f = cv2.morphologyEx(((hsv[..., 1] > 30)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5)))
+    f[:900] = 0; ed = np.where(f.any(0), f.argmax(0), H).astype(np.float32); ed = -cv2.dilate(-ed[None], np.ones((1, 7)))[0]; ed = G(ed[None], 3)[0]-2.5
+    return m, ed
+TREE = int(sys.argv[4]) if len(sys.argv) > 4 else 3
 h = np.zeros((H, W), np.float32); inside = np.zeros((H, W), np.float32)
 for m, *a in lines:
     a, b = groove(m, *a); h += a; inside = np.maximum(inside, b)
+keep = np.ones((H, W), np.float32)
+if TREE:
+    m, ed = tree(TREE); a, b = groove(m, 1.2, 15.5, 5.2, .68, .020, 2.6); yy = np.arange(H)[:, None]
+    keep = np.clip((ed[None]-yy)/2, 0, 1).astype(np.float32); near0 = inside.copy(); h += a; inside = np.maximum(inside, b)
 near = np.clip(G(inside, 6)*3.2, 0, 1)
 calm = np.where(np.arange(H)[:, None] > 985*K, .35, .8).astype(np.float32)         # finer snow under the smallest line, so it stays readable
 h += near*calm*(.40*N1+.7*N2+.4*N3)*(.5+.3*inside)               # broken, grainy surface
@@ -75,4 +97,5 @@ tile = np.block([[ph, ph[:, ::-1]], [ph[::-1], ph[::-1, ::-1]]]); ty, tx = np.mg
 cry = cv2.remap(np.tile(tile, (1, 1)).astype(np.float32), ((tx+16*N5+ty*.31) % tile.shape[1]).astype(np.float32), ((ty+12*np.roll(N5, 300, 1)+tx*.17) % tile.shape[0]).astype(np.float32), cv2.INTER_LINEAR)
 im = im + (cry*near*calm*1.1)[..., None]
 out = im*(1-dark[..., None]*col); out = out+(np.float32([252, 253, 255])-out)*np.clip(light, 0, .7)[..., None]
+if TREE: k_ = keep[..., None]; k_ = np.where((np.arange(H) < 1500)[:, None, None], k_, 1); out = out*k_+im0*(1-k_)
 Image.fromarray(np.clip(out+.5, 0, 255).astype(np.uint8)).save(sys.argv[2])
