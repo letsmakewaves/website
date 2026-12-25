@@ -1,0 +1,75 @@
+"""Write the JE GOLDEN wordmark (real Prida65) and the Christmas message INTO the snow, as grooves in a height map
+that is then lit from the top like the photo. usage: snow_text.py in.jpg out.png"""
+import sys, os
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+HERE = os.path.dirname(os.path.abspath(__file__)); K = 2
+PRIDA = HERE+'/../je-golden-door/font/Prida65.otf'; SCRIPT = HERE+'/fonts/WindSong-Medium.ttf'; ITAL = HERE+'/fonts/CormorantGaramond-Italic.ttf'
+src = Image.open(sys.argv[1]).convert('RGB'); W, H = src.width*K, src.height*K
+im = np.asarray(src.resize((W, H), Image.LANCZOS)).astype(np.float32); rng = np.random.default_rng(12)
+G = lambda x, s: cv2.GaussianBlur(x, (0, 0), s)
+def noise(s):
+    a = G(rng.standard_normal((H, W)).astype(np.float32), s); return a/a.std()
+def text(s, font, width, cx, cy, track=0., wght=None):
+    """mask of a line, `width` photo px wide, ink box centred on (cx, cy)"""
+    f = ImageFont.truetype(font, 400)
+    if wght: f.set_variation_by_axes([wght])
+    if track:
+        x = 0; im_ = Image.new('L', (6000, 1000)); d = ImageDraw.Draw(im_)
+        for i, c in enumerate(s):
+            d.text((200+x, 200), c, font=f, fill=255); x += f.getlength(s[i:i+2])-(f.getlength(s[i+1]) if i+1 < len(s) else 0)+track*400
+    else:
+        im_ = Image.new('L', (int(f.getlength(s))+800, 1200)); ImageDraw.Draw(im_).text((400, 300), s, font=f, fill=255)
+    a = np.asarray(im_.crop(im_.getbbox())).astype(np.float32)/255; k = width*K/a.shape[1]
+    a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); h, w = a.shape
+    o = np.zeros((H, W), np.float32); y, x = int(cy*K-h/2), int(cx*K-w/2); o[y:y+h, x:x+w] = a; print(s, 'box', x/K, y/K, w/K, h/K); return o
+N1, N2, N3, N4, N5 = noise(1.0), noise(2.2), noise(4.5), noise(10), noise(28)
+def sdf(mask):
+    m = (mask > .5).astype(np.uint8)
+    return cv2.distanceTransform(m, cv2.DIST_L2, 5)-cv2.distanceTransform(1-m, cv2.DIST_L2, 5)
+def groove(mask, press, depth, wall, rough, crumbs, big):
+    """height field of a line drawn in snow with a stick: rounded trench, broken edge, loose snow thrown to the sides"""
+    clean = G(sdf(mask), 1.)+press                            # press = how much wider than the pen line the stick is
+    sd = clean + rough*(.45*N1+.75*N2+.8*N3+.4*N4)
+    t = np.clip(sd/wall, 0, 1); h = -depth*np.sin(t*np.pi/2)*np.clip(1+.16*N5, .6, 1.4)
+    out_ = np.clip(-clean, 0, None); s = big*2.2
+    h += depth*.20*np.exp(-(out_/s)**2)*(sd < 0)*np.clip(.6+.5*N3+.5*N2, 0, 2)    # low bank of pushed-up snow
+    # crumbs: little round clumps, densest right at the lip, a few further out and a few fallen in
+    p = np.exp(-(out_/(s*1.1))**2)*(clean < 1) + .10*(clean >= 1) + .05*np.exp(-(out_/(s*3.2))**2)*(clean < 1)
+    ys, xs = np.where(rng.random((H, W)) < p*crumbs)
+    for y, x in zip(ys, xs):
+        r = float(np.clip(big*np.exp(rng.normal(-.35, .45)), 1.3, big*2)); R = int(r+2)
+        if y < R or x < R or y >= H-R or x >= W-R: continue
+        q = np.sqrt(np.clip(1-(YY[:2*R+1, :2*R+1]-R)**2/(r*r*rng.uniform(.6, 1.1))-(XX[:2*R+1, :2*R+1]-R)**2/(r*r), 0, 1))*r*.8
+        w = h[y-R:y+R+1, x-R:x+R+1]; w += np.where(q > 0, q*.75, 0)*(w < r*1.2)
+    return h, np.clip(clean/2+.5, 0, 1)
+YY, XX = np.mgrid[0:60, 0:60].astype(np.float32)
+#         mask                                                     press depth wall rough crumbs big
+lines = [(text('JE GOLDEN', PRIDA, 230, 432, 92, .10),              1.6, 12., 3.8, .72, .030, 2.3),
+         (text('Merry Christmas', SCRIPT, 350, 432, 960),           1.7, 14., 4.0, .50, .020, 2.2),
+         (text('Thank you for seeing the world with us.', ITAL, 340, 432, 1040, 0, 600), .9, 11., 2.8, .15, .004, 1.5)]
+h = np.zeros((H, W), np.float32); inside = np.zeros((H, W), np.float32)
+for m, *a in lines:
+    a, b = groove(m, *a); h += a; inside = np.maximum(inside, b)
+near = np.clip(G(inside, 6)*3.2, 0, 1)
+calm = np.where(np.arange(H)[:, None] > 1010*K, .35, .8).astype(np.float32)         # finer snow under the smallest line, so it stays readable
+h += near*calm*(.40*N1+.7*N2+.4*N3)*(.5+.3*inside)               # broken, grainy surface
+# light: soft overcast light from the top, a little from the left (as on the glasses: the snow wall above them is in shade)
+hs = G(h, .9); gx, gy = cv2.Sobel(hs, cv2.CV_32F, 1, 0, ksize=3)/8, cv2.Sobel(hs, cv2.CV_32F, 0, 1, ksize=3)/8
+lam = (gx*.30+gy*.95)/np.sqrt(1+gx*gx+gy*gy)
+ao = np.clip(G(h, 6)-h, 0, None)*.012 + np.clip(G(h, 16)-h, 0, None)*.013 + np.clip(-h, 0, None)*.0085    # deeper = sees less sky
+cast = np.zeros_like(h)                                       # shadow the top edge throws into the trench
+for i in range(1, 15):
+    cast = np.maximum(cast, cv2.warpAffine(h, np.float32([[1, 0, i*.3], [0, 1, i]]), (W, H))-h-i*.8)
+cast = G(np.clip(cast, 0, 7)/7, 1.8)
+dark = np.clip(-lam, 0, None)*.27 + ao + .14*cast
+dark = .72*dark+.28*G(dark, 4); dark = .40*np.tanh(dark/.40)               # light bleeds through snow, so shadows stay soft
+light = np.clip(lam, 0, None)*.50*np.clip(1-ao*1.5, 0, 1)
+col = np.float32([1.07, 1.0, .88])                            # shadow tone sampled from the snow above the glasses
+# real crystals: the fine detail of the loose snow banked under the glasses in this same photo, laid over the writing
+ph = im[660*K:722*K, 196*K:330*K]; ph = (ph-G(ph, 5)).mean(2); ph = np.pad(ph, ((0, 0), (0, 0)))
+tile = np.block([[ph, ph[:, ::-1]], [ph[::-1], ph[::-1, ::-1]]]); ty, tx = np.mgrid[0:H, 0:W]
+cry = cv2.remap(np.tile(tile, (1, 1)).astype(np.float32), ((tx+16*N5+ty*.31) % tile.shape[1]).astype(np.float32), ((ty+12*np.roll(N5, 300, 1)+tx*.17) % tile.shape[0]).astype(np.float32), cv2.INTER_LINEAR)
+im = im + (cry*near*calm*1.1)[..., None]
+out = im*(1-dark[..., None]*col); out = out+(np.float32([252, 253, 255])-out)*np.clip(light, 0, .7)[..., None]
+Image.fromarray(np.clip(out+.5, 0, 255).astype(np.uint8)).save(sys.argv[2])
