@@ -1,6 +1,7 @@
 """Write the JE GOLDEN wordmark (real Prida65) and the Christmas message INTO the snow, as grooves in a height map
 that is then lit from the top like the photo. usage: snow_text.py in.jpg out.png ["message"] [tree style, 0 = none] [how far the glasses were lowered] [output px per photo px, 2] [how far down the photo starts, 0] [seed, 12]
-story: snow_text.py story-base-4k.png out.png "message" 0 0 2.5 170 3"""
+story: snow_text.py story-base-4k.png out.png "message" 0 0 2.5 170 3
+3:4 in 4K: snow_text.py snow-3x4-base-4k.png out.png "message" 0 0 3.3333333333333335 0 7"""
 import sys, os
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -8,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 K = float(sys.argv[6]) if len(sys.argv) > 6 else 2; K = int(K) if K == int(K) else K; DY = int(sys.argv[7]) if len(sys.argv) > 7 else 0
 Q = K/2                                                        # brush sizes below are for K = 2
 PRIDA = HERE+'/../je-golden-door/font/Prida65.otf'; SCRIPT = HERE+'/fonts/WindSong-Medium.ttf'; ITAL = HERE+'/fonts/CormorantGaramond-Italic.ttf'
-src = Image.open(sys.argv[1]).convert('RGB'); W = int(864*K); H = round(src.height*W/src.width)
+src = Image.open(sys.argv[1]).convert('RGB'); W = round(864*K); H = round(src.height*W/src.width)
 im = np.asarray(src.resize((W, H), Image.LANCZOS)).astype(np.float32); rng = np.random.default_rng(int(sys.argv[8]) if len(sys.argv) > 8 else 12); im0 = im.copy()
 G = lambda x, s: cv2.GaussianBlur(x, (0, 0), s)
 def noise(s):
