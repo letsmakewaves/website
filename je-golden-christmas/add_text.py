@@ -6,7 +6,9 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRIDA = HERE + '/../je-golden-door/font/Prida65.otf'; ITAL = HERE + '/fonts/CormorantGaramond-Italic.ttf'
 K, SS = 2, 4                                     # output scale, text supersampling
-src = Image.open(sys.argv[1]).convert('RGB'); W, H = src.width*K, src.height*K
+src = full = Image.open(sys.argv[1]).convert('RGB'); PAD = (full.height-1152)//2     # taller formats: same layout, centred
+if PAD: src = full.crop((0, PAD, full.width, PAD+1152))
+W, H = src.width*K, src.height*K
 im = np.asarray(src.resize((W, H), Image.LANCZOS)).astype(np.float32)
 G = lambda x, s: cv2.GaussianBlur(x, (0, 0), s)
 
@@ -134,4 +136,8 @@ size = 1000*min((345 if serif else 370)/(b[2]-b[0]), 74/(b[3]-b[1]))
 ink(line('Merry Christmas', hf, size, CARD, 538 - (b[1]+b[3])/2*size/1000), INK)
 ink(line('Thank you for seeing the world with us.', body, bs, CARD, 598, wght=bw, track=.01), INK)
 ink(line('— JE GOLDEN', PRIDA, 14.5, CARD, 632, track=.10), INK)
-Image.fromarray(np.clip(im+.5, 0, 255).astype(np.uint8)).save(sys.argv[2])
+res = np.clip(im+.5, 0, 255).astype(np.uint8)
+if PAD:
+    big = np.asarray(full.resize((full.width*K, full.height*K), Image.LANCZOS)).copy(); m = 8*K
+    big[PAD*K+m:PAD*K+H-m] = res[m:H-m]; res = big
+Image.fromarray(res).save(sys.argv[2])
