@@ -45,7 +45,7 @@ def groove(mask, press, depth, wall, rough, crumbs, big):
     return h, np.clip(clean/2+.5, 0, 1)
 YY, XX = np.mgrid[0:60, 0:60].astype(np.float32)
 #         mask                                                     press depth wall rough crumbs big
-MSG = sys.argv[3] if len(sys.argv) > 3 else 'Thank you for a golden first year.'
+MSG = sys.argv[3] if len(sys.argv) > 3 else 'Joy looks good on you.'
 f_ = ImageFont.truetype(ITAL, 400); f_.set_variation_by_axes([600]); MW = 11.1*f_.getlength(MSG)/f_.getlength('x')*.98     # same letter size whatever the length
 lines = [(text('JE GOLDEN', PRIDA, 230, 432, 92, .10),              1.6, 12., 3.8, .72, .030, 2.3),
          (text('Merry Christmas', SCRIPT, 500, 432, 915),           2.7, 15.5, 5.2, .68, .020, 2.6),
