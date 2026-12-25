@@ -1,5 +1,5 @@
 """Write the JE GOLDEN wordmark (real Prida65) and the Christmas message INTO the snow, as grooves in a height map
-that is then lit from the top like the photo. usage: snow_text.py in.jpg out.png"""
+that is then lit from the top like the photo. usage: snow_text.py in.jpg out.png ["message"]"""
 import sys, os
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -45,14 +45,17 @@ def groove(mask, press, depth, wall, rough, crumbs, big):
     return h, np.clip(clean/2+.5, 0, 1)
 YY, XX = np.mgrid[0:60, 0:60].astype(np.float32)
 #         mask                                                     press depth wall rough crumbs big
+MSG = sys.argv[3] if len(sys.argv) > 3 else 'Thank you for a golden first year.'
+f_ = ImageFont.truetype(ITAL, 400); f_.set_variation_by_axes([600]); MW = 11.1*f_.getlength(MSG)/f_.getlength('x')*.98     # same letter size whatever the length
 lines = [(text('JE GOLDEN', PRIDA, 230, 432, 92, .10),              1.6, 12., 3.8, .72, .030, 2.3),
-         (text('Merry Christmas', SCRIPT, 440, 432, 948),           2.3, 15., 4.8, .62, .020, 2.5),
-         (text('Thank you for seeing the world with us.', ITAL, 340, 432, 1040, 0, 600), .9, 11., 2.8, .15, .004, 1.5)]
+         (text('Merry Christmas', SCRIPT, 500, 432, 915),           2.7, 15.5, 5.2, .68, .020, 2.6),
+         (text(MSG, ITAL, MW, 432, 1008, 0, 600),                   .95, 11., 2.8, .15, .004, 1.5),
+         (np.minimum(text('\u2014 JE GOLDEN', PRIDA, 184, 432, 1058, .12)*2.6, 1), 1.0, 13., 2.8, .15, .004, 1.5)]
 h = np.zeros((H, W), np.float32); inside = np.zeros((H, W), np.float32)
 for m, *a in lines:
     a, b = groove(m, *a); h += a; inside = np.maximum(inside, b)
 near = np.clip(G(inside, 6)*3.2, 0, 1)
-calm = np.where(np.arange(H)[:, None] > 1010*K, .35, .8).astype(np.float32)         # finer snow under the smallest line, so it stays readable
+calm = np.where(np.arange(H)[:, None] > 985*K, .35, .8).astype(np.float32)         # finer snow under the smallest line, so it stays readable
 h += near*calm*(.40*N1+.7*N2+.4*N3)*(.5+.3*inside)               # broken, grainy surface
 # light: soft overcast light from the top, a little from the left (as on the glasses: the snow wall above them is in shade)
 hs = G(h, .9); gx, gy = cv2.Sobel(hs, cv2.CV_32F, 1, 0, ksize=3)/8, cv2.Sobel(hs, cv2.CV_32F, 0, 1, ksize=3)/8
