@@ -1,12 +1,16 @@
 """Write the JE GOLDEN wordmark (real Prida65) and the Christmas message INTO the snow, as grooves in a height map
-that is then lit from the top like the photo. usage: snow_text.py in.jpg out.png ["message"] [tree style, 0 = none] [how far the glasses were lowered] [output px per photo px, 2] [how far down the photo starts, 0] [seed, 12]
-story: snow_text.py story-base-4k.png out.png "message" 0 0 2.5 170 3
+that is then lit from the top like the photo. usage: snow_text.py in.jpg out.png ["message"] [tree style, 0 = none] [how far the glasses were lowered] [output px per photo px, 2] [how far down the photo starts, 0] [seed, 12] [layout: flyer or story]
+story: snow_text.py story-base-4k.png out.png "message" 0 0 2.5 0 7 story   (base = snow_story_base.py output cropped to x 40-823, y 120-1512, then snow_story_4k.py)
 3:4 in 4K: snow_text.py snow-3x4-base-4k.png out.png "message" 0 0 3.3333333333333335 0 7"""
 import sys, os
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 K = float(sys.argv[6]) if len(sys.argv) > 6 else 2; K = int(K) if K == int(K) else K; DY = int(sys.argv[7]) if len(sys.argv) > 7 else 0
+# where every line sits (photo px, 864 wide): width, centre height, brush size. 'story' fills the tall frame: wordmark up, message down, all bigger
+STORY = len(sys.argv) > 9 and sys.argv[9] == 'story'
+L = dict(mark=(290, 190, 1.2), xmas=(680, 1150, 1.3), msg=(15.2, 1282, 1.36), sign=(244, 1352, 1.3), calm=1255, bank=(785, 172)) if STORY else \
+    dict(mark=(230, 92, 1), xmas=(500, 915, 1), msg=(11.1, 1008, 1), sign=(184, 1058, 1), calm=985, bank=(660, 196))
 Q = K/2                                                        # brush sizes below are for K = 2
 PRIDA = HERE+'/../je-golden-door/font/Prida65.otf'; SCRIPT = HERE+'/fonts/WindSong-Medium.ttf'; ITAL = HERE+'/fonts/CormorantGaramond-Italic.ttf'
 src = Image.open(sys.argv[1]).convert('RGB'); W = round(864*K); H = round(src.height*W/src.width)
@@ -31,9 +35,9 @@ N1, N2, N3, N4, N5 = noise(1.0), noise(2.2), noise(4.5), noise(10), noise(28)
 def sdf(mask):
     m = (mask > .5).astype(np.uint8)
     return cv2.distanceTransform(m, cv2.DIST_L2, 5)-cv2.distanceTransform(1-m, cv2.DIST_L2, 5)
-def groove(mask, press, depth, wall, rough, crumbs, big):
+def groove(mask, press, depth, wall, rough, crumbs, big, qs=1):
     """height field of a line drawn in snow with a stick: rounded trench, broken edge, loose snow thrown to the sides"""
-    press, depth, wall, rough, big, crumbs = press*Q, depth*Q, wall*Q, rough*Q, big*Q, crumbs/Q**2
+    qs = qs*Q; press, depth, wall, rough, big, crumbs = press*qs, depth*qs, wall*qs, rough*qs, big*qs, crumbs/qs**2
     clean = G(sdf(mask), 1.*Q)+press                            # press = how much wider than the pen line the stick is
     sd = clean + rough*(.45*N1+.75*N2+.8*N3+.4*N4)
     t = np.clip(sd/wall, 0, 1); h = -depth*np.sin(t*np.pi/2)*np.clip(1+.16*N5, .6 if Q == 1 else .97, 1.4)
@@ -43,7 +47,7 @@ def groove(mask, press, depth, wall, rough, crumbs, big):
     p = np.exp(-(out_/(s*1.1))**2)*(clean < 1) + .10*(clean >= 1) + .05*np.exp(-(out_/(s*3.2))**2)*(clean < 1)
     ys, xs = np.where(rng.random((H, W)) < p*crumbs)
     for y, x in zip(ys, xs):
-        r = float(np.clip(big*np.exp(rng.normal(-.35, .45)), 1.3*Q, big*2)); R = int(r+2)
+        r = float(np.clip(big*np.exp(rng.normal(-.35, .45)), 1.3*qs, big*2)); R = int(r+2)
         if y < R or x < R or y >= H-R or x >= W-R: continue
         q = np.sqrt(np.clip(1-(YY[:2*R+1, :2*R+1]-R)**2/(r*r*rng.uniform(.6, 1.1))-(XX[:2*R+1, :2*R+1]-R)**2/(r*r), 0, 1))*r*.8
         w = h[y-R:y+R+1, x-R:x+R+1]; w += np.where(q > 0, q*.75, 0)*(w < r*1.2)
@@ -51,11 +55,11 @@ def groove(mask, press, depth, wall, rough, crumbs, big):
 YY, XX = np.mgrid[0:60, 0:60].astype(np.float32)
 #         mask                                                     press depth wall rough crumbs big
 MSG = sys.argv[3] if len(sys.argv) > 3 else 'Joy looks good on you.'
-f_ = ImageFont.truetype(ITAL, 400); f_.set_variation_by_axes([600]); MW = 11.1*f_.getlength(MSG)/f_.getlength('x')*.98     # same letter size whatever the length
-lines = [(text('JE GOLDEN', PRIDA, 230, 432, 92, .10),              1.6, 12., 3.8, .72, .030, 2.3),
-         (text('Merry Christmas', SCRIPT, 500, 432, 915),           2.7, 15.5, 5.2, .68, .020, 2.6),
-         (text(MSG, ITAL, MW, 432, 1008, 0, 600),                   .95, 11., 2.8, .15, .004, 1.5),
-         (np.minimum(text('\u2014 JE GOLDEN', PRIDA, 184, 432, 1058, .12)*2.6, 1), 1.0, 13., 2.8, .15, .004, 1.5)]
+f_ = ImageFont.truetype(ITAL, 400); f_.set_variation_by_axes([600]); MW = L['msg'][0]*f_.getlength(MSG)/f_.getlength('x')*.98     # same letter size whatever the length
+lines = [(text('JE GOLDEN', PRIDA, L['mark'][0], 432, L['mark'][1], .10), 1.6, 12., 3.8, .72, .030, 2.3, L['mark'][2]),
+         (text('Merry Christmas', SCRIPT, L['xmas'][0], 432, L['xmas'][1]), 2.7, 15.5, 5.2, .68, .020, 2.6, L['xmas'][2]),
+         (text(MSG, ITAL, MW, 432, L['msg'][1], 0, 600), .95, 11., 2.8, .15, .004, 1.5, L['msg'][2]),
+         (np.minimum(text('\u2014 JE GOLDEN', PRIDA, L['sign'][0], 432, L['sign'][1], .12)*2.6, 1), 1.0, 13., 2.8, .15, .004, 1.5, L['sign'][2])]
 def tree(style, cx=432, top=150, base=494, half=146):
     """one-line Christmas tree standing on the glasses, drawn with the same stick: centre line + changing pressure"""
     m = np.zeros((H*2, W*2), np.uint8)
@@ -83,7 +87,7 @@ if TREE:
     m, ed = tree(TREE, top=150+int(LOW*.52), base=494+LOW); a, b = groove(m, 1.2, 15.5, 5.2, .68, .020, 2.6); yy = np.arange(H)[:, None]
     keep = np.clip((ed[None]-yy)/2, 0, 1).astype(np.float32); near0 = inside.copy(); h += a; inside = np.maximum(inside, b)
 near = np.clip(G(inside, 6*Q)*3.2, 0, 1)
-calm = np.where(np.arange(H)[:, None] > (985+DY)*K, .35, .8).astype(np.float32)         # finer snow under the smallest line, so it stays readable
+calm = np.where(np.arange(H)[:, None] > (L['calm']+DY)*K, .35, .8).astype(np.float32)         # finer snow under the smallest line, so it stays readable
 h += Q*near*calm*(.40*N1+.7*N2+.4*N3)*(.5+.3*inside)               # broken, grainy surface
 # light: soft overcast light from the top, a little from the left (as on the glasses: the snow wall above them is in shade)
 hs = G(h, .9*Q); gx, gy = cv2.Sobel(hs, cv2.CV_32F, 1, 0, ksize=3)/8, cv2.Sobel(hs, cv2.CV_32F, 0, 1, ksize=3)/8
@@ -98,7 +102,7 @@ dark = .72*dark+.28*G(dark, 4*Q); dark = .40*np.tanh(dark/.40)               # l
 light = np.clip(lam, 0, None)*.50*np.clip(1-ao*1.5, 0, 1)
 col = np.float32([1.07, 1.0, .88])                            # shadow tone sampled from the snow above the glasses
 # real crystals: the fine detail of the loose snow banked under the glasses in this same photo, laid over the writing
-ph = im[int((660+LOW+DY)*K):int((722+LOW+DY)*K), int(196*K):int(330*K)]; ph = (ph-G(ph, 5*Q)).mean(2); ph = np.pad(ph, ((0, 0), (0, 0)))
+ph = im[int((L['bank'][0]+LOW+DY)*K):int((L['bank'][0]+62+LOW+DY)*K), int(L['bank'][1]*K):int((L['bank'][1]+134)*K)]; ph = (ph-G(ph, 5*Q)).mean(2); ph = np.pad(ph, ((0, 0), (0, 0)))
 tile = np.block([[ph, ph[:, ::-1]], [ph[::-1], ph[::-1, ::-1]]]); ty, tx = np.mgrid[0:H, 0:W]
 cry = cv2.remap(np.tile(tile, (1, 1)).astype(np.float32), ((tx+16*Q*N5+ty*.31) % tile.shape[1]).astype(np.float32), ((ty+12*Q*np.roll(N5, 300, 1)+tx*.17) % tile.shape[0]).astype(np.float32), cv2.INTER_LINEAR)
 im = im + (cry*near*calm*1.1)[..., None]
