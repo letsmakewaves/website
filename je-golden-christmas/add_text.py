@@ -9,6 +9,32 @@ K, SS = 2, 4                                     # output scale, text supersampl
 src = Image.open(sys.argv[1]).convert('RGB'); W, H = src.width*K, src.height*K
 im = np.asarray(src.resize((W, H), Image.LANCZOS)).astype(np.float32)
 G = lambda x, s: cv2.GaussianBlur(x, (0, 0), s)
+
+# ---------- lens: the AI wrote 'JE GOLBEN' inside the left arm. Clean the arm, then put back the real print
+# (je-golden-temple-print-mask.png is lifted from the client's own photo of the frame, so it is the true lettering)
+def fix_lens(im):
+    x0, x1, xm, yc, sl = 280.5, 326.0, 303.6, 306.7, .0215       # old word, its centre, slope of the arm (photo px)
+    out = im.copy(); xs = np.arange(int(x0*K), int(x1*K)); prof = {}
+    yr = np.arange(int(299.5*K), int(314.5*K)); px = im
+    def col(xa, xb):                                             # arm shading along its slope, beside the word
+        c = np.arange(int(xa*K), int(xb*K)); r = []
+        for d in range(-24, 28):
+            r.append(np.mean([cv2.getRectSubPix(px, (1, 1), (float(x), yc*K+d+(x-xm*K)*sl))[0, 0] for x in c], 0))
+        return np.array(r, np.float32)
+    L, R = col(271, 279), col(325.6, 327.2)
+    for x in xs:
+        t = (x-xs[0])/(len(xs)-1); p = L*(1-t)+R*t; o = (x-xm*K)*sl
+        e = min(1, (x-xs[0]+1)/3, (xs[-1]-x+1)/3)
+        for y in yr:
+            d = y-yc*K-o+24; w = np.clip(min((y-yr[0])/3, (yr[-1]-y)/3), 0, 1)*e
+            if 0 <= d < len(p)-1: i = int(d); v = p[i]*(1-(d-i))+p[i+1]*(d-i); out[y, x] = im[y, x]*(1-w)+v*w
+    m = np.asarray(Image.open(HERE + '/je-golden-temple-print-mask.png')).astype(np.float32)/255
+    k = 43.4*K/(m.shape[1]-4); cy, cx = (m.shape[0]-1)/2, (m.shape[1]-1)/2
+    m = cv2.copyMakeBorder(m, 6, 6, 6, 6, cv2.BORDER_CONSTANT); cy += 6; cx += 6
+    M = np.float32([[k, 0, xm*K-k*cx], [k*sl, k, yc*K-k*cy-k*sl*cx]])
+    w = np.clip(cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_AREA if k < .5 else cv2.INTER_LINEAR)*1.05, 0, 1)[..., None]
+    return out*(1-w) + np.float32([122, 74, 50])*w               # same tint the lens gives the old print
+im = fix_lens(im)
 CX = 433.5                                       # centre of the glasses (and of the bow knot)
 
 def line(text, font, size, cx, base, track=0., wght=None, width=None):
