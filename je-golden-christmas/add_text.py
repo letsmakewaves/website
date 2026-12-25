@@ -35,6 +35,46 @@ def fix_lens(im):
     w = np.clip(cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_AREA if k < .5 else cv2.INTER_LINEAR)*1.05, 0, 1)[..., None]
     return out*(1-w) + np.float32([122, 74, 50])*w               # same tint the lens gives the old print
 im = fix_lens(im)
+
+def fix_small_print(im):
+    """rest of the arm print, from the client's own frame photos: '| 1ST ANNIVERSARY' (left, partly behind the
+    crossing arm as on the real frame) and 'ED EDITION | UV PROTECTION CE' (right). coordinates are output px (K=2)."""
+    gy, gx = np.mgrid[0:H, 0:W].astype(np.float32); rng = np.random.default_rng(4)
+    step = lambda a, b, x: np.clip((x-a)/(b-a), 0, 1)
+    load = lambda n: np.asarray(Image.open(f'{HERE}/{n}')).astype(np.float32)/255
+    def clean(im, x0, x1, top, bot, w):                       # shade between the bare arm just above and below the print
+        soft = cv2.GaussianBlur(im, (0, 0), 1.2); out = im.copy(); X = np.arange(x0-30, x1+30)
+        def row(f):
+            r = np.array([soft[int(round(f(min(max(x, x0+7), x1)))), min(max(x, x0+7), x1)] for x in X])
+            return cv2.GaussianBlur(r[None].astype(np.float32), (0, 0), 9)[0][30:-30]
+        T, B = row(top), row(bot)
+        for i, x in enumerate(range(x0, x1)):
+            t0, b0 = top(x), bot(x); ys = np.arange(int(t0), int(b0)+1); t = np.clip((ys-t0)/(b0-t0), 0, 1)[:, None]
+            v = T[i]*(1-t)+B[i]*t + rng.normal(0, .8, (len(ys), 1)); e = (w[ys, x]*np.minimum(1, np.minimum(ys-t0+1, b0-ys+1)/2).clip(0, 1))[:, None]
+            out[ys, x] = im[ys, x]*(1-e) + v*e
+        return out
+    def put(im, m, k, sx, sy, X, Y, shear, col, w):
+        m = cv2.copyMakeBorder(m, 5, 5, 5, 5, cv2.BORDER_CONSTANT); sx += 5; sy += 5
+        n = 4                                                 # supersampled so the thin strokes stay clean
+        M = np.float32([[k*n, 0, (X-k*sx-600)*n], [k*n*shear, k*n, (Y-k*sy-k*shear*sx-590)*n]])
+        big = cv2.warpAffine(m, M, (620*n, 50*n), flags=cv2.INTER_CUBIC).clip(0, 1); a = np.zeros((H, W), np.float32)
+        a[590:640, 600:1220] = cv2.resize(big, (620, 50), interpolation=cv2.INTER_AREA)
+        a = (a*w)[..., None]; return im*(1-a) + np.float32(col)*a
+    # right lens
+    w = step(938, 940, gx)*(1-step(1172, 1176, gx))
+    im = clean(im, 938, 1176, lambda x: 606.5-(x-941)*.022, lambda x: 624.0+(x-941)*.007, w)
+    im = put(im, load('je-golden-temple-print-right-mask.png'), .718, 0, 16.0, 943.5, 616.0, -.002, (116, 69, 47), step(939, 942, gx))
+    # left lens: only above the arm that crosses in front
+    edge = np.interp(gx[0], [640, 650, 660, 670, 680, 688, 694, 705, 800], [634, 630.5, 626.5, 622.5, 618.8, 616, 612.5, 609.5, 606])
+    w = np.clip((edge[None]-gy)/2, 0, 1)*step(651, 653, gx)*(1-step(698, 706, gx))
+    ref = im[600:640, 542:556].mean(1); out = im.copy()       # bare arm left of the print, followed along the arm's slope
+    ref2 = im[600:640, 651:653].mean(1)
+    for x in range(651, 707):
+        d = np.arange(600, 636); o = (x-652)*.0215; src = np.clip(d-o-600, 0, 38); i = src.astype(int); f = (src-i)[:, None]
+        v = ref2[i]*(1-f)+ref2[i+1]*f; e = (w[d, x]*step(603.5+o, 606+o, d))[:, None]; out[d, x] = im[d, x]*(1-e)+v*e
+    im = out
+    return put(im, load('je-golden-temple-print-left-mask.png')**1.4, .417, 213-222, 31.6, 650, 614.3, .0055, (118, 71, 48), w*(1-step(689, 691, gx)))
+im = np.clip(fix_small_print(im), 0, 255).astype(np.float32)
 CX = 433.5                                       # centre of the glasses (and of the bow knot)
 
 def line(text, font, size, cx, base, track=0., wght=None, width=None):
