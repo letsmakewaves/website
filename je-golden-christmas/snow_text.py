@@ -1,5 +1,5 @@
 """Write the JE GOLDEN wordmark (real Prida65) and the Christmas message INTO the snow, as grooves in a height map
-that is then lit from the top like the photo. usage: snow_text.py in.jpg out.png ["message"] [tree style, 0 = none]"""
+that is then lit from the top like the photo. usage: snow_text.py in.jpg out.png ["message"] [tree style, 0 = none] [how far the glasses were lowered]"""
 import sys, os
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -68,13 +68,14 @@ def tree(style, cx=432, top=150, base=494, half=146):
     hsv = cv2.cvtColor(im.clip(0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV); f = cv2.morphologyEx(((hsv[..., 1] > 30)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5)))
     f[:900] = 0; ed = np.where(f.any(0), f.argmax(0), H).astype(np.float32); ed = -cv2.dilate(-ed[None], np.ones((1, 7)))[0]; ed = G(ed[None], 3)[0]-2.5
     return m, ed
-TREE = int(sys.argv[4]) if len(sys.argv) > 4 else 3
+LOW = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+TREE = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 h = np.zeros((H, W), np.float32); inside = np.zeros((H, W), np.float32)
 for m, *a in lines:
     a, b = groove(m, *a); h += a; inside = np.maximum(inside, b)
 keep = np.ones((H, W), np.float32)
 if TREE:
-    m, ed = tree(TREE); a, b = groove(m, 1.2, 15.5, 5.2, .68, .020, 2.6); yy = np.arange(H)[:, None]
+    m, ed = tree(TREE, top=150+int(LOW*.52), base=494+LOW); a, b = groove(m, 1.2, 15.5, 5.2, .68, .020, 2.6); yy = np.arange(H)[:, None]
     keep = np.clip((ed[None]-yy)/2, 0, 1).astype(np.float32); near0 = inside.copy(); h += a; inside = np.maximum(inside, b)
 near = np.clip(G(inside, 6)*3.2, 0, 1)
 calm = np.where(np.arange(H)[:, None] > 985*K, .35, .8).astype(np.float32)         # finer snow under the smallest line, so it stays readable
@@ -92,7 +93,7 @@ dark = .72*dark+.28*G(dark, 4); dark = .40*np.tanh(dark/.40)               # lig
 light = np.clip(lam, 0, None)*.50*np.clip(1-ao*1.5, 0, 1)
 col = np.float32([1.07, 1.0, .88])                            # shadow tone sampled from the snow above the glasses
 # real crystals: the fine detail of the loose snow banked under the glasses in this same photo, laid over the writing
-ph = im[660*K:722*K, 196*K:330*K]; ph = (ph-G(ph, 5)).mean(2); ph = np.pad(ph, ((0, 0), (0, 0)))
+ph = im[(660+LOW)*K:(722+LOW)*K, 196*K:330*K]; ph = (ph-G(ph, 5)).mean(2); ph = np.pad(ph, ((0, 0), (0, 0)))
 tile = np.block([[ph, ph[:, ::-1]], [ph[::-1], ph[::-1, ::-1]]]); ty, tx = np.mgrid[0:H, 0:W]
 cry = cv2.remap(np.tile(tile, (1, 1)).astype(np.float32), ((tx+16*N5+ty*.31) % tile.shape[1]).astype(np.float32), ((ty+12*np.roll(N5, 300, 1)+tx*.17) % tile.shape[0]).astype(np.float32), cv2.INTER_LINEAR)
 im = im + (cry*near*calm*1.1)[..., None]
